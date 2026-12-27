@@ -21,7 +21,7 @@ jobs:
       - run: python -B results/reproduce.py
       - run: python -m unittest discover -s tests
   benchmark:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -29,6 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update -qq && sudo apt-get install -y bubblewrap libseccomp2 ffmpeg octave
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0  # lets bubblewrap create the sandbox
       - run: pip install -r packages/agent-vision-bench/requirements.lock
       - run: pip install --no-deps -e . -e packages/agent-vision-bench
       - run: avb demo runs/demo
