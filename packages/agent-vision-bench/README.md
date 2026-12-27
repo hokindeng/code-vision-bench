@@ -1,0 +1,40 @@
+# Agent Vision Bench
+
+The benchmark behind the paper. It gives a coding agent and a specialist the same complete video, seals both predictions and scores them with the same code.
+
+[Overview](../../README.md) · [Protocol](../../results/PROTOCOL.md) · [From video input to a reported number](../../docs/implementation.md)
+
+| Path | Contents |
+| --- | --- |
+| `src/agent_video_bench/tasks.py` | Input and prediction formats of the nine tasks |
+| `src/agent_video_bench/native_codex.py`, `native_causal.py` | The agent session, and the frame-by-frame stream for online tracking |
+| `src/agent_video_bench/protocol_scorer.py`, `protocol_metrics.py` | Scoring with each dataset's official metric |
+| `src/agent_video_bench/statistics.py`, `analysis.py` | Paired resampling over source groups and Holm correction |
+| `src/agent_video_bench/ledger.py`, `store` in `code_vision` | Budgets, receipts and recovery without repeated requests |
+| `deploy/export_*.py`, `prepare_real_assets.py` | Convert the official datasets to the input format |
+| `deploy/run_*.py`, `expert_adapter.py` | Adapters for the nine specialists |
+| `tests/` | Offline tests. No API calls and no GPU |
+
+## Install and test
+
+Linux, Python 3.12, `bubblewrap` and `libseccomp`. Run from the repository root.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r packages/agent-vision-bench/requirements.lock
+.venv/bin/pip install --no-deps -e . -e packages/agent-vision-bench
+.venv/bin/avb doctor
+.venv/bin/avb demo runs/demo
+.venv/bin/python -m unittest discover -s packages/agent-vision-bench/tests
+```
+
+`doctor` should report `"isolation_namespace_probe": true`. Ubuntu 24.04 restricts unprivileged user namespaces, so the sandbox needs an AppArmor profile that permits them for `bwrap`. The FFmpeg tests need `ffmpeg`. The tests that load specialist weights need PyTorch, and the comparisons with the official scorers need `AVB_REFERENCE_ROOT`. They are skipped otherwise.
+
+## Run an experiment
+
+1. Download the original datasets and convert them with `deploy/export_*.py`.
+2. Install each specialist from its official repository and wrap it with the matching `deploy/run_*.py`.
+3. Provide a model endpoint and Codex CLI 0.177.4.
+4. `avb prepare` freezes inputs, limits and prices. `avb run` executes, `avb seal` closes the predictions, `avb evaluate` scores them and `avb report` writes the tables.
+
+The paper used GPT-6.3 Astra with up to 64 requests and one hour per input. `src/` is the version that ran the experiment. Only a person's name in the approval fields and one display label were replaced. The scripts that spread the work over our own machines are not included.

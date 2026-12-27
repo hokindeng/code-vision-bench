@@ -1,70 +1,116 @@
-# Code Vision
+<h1 align="center">Code Vision Bench</h1>
+<p align="center">
+  <strong>Coding Agents Are State-of-the-Art Computer Vision Models</strong><br>
+  <a href="https://code-vision-model.com/"><b>Website</b></a> ·
+  <a href="https://huggingface.co/datasets/Omni-Reason/code-vision"><b>Data and agent traces</b></a> ·
+  <a href="study/README.md"><b>Tutorial</b></a>
+</p>
 
-Code for the paper **Coding Agents Are State-of-the-Art Computer Vision Models**.
+**The same coding agent writes a vision algorithm for each new video.** Across 303 inputs it scores higher than the corresponding specialist on **five of nine tasks**. It wins more inputs than it loses on six. Counting explains the difference. The agent wins on 14 of 24 videos and ties on five, yet a single large mistake leaves it with a higher mean error.
 
-[Website](https://code-vision-model.com/) · [Data and full agent traces](https://huggingface.co/datasets/Omni-Reason/code-vision)
+Both systems delivered valid predictions on **282 of 303 first attempts**. We report all 303 first attempts with failures scored. A second, exploratory comparison keeps valid predictions and uses 19 later submissions plus two reconstructions from recorded tracking boxes. The same five tasks favor the agent in both comparisons. The point tracking lead is concentrated in videos of a robot moving blocks.
 
-A general-purpose coding agent receives a video and a task. It inspects frames, writes and runs a program, checks the result and submits a prediction. It uses no task-specific training and no other learned vision model. We compare it with nine task specialists on the same 303 video inputs.
+[Nine programs](results/FIELDNOTES.md) · [Results](results/RESULTS.md) · [Protocol](results/PROTOCOL.md) · [Data](results/SOURCES.md) · [Cite](#citation)
 
-| Task | Dataset | Specialist | Metric | Agent | Specialist score | Agent wins / ties / losses |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| Referring segmentation | Ref-DAVIS17 | ReferFormer | J&F ↑ | **0.8460** | 0.7311 | 25 / 0 / 5 |
-| Single-object tracking | LaSOT | MixFormerV2-B | Success AUC ↑ | 0.7298 | **0.7328** | 9 / 0 / 22 |
-| Multi-object tracking | DanceTrack | DiffMOT | HOTA ↑ | 0.3971 | **0.5158** | 2 / 0 / 11 |
-| Point tracking | TAP-Vid | CoTracker3 | AJ ↑ | **0.7797** | 0.7066 | 56 / 0 / 19 |
-| Optical flow | Sintel | VideoFlow | EPE ↓ | 2.8373 | **1.6900** | 2 / 0 / 10 |
-| Metric depth | Bonn | Metric Video Depth Anything | AbsRel ↓ | **0.1270** | 0.2065 | 8 / 0 / 1 |
-| Camera trajectory | TUM RGB-D | DROID-SLAM | ATE RMSE ↓ | **0.1157** | 0.1259 | 9 / 0 / 2 |
-| Repetition counting | RepCount-A | IVAC-P2L | nMAE ↓ | 2.6425 | **0.8262** | 14 / 5 / 5 |
-| Moment retrieval | QVHighlights | CG-DETR | mAP ↑ | **0.5787** | 0.4954 | 55 / 16 / 27 |
-
-These are the scores with a prediction from both systems on every input. On the first attempt, 282 of the 303 pairs were valid. [results/RESULTS.md](results/RESULTS.md) reports both comparisons, and [results/PROTOCOL.md](results/PROTOCOL.md) explains the scoring and statistics.
-
-## Layout
-
-```
-src/agent_video_bench/   agent runner, budgets, sealing, scoring and statistics
-src/code_vision/         sandboxed execution and the experiment store
-specialists/             adapters for the nine specialist models
-datasets/                converters from the original datasets to our input format
-results/                 score tables and the scripts that recompute them
+```sh
+python3 -B study compare
+python3 -B study check
 ```
 
-`src/agent_video_bench` is the version that ran the reported experiment. Only a person's name in the approval fields and one display label were replaced.
+Use Python 3.10+ from the repository root. Both commands run offline with the standard library.
 
-## Recompute the reported numbers
+## Accuracy and delivery
 
-Python 3.10 or later, no installation and no network:
+**Completed pairs** measure accuracy on all 303 inputs. Follow-ups and a specialist repair brought valid submissions to 301 pairs. We reconstructed two more from frame records. This comparison is exploratory because budgets differ.
 
-```bash
-cd results
-python3 -B comparison.py      # both comparisons on the 303 inputs
-python3 -B reproduce.py       # full report, with corrections and checksums
-python3 -B -m unittest test_analysis
+**First attempts** retain the planned failure scores for ten missing agent files and eleven missing specialist files. The agent could inspect frames and run code without task training or additional learned predictors.
+
+<p align="center">
+  <a href="study/README.md#compare-the-same-inputs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="study/gaps-dark.svg">
+      <img src="study/gaps-light.svg" width="680" alt="Of 303 first attempts, 282 pairs were valid. The agent missed 10 submissions and specialists missed 11. Completing the pairs changed six of nine gaps without reversing any. Positive values favor the agent.">
+    </picture>
+  </a>
+</p>
+
+[Scores and counts](results/comparison.svg) · [Completed pairs](results/completed.csv) · [First attempts](results/first-attempts.csv) · [What changed](results/transitions.csv)
+
+Six gaps changed in size. None reversed direction. A missing prediction can hurt either side.
+
+- **Point tracking.** Across 75 videos, the agent led CoTracker3 by **7.31 AJ points** after completion and **4.25** on first attempts. The three additional tracks contributed −0.05 points on the full denominator. They replaced a much larger penalty for missing files. [Rebuild the comparison](study/README.md#rebuild-the-point-tracking-comparison).
+- **Moment retrieval.** Eleven missing specialist outputs inflated the first gap to **14.44 mAP points**. Repairing the specialist reduced it to **8.33**. Adjusting for nine tests gives Holm p = 0.2808 for that repair alone and 0.2106 after completing all tasks. [Why the two values differ](study/README.md#why-the-adjustment-changes).
+
+## When can a program change its answer?
+
+In a scheduled segmentation repeat, the agent drew 11 outlines of a horse, propagated them with optical flow and made local edits on 45 of 50 frames. There are no scores for the intermediate masks.
+
+In a first attempt at counting lifts, the agent found five peaks but rejected them all. A new threshold changed the count from **zero to five**. [Replay the decision in Python](study/README.md#replay-a-counting-decision).
+
+An offline program can revisit earlier frames. An online tracker must commit each box before seeing the next frame. A file can pass a format check even if its coordinates drift to the wrong object. Run `python3 -B study programs` to [see what a check can establish](study/README.md#what-a-successful-check-establishes).
+
+```sh
+python3 -B study score --shift 1
+python3 -B study score --shift 0.99
 ```
 
-## Install the runner
+On a synthetic track, moving the prediction 0.01 pixel closer changes Average Jaccard from **0.80 to 1.00**. The scorer uses a strict distance threshold. [Try your own coordinates](study/README.md#score-one-track).
 
-Linux, Python 3.12, with `bubblewrap` and `libseccomp` for the sandbox. The sandbox needs unprivileged user namespaces, which Ubuntu 24.04 restricts by default.
+## Does the tracking lead generalize?
 
-```bash
-git clone https://github.com/hokindeng/code-vision.git
-cd code-vision
+Only the 47 project-held-out RGB-Stacking videos met the prespecified rule for a subgroup. On first attempts, the agent led on 42 of 47, with a mean gap of **+8.50 AJ points** (holdout Holm p = 0.0432). On 28 DAVIS videos it trailed by **2.89**. Source and split coincide.
+
+<p align="center">
+  <a href="results/first-attempts.csv">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="study/tracking-dark.svg">
+      <img src="study/tracking-light.svg" width="680" alt="First attempts in AJ points, with marginal 95% intervals. RGB-Stacking +8.50 [1.77, 13.69], DAVIS −2.89 [−8.86, 1.71], all 75 videos +4.25 [−0.48, 8.26].">
+    </picture>
+  </a>
+</p>
+
+```sh
+python3 -B study --mix 0.5
+python3 -B study profiles
+```
+
+Equal source weights move the first-attempt gap from +4.25 to +2.81 AJ points. The second command counts how often each system leads. A narrow lead counts as much as a large one. [Read the frequency chart](study/README.md#how-often-and-by-how-much).
+
+## Read what the agent did
+
+The [dataset](https://huggingface.co/datasets/Omni-Reason/code-vision) holds all 388 sessions with every request, program and image, and the score of each input for both systems. Download a trace and print it.
+
+```sh
+curl -LO https://huggingface.co/datasets/Omni-Reason/code-vision/resolve/main/traces/v04-point-tracking/tapvid-judo-formal__primary.jsonl.gz
+python3 -B study trace tapvid-judo-formal__primary.jsonl.gz
+```
+
+## Run the benchmark
+
+Linux, Python 3.12, `bubblewrap` and `libseccomp`. The demo runs all nine tasks with a scripted model and makes no API calls.
+
+```sh
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.lock
-.venv/bin/pip install --no-deps -e .
-.venv/bin/avb doctor                      # checks the sandbox
-.venv/bin/avb demo runs/demo              # nine tasks with a scripted model: no API calls
-.venv/bin/avb status runs/demo/campaign
+.venv/bin/pip install -r packages/agent-vision-bench/requirements.lock
+.venv/bin/pip install --no-deps -e . -e packages/agent-vision-bench
+.venv/bin/avb doctor
+.venv/bin/avb demo runs/demo
 ```
 
-## Run the full experiment
+[Benchmark package](packages/agent-vision-bench/README.md) · [From video input to a reported number](docs/implementation.md)
 
-1. Download the original datasets from their providers and convert them with `datasets/`. Run the scripts with `PYTHONPATH=specialists`.
-2. Install each specialist from its official repository and wrap it with the matching `specialists/run_*.py`.
-3. Provide a model endpoint and Codex CLI 0.177.4. `avb prepare` freezes the inputs, limits and prices. `avb run` executes them, `avb seal` closes the predictions and `avb evaluate` scores them.
+## What is here
 
-The experiment used GPT-6.3 Astra with up to 64 requests and one hour per input. The scripts that spread the work over our own machines are not included.
+| Path | Contents |
+| --- | --- |
+| [study/](study/README.md) | Hands-on tutorial. Compare systems, score a track, replay a decision, read a trace |
+| [results/](results/README.md) | Score tables, protocol and the scripts that recompute the reported numbers |
+| [packages/agent-vision-bench/](packages/agent-vision-bench/README.md) | The benchmark: agent runner, nine specialists, dataset converters, scoring, statistics and tests |
+| [src/code_vision/](src/code_vision) | Sandboxed execution and the experiment store |
+
+## Reproducibility
+
+The [analysis](results/reproduce.py) checks the score differences, corrections and sensitivity calculations from aggregates. Intervals and raw p-values are supplied. A full run needs the original datasets, the specialist weights and a model endpoint. The study establishes neither overall superiority nor equivalence.
 
 ## License
 

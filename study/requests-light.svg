@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 182" role="img" aria-labelledby="t d">
+<title id="t">Observed HTTP requests in two case studies</title>
+<desc id="d">Time in minutes from first request start. Gaps are unlabeled.</desc>
+<rect width="534" height="182" rx="12" fill="#faf9f5"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="18">
+<text x="17" y="28" fill="#1d201d" font-weight="600">Horse · Scheduled repeat</text>
+<text x="517" y="28" fill="#515852" text-anchor="end">62 requests · 23:58.5</text>
+<rect x="17" y="40" width="479.500" height="24" fill="#e6e6dd"/>
+<rect x="17.000" y="40" width="1.667" height="24" fill="#bb3a20"/>
+<rect x="21.833" y="40" width="3.367" height="24" fill="#bb3a20"/>
+<rect x="30.267" y="40" width="2.800" height="24" fill="#bb3a20"/>
+<rect x="36.600" y="40" width="3.300" height="24" fill="#bb3a20"/>
+<rect x="46.300" y="40" width="13.200" height="24" fill="#bb3a20"/>
+<rect x="67.933" y="40" width="8.667" height="24" fill="#bb3a20"/>
+<rect x="78.400" y="40" width="1.133" height="24" fill="#bb3a20"/>
+<rect x="80.600" y="40" width="1.200" height="24" fill="#bb3a20"/>
+<rect x="85.167" y="40" width="11.400" height="24" fill="#bb3a20"/>
+<rect x="101.200" y="40" width="6.800" height="24" fill="#bb3a20"/>
+<rect x="108.733" y="40" width="0.900" height="24" fill="#bb3a20"/>
+<rect x="111.467" y="40" width="1.033" height="24" fill="#bb3a20"/>
+<rect x="113.000" y="40" width="2.633" height="24" fill="#bb3a20"/>
+<rect x="119.700" y="40" width="1.833" height="24" fill="#bb3a20"/>
+<rect x="129.600" y="40" width="8.433" height="24" fill="#bb3a20"/>
+<rect x="140.333" y="40" width="0.900" height="24" fill="#bb3a20"/>
+<rect x="141.867" y="40" width="1.367" height="24" fill="#bb3a20"/>
+<rect x="146.867" y="40" width="1.167" height="24" fill="#bb3a20"/>
+<rect x="152.233" y="40" width="2.467" height="24" fill="#bb3a20"/>
+<rect x="161.700" y="40" width="8.233" height="24" fill="#bb3a20"/>
+<rect x="172.267" y="40" width="1.367" height="24" fill="#bb3a20"/>
+<rect x="174.433" y="40" width="0.767" height="24" fill="#bb3a20"/>
+<rect x="177.633" y="40" width="2.200" height="24" fill="#bb3a20"/>
+<rect x="183.833" y="40" width="7.133" height="24" fill="#bb3a20"/>
+<rect x="199.267" y="40" width="10.033" height="24" fill="#bb3a20"/>
+<rect x="211.700" y="40" width="1.067" height="24" fill="#bb3a20"/>
+<rect x="213.267" y="40" width="0.667" height="24" fill="#bb3a20"/>
+<rect x="216.433" y="40" width="1.267" height="24" fill="#bb3a20"/>
+<rect x="221.933" y="40" width="2.300" height="24" fill="#bb3a20"/>
+<rect x="229.633" y="40" width="11.033" height="24" fill="#bb3a20"/>
+<rect x="244.200" y="40" width="1.067" height="24" fill="#bb3a20"/>
+<rect x="245.767" y="40" width="0.800" height="24" fill="#bb3a20"/>
+<rect x="248.933" y="40" width="1.867" height="24" fill="#bb3a20"/>
+<rect x="254.433" y="40" width="2.067" height="24" fill="#bb3a20"/>
+<rect x="270.267" y="40" width="2.000" height="24" fill="#bb3a20"/>
+<rect x="279.933" y="40" width="12.833" height="24" fill="#bb3a20"/>
+<rect x="302.633" y="40" width="10.033" height="24" fill="#bb3a20"/>
+<rect x="314.833" y="40" width="0.900" height="24" fill="#bb3a20"/>
+<rect x="316.533" y="40" width="0.967" height="24" fill="#bb3a20"/>
+<rect x="320.000" y="40" width="4.500" height="24" fill="#bb3a20"/>
+<rect x="329.867" y="40" width="3.133" height="24" fill="#bb3a20"/>
+<rect x="339.267" y="40" width="7.667" height="24" fill="#bb3a20"/>
+<rect x="348.967" y="40" width="0.900" height="24" fill="#bb3a20"/>
+<rect x="350.667" y="40" width="1.033" height="24" fill="#bb3a20"/>
+<rect x="354.067" y="40" width="2.233" height="24" fill="#bb3a20"/>
+<rect x="360.467" y="40" width="2.367" height="24" fill="#bb3a20"/>
+<rect x="369.000" y="40" width="9.800" height="24" fill="#bb3a20"/>
+<rect x="380.300" y="40" width="1.233" height="24" fill="#bb3a20"/>
+<rect x="382.000" y="40" width="2.167" height="24" fill="#bb3a20"/>
+<rect x="387.167" y="40" width="2.267" height="24" fill="#bb3a20"/>
+<rect x="394.333" y="40" width="2.267" height="24" fill="#bb3a20"/>
+<rect x="402.767" y="40" width="12.433" height="24" fill="#bb3a20"/>
+<rect x="416.600" y="40" width="1.167" height="24" fill="#bb3a20"/>
+<rect x="418.300" y="40" width="3.100" height="24" fill="#bb3a20"/>
+<rect x="426.300" y="40" width="1.867" height="24" fill="#bb3a20"/>
+<rect x="435.633" y="40" width="12.200" height="24" fill="#bb3a20"/>
+<rect x="449.433" y="40" width="1.367" height="24" fill="#bb3a20"/>
+<rect x="452.467" y="40" width="2.333" height="24" fill="#bb3a20"/>
+<rect x="458.800" y="40" width="1.767" height="24" fill="#bb3a20"/>
+<rect x="467.467" y="40" width="2.400" height="24" fill="#bb3a20"/>
+<rect x="478.400" y="40" width="14.000" height="24" fill="#bb3a20"/>
+<rect x="493.867" y="40" width="2.633" height="24" fill="#bb3a20"/>
+<text x="17" y="95" fill="#1d201d" font-weight="600">Judo · First attempt</text>
+<text x="517" y="95" fill="#515852" text-anchor="end">51 requests · 13:52.3</text>
+<rect x="17" y="107" width="277.433" height="24" fill="#e6e6dd"/>
+<rect x="17.000" y="107" width="1.700" height="24" fill="#006d68"/>
+<rect x="21.633" y="107" width="4.933" height="24" fill="#006d68"/>
+<rect x="31.200" y="107" width="4.500" height="24" fill="#006d68"/>
+<rect x="40.800" y="107" width="11.533" height="24" fill="#006d68"/>
+<rect x="54.333" y="107" width="1.233" height="24" fill="#006d68"/>
+<rect x="57.700" y="107" width="0.600" height="24" fill="#006d68"/>
+<rect x="61.200" y="107" width="3.000" height="24" fill="#006d68"/>
+<rect x="70.367" y="107" width="10.567" height="24" fill="#006d68"/>
+<rect x="82.700" y="107" width="0.767" height="24" fill="#006d68"/>
+<rect x="84.533" y="107" width="0.933" height="24" fill="#006d68"/>
+<rect x="87.933" y="107" width="3.133" height="24" fill="#006d68"/>
+<rect x="94.233" y="107" width="8.867" height="24" fill="#006d68"/>
+<rect x="104.667" y="107" width="1.400" height="24" fill="#006d68"/>
+<rect x="108.300" y="107" width="1.000" height="24" fill="#006d68"/>
+<rect x="111.867" y="107" width="3.267" height="24" fill="#006d68"/>
+<rect x="121.433" y="107" width="5.933" height="24" fill="#006d68"/>
+<rect x="129.333" y="107" width="0.833" height="24" fill="#006d68"/>
+<rect x="130.900" y="107" width="1.000" height="24" fill="#006d68"/>
+<rect x="134.333" y="107" width="1.333" height="24" fill="#006d68"/>
+<rect x="138.233" y="107" width="5.933" height="24" fill="#006d68"/>
+<rect x="146.100" y="107" width="1.033" height="24" fill="#006d68"/>
+<rect x="148.000" y="107" width="1.700" height="24" fill="#006d68"/>
+<rect x="151.267" y="107" width="1.500" height="24" fill="#006d68"/>
+<rect x="155.400" y="107" width="9.133" height="24" fill="#006d68"/>
+<rect x="166.667" y="107" width="1.067" height="24" fill="#006d68"/>
+<rect x="168.467" y="107" width="0.867" height="24" fill="#006d68"/>
+<rect x="171.667" y="107" width="2.500" height="24" fill="#006d68"/>
+<rect x="178.200" y="107" width="8.067" height="24" fill="#006d68"/>
+<rect x="188.133" y="107" width="0.933" height="24" fill="#006d68"/>
+<rect x="190.467" y="107" width="2.933" height="24" fill="#006d68"/>
+<rect x="196.633" y="107" width="7.500" height="24" fill="#006d68"/>
+<rect x="206.467" y="107" width="0.800" height="24" fill="#006d68"/>
+<rect x="208.600" y="107" width="0.833" height="24" fill="#006d68"/>
+<rect x="211.533" y="107" width="2.267" height="24" fill="#006d68"/>
+<rect x="216.033" y="107" width="7.433" height="24" fill="#006d68"/>
+<rect x="225.000" y="107" width="0.967" height="24" fill="#006d68"/>
+<rect x="226.633" y="107" width="2.333" height="24" fill="#006d68"/>
+<rect x="230.900" y="107" width="2.167" height="24" fill="#006d68"/>
+<rect x="235.700" y="107" width="7.167" height="24" fill="#006d68"/>
+<rect x="244.833" y="107" width="0.933" height="24" fill="#006d68"/>
+<rect x="246.667" y="107" width="0.733" height="24" fill="#006d68"/>
+<rect x="250.900" y="107" width="1.233" height="24" fill="#006d68"/>
+<rect x="257.033" y="107" width="6.600" height="24" fill="#006d68"/>
+<rect x="268.533" y="107" width="0.933" height="24" fill="#006d68"/>
+<rect x="270.100" y="107" width="0.900" height="24" fill="#006d68"/>
+<rect x="275.767" y="107" width="0.833" height="24" fill="#006d68"/>
+<rect x="277.700" y="107" width="4.000" height="24" fill="#006d68"/>
+<rect x="287.233" y="107" width="0.933" height="24" fill="#006d68"/>
+<rect x="288.833" y="107" width="1.600" height="24" fill="#006d68"/>
+<rect x="292.000" y="107" width="0.667" height="24" fill="#006d68"/>
+<rect x="293.567" y="107" width="0.867" height="24" fill="#006d68"/>
+<path d="M17 140v6" stroke="#515852"/>
+<text x="17" y="168" text-anchor="start" fill="#515852">0 min</text>
+<path d="M117 140v6" stroke="#515852"/>
+<text x="117" y="168" text-anchor="middle" fill="#515852">5</text>
+<path d="M217 140v6" stroke="#515852"/>
+<text x="217" y="168" text-anchor="middle" fill="#515852">10</text>
+<path d="M317 140v6" stroke="#515852"/>
+<text x="317" y="168" text-anchor="middle" fill="#515852">15</text>
+<path d="M417 140v6" stroke="#515852"/>
+<text x="417" y="168" text-anchor="middle" fill="#515852">20</text>
+<path d="M517 140v6" stroke="#515852"/>
+<text x="517" y="168" text-anchor="end" fill="#515852">25</text>
+</g>
+</svg>

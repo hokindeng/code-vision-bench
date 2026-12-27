@@ -4,7 +4,7 @@ title: "Coding Agents Are State-of-the-Art Computer Vision Models"
 type: software
 license: CC-BY-NC-4.0
 url: "https://code-vision-model.com/"
-repository-code: "https://github.com/hokindeng/code-vision"
+repository-code: "https://github.com/hokindeng/code-vision-bench"
 authors:
   - given-names: "Zixuan"
     family-names: "Luo"
