@@ -1,0 +1,409 @@
+{
+  "changed_gaps": 6,
+  "first_jaccard_points": {
+    "all": {
+      "first": 4.249038315497759,
+      "n": 75,
+      "one": 8.216128527114414,
+      "other_four": 3.2572657625935975
+    },
+    "davis": {
+      "first": -2.893091388002086,
+      "n": 28,
+      "one": -2.895367898073192,
+      "other_four": -2.8925222604843093
+    },
+    "rgb_stacking": {
+      "first": 8.503924096306177,
+      "n": 47,
+      "one": 14.835743418715541,
+      "other_four": 6.920969265703836
+    }
+  },
+  "fixed_first_valid_scores": {
+    "DAVIS": {
+      "first": -2.893091388002067,
+      "missing": 1,
+      "n": 28,
+      "observed": -1.1148135822188654,
+      "rounded_out": [
+        -2.9,
+        0.68
+      ],
+      "side": "agent",
+      "unit_score_range_points": [
+        -2.89309138800207,
+        0.6783371834265015
+      ]
+    },
+    "Moment retrieval": {
+      "first": 14.438313896987337,
+      "missing": 11,
+      "n": 98,
+      "observed": 8.332912212504024,
+      "rounded_out": [
+        3.21,
+        14.44
+      ],
+      "side": "specialist",
+      "unit_score_range_points": [
+        3.213824101068969,
+        14.438313896987337
+      ]
+    },
+    "Point tracking": {
+      "first": 4.249038315497778,
+      "missing": 3,
+      "n": 75,
+      "observed": 7.30969716473544,
+      "rounded_out": [
+        4.24,
+        8.25
+      ],
+      "side": "agent",
+      "unit_score_range_points": [
+        4.249038315497785,
+        8.249038315497785
+      ]
+    },
+    "RGB-Stacking": {
+      "first": 8.503924096306182,
+      "missing": 2,
+      "n": 47,
+      "observed": 12.328554631006073,
+      "rounded_out": [
+        8.5,
+        12.76
+      ],
+      "side": "agent",
+      "unit_score_range_points": [
+        8.503924096306186,
+        12.759243245242356
+      ]
+    },
+    "Segmentation": {
+      "first": 3.434447693547238,
+      "missing": 3,
+      "n": 30,
+      "observed": 11.495803108912849,
+      "rounded_out": [
+        3.43,
+        13.44
+      ],
+      "side": "agent",
+      "unit_score_range_points": [
+        3.4344476935472437,
+        13.434447693547243
+      ]
+    },
+    "Single object": {
+      "first": -1.8687400180363745,
+      "missing": 1,
+      "n": 31,
+      "observed": -0.30509396682931733,
+      "rounded_out": [
+        -2.08,
+        1.16
+      ],
+      "side": "agent",
+      "unit_score_range_points": [
+        -2.0705300543699106,
+        1.1552763972429925
+      ]
+    }
+  },
+  "later_image_but_missing_at_least": {
+    "Optical flow": 1,
+    "Point tracking": 1,
+    "Segmentation": 2
+  },
+  "point_control": {
+    "gap": 17.750719708959263,
+    "if_single_missing_perfect": 7.750719708959261,
+    "nine_delivered_range_points": [
+      8.611910787732514,
+      19.723021898843623
+    ],
+    "rounded_out": [
+      8.61,
+      19.73
+    ]
+  },
+  "precision": [
+    {
+      "completed_lower_points": 9.5333042,
+      "completed_upper_points": 11.27678738,
+      "first_gap_points": 8.21612853,
+      "inputs": 75,
+      "source": "All",
+      "tolerance_px_256": 1
+    },
+    {
+      "completed_lower_points": 6.41642278,
+      "completed_upper_points": 7.92103126,
+      "first_gap_points": 4.42450161,
+      "inputs": 75,
+      "source": "All",
+      "tolerance_px_256": 2
+    },
+    {
+      "completed_lower_points": 5.86721412,
+      "completed_upper_points": 7.20593335,
+      "first_gap_points": 3.43278271,
+      "inputs": 75,
+      "source": "All",
+      "tolerance_px_256": 4
+    },
+    {
+      "completed_lower_points": 5.5960264,
+      "completed_upper_points": 6.77020284,
+      "first_gap_points": 2.77020284,
+      "inputs": 75,
+      "source": "All",
+      "tolerance_px_256": 8
+    },
+    {
+      "completed_lower_points": 5.46223473,
+      "completed_upper_points": 6.40157589,
+      "first_gap_points": 2.40157589,
+      "inputs": 75,
+      "source": "All",
+      "tolerance_px_256": 16
+    },
+    {
+      "completed_lower_points": 16.93761949,
+      "completed_upper_points": 18.66037396,
+      "first_gap_points": 14.83574342,
+      "inputs": 47,
+      "source": "RGB-Stacking",
+      "tolerance_px_256": 1
+    },
+    {
+      "completed_lower_points": 13.3834204,
+      "completed_upper_points": 14.46014194,
+      "first_gap_points": 10.20482279,
+      "inputs": 47,
+      "source": "RGB-Stacking",
+      "tolerance_px_256": 2
+    },
+    {
+      "completed_lower_points": 11.55768296,
+      "completed_upper_points": 12.27549733,
+      "first_gap_points": 8.02017817,
+      "inputs": 47,
+      "source": "RGB-Stacking",
+      "tolerance_px_256": 4
+    },
+    {
+      "completed_lower_points": 9.16761363,
+      "completed_upper_points": 9.70597441,
+      "first_gap_points": 5.45065525,
+      "inputs": 47,
+      "source": "RGB-Stacking",
+      "tolerance_px_256": 8
+    },
+    {
+      "completed_lower_points": 7.83285138,
+      "completed_upper_points": 8.26354001,
+      "first_gap_points": 4.00822085,
+      "inputs": 47,
+      "source": "RGB-Stacking",
+      "tolerance_px_256": 16
+    },
+    {
+      "completed_lower_points": -2.8953679,
+      "completed_upper_points": -1.11709009,
+      "first_gap_points": -2.8953679,
+      "inputs": 28,
+      "source": "DAVIS",
+      "tolerance_px_256": 1
+    },
+    {
+      "completed_lower_points": -5.27818036,
+      "completed_upper_points": -3.05533309,
+      "first_gap_points": -5.27818035,
+      "inputs": 28,
+      "source": "DAVIS",
+      "tolerance_px_256": 2
+    },
+    {
+      "completed_lower_points": -3.68464428,
+      "completed_upper_points": -1.30369189,
+      "first_gap_points": -4.26748824,
+      "inputs": 28,
+      "source": "DAVIS",
+      "tolerance_px_256": 4
+    },
+    {
+      "completed_lower_points": -0.39913788,
+      "completed_upper_points": 1.84230058,
+      "first_gap_points": -1.72912799,
+      "inputs": 28,
+      "source": "DAVIS",
+      "tolerance_px_256": 8
+    },
+    {
+      "completed_lower_points": 1.48298535,
+      "completed_upper_points": 3.27613612,
+      "first_gap_points": -0.29529245,
+      "inputs": 28,
+      "source": "DAVIS",
+      "tolerance_px_256": 16
+    }
+  ],
+  "recorded_counts": [
+    0,
+    5
+  ],
+  "sign_reversals": 0,
+  "signatures": [
+    {
+      "a": 26,
+      "b": 28,
+      "eligible": 29,
+      "eligible_intersection": 25,
+      "intersection": 25,
+      "same_block": 9,
+      "sessions": 30,
+      "signature_a": "polygon",
+      "signature_b": "components",
+      "task": "Segmentation"
+    },
+    {
+      "a": 21,
+      "b": 16,
+      "eligible": 24,
+      "eligible_intersection": 8,
+      "intersection": 10,
+      "same_block": 6,
+      "sessions": 31,
+      "signature_a": "flow_lk",
+      "signature_b": "template",
+      "task": "Single object"
+    },
+    {
+      "a": 43,
+      "b": 22,
+      "eligible": 73,
+      "eligible_intersection": 12,
+      "intersection": 12,
+      "same_block": 0,
+      "sessions": 75,
+      "signature_a": "components",
+      "signature_b": "spline",
+      "task": "Point tracking"
+    },
+    {
+      "a": 12,
+      "b": 7,
+      "eligible": 12,
+      "eligible_intersection": 7,
+      "intersection": 7,
+      "same_block": 0,
+      "sessions": 12,
+      "signature_a": "flow_dis",
+      "signature_b": "flow_lk",
+      "task": "Optical flow"
+    },
+    {
+      "a": 8,
+      "b": 7,
+      "eligible": 9,
+      "eligible_intersection": 6,
+      "intersection": 6,
+      "same_block": 1,
+      "sessions": 9,
+      "signature_a": "polygon",
+      "signature_b": "feature_detection",
+      "task": "Depth"
+    },
+    {
+      "a": 10,
+      "b": 9,
+      "eligible": 11,
+      "eligible_intersection": 8,
+      "intersection": 8,
+      "same_block": 0,
+      "sessions": 11,
+      "signature_a": "flow_lk",
+      "signature_b": "spline",
+      "task": "Camera path"
+    },
+    {
+      "a": 19,
+      "b": 3,
+      "eligible": 24,
+      "eligible_intersection": 1,
+      "intersection": 1,
+      "same_block": 1,
+      "sessions": 24,
+      "signature_a": "peaks",
+      "signature_b": "frame_difference",
+      "task": "Repetition count"
+    },
+    {
+      "a": 20,
+      "b": 61,
+      "eligible": 98,
+      "eligible_intersection": 8,
+      "intersection": 8,
+      "same_block": 8,
+      "sessions": 98,
+      "signature_a": "peaks",
+      "signature_b": "frame_difference",
+      "task": "Moment retrieval"
+    }
+  ],
+  "swaps": {
+    "davis": {
+      "assignments": 268435456,
+      "conservative_ninefold": 1.0,
+      "draws": 10000,
+      "exact_raw": 0.34594008326530457,
+      "first_gap_points": -2.893091388002067,
+      "holm_only_this_task_replaced": 1.0,
+      "inputs": 28,
+      "missing_attempts": 1,
+      "monte_carlo_exceedances": 3452,
+      "prespecified_holm": 1.0,
+      "prespecified_raw": 0.34526547345265474,
+      "rank_if_substituted": 2,
+      "source_groups": 28,
+      "two_sided_as_extreme": 92862584
+    },
+    "exploratory_contrast": {
+      "adjusted": false,
+      "change": 11.397015484308248,
+      "draws": 10000,
+      "percentile95": [
+        3.3005173798171943,
+        19.191729269141387
+      ],
+      "quantity": "First-attempt AJ difference, RGB-Stacking minus DAVIS, points",
+      "resampling": "Within source, paired by input, RGB-Stacking before DAVIS in the frozen CSV order",
+      "seed": 20261215
+    },
+    "rgb_stacking": {
+      "assignments": 140737488355328,
+      "conservative_ninefold": 0.041974208490387355,
+      "draws": 10000,
+      "exact_raw": 0.004663800943376373,
+      "first_gap_points": 8.503924096306182,
+      "holm_only_this_task_replaced": 0.03731040754701098,
+      "inputs": 47,
+      "missing_attempts": 2,
+      "monte_carlo_exceedances": 53,
+      "prespecified_holm": 0.043195680431956804,
+      "prespecified_raw": 0.0053994600539946005,
+      "rank_if_substituted": 2,
+      "source_groups": 47,
+      "two_sided_as_extreme": 656371630960
+    }
+  },
+  "travel": {
+    "changed_absolute_rank": 4,
+    "common_pairs": 21,
+    "reversed_rank_order": 2,
+    "shared": 7
+  }
+}

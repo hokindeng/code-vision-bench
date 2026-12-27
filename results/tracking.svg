@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 445" role="img" aria-labelledby="title desc">
+<title id="title">Point tracking at five spatial tolerances</title>
+<desc id="desc">The mean Jaccard gap is positive at all five tolerances on RGB-Stacking and negative at all five on DAVIS. Dashed curves condition on both outputs being valid.</desc>
+<rect width="990" height="445" fill="#f5f8f8" rx="18"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#192f43">
+<text text-anchor="start" x="28" y="39" font-size="24" font-weight="700" fill="#192f43">Where does the tracking advantage appear?</text>
+<text text-anchor="start" x="28" y="69" font-size="16" font-weight="400" fill="#536c7c">Agent minus CoTracker3, in Jaccard points</text>
+<path d="M589 63L612 63" stroke="#006e65" stroke-width="3"/>
+<text text-anchor="start" x="620" y="69" font-size="16" font-weight="400" fill="#006e65">All first attempts</text>
+<path d="M765 63L788 63" stroke="#315e98" stroke-width="3"/>
+<text text-anchor="start" x="796" y="69" font-size="16" font-weight="400" fill="#315e98">Both outputs valid</text>
+<text text-anchor="start" x="76" y="112" font-size="21" font-weight="700" fill="#192f43">RGB-Stacking</text>
+<text text-anchor="end" x="444" y="112" font-size="15" font-weight="400" fill="#536c7c">47 / 45 inputs</text>
+<text text-anchor="end" x="60" y="345.5" font-size="14" font-weight="400" fill="#536c7c">-5</text>
+<path d="M71 340.5L450 340.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="60" y="305.0" font-size="14" font-weight="400" fill="#536c7c">0</text>
+<path d="M71 300.0L450 300.0" stroke="#8495a0" stroke-width="1.4"/>
+<text text-anchor="end" x="60" y="264.5" font-size="14" font-weight="400" fill="#536c7c">5</text>
+<path d="M71 259.5L450 259.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="60" y="224.0" font-size="14" font-weight="400" fill="#536c7c">10</text>
+<path d="M71 219.0L450 219.0" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="60" y="183.5" font-size="14" font-weight="400" fill="#536c7c">15</text>
+<path d="M71 178.5L450 178.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="60" y="143.0" font-size="14" font-weight="400" fill="#536c7c">20</text>
+<path d="M71 138.0L450 138.0" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="middle" x="76" y="380" font-size="16" font-weight="400" fill="#192f43">1</text>
+<text text-anchor="middle" x="168" y="380" font-size="16" font-weight="400" fill="#192f43">2</text>
+<text text-anchor="middle" x="260" y="380" font-size="16" font-weight="400" fill="#192f43">4</text>
+<text text-anchor="middle" x="352" y="380" font-size="16" font-weight="400" fill="#192f43">8</text>
+<text text-anchor="middle" x="444" y="380" font-size="16" font-weight="400" fill="#192f43">16</text>
+<polyline fill="none" stroke="#315e98" stroke-width="3" points="76,152.77 168,183.85 260,198.93 352,220.2 444,232.26" stroke-dasharray="8 5"/>
+<rect x="71.5" y="148.27" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="163.5" y="179.35" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="255.5" y="194.43" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="347.5" y="215.7" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="439.5" y="227.76" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<polyline fill="none" stroke="#006e65" stroke-width="3" points="76,179.83 168,217.34 260,235.04 352,255.85 444,267.53"/>
+<circle cx="76" cy="179.83" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="168" cy="217.34" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="260" cy="235.04" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="352" cy="255.85" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="444" cy="267.53" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<text text-anchor="start" x="560" y="112" font-size="21" font-weight="700" fill="#192f43">DAVIS</text>
+<text text-anchor="end" x="928" y="112" font-size="15" font-weight="400" fill="#536c7c">28 / 27 inputs</text>
+<text text-anchor="end" x="544" y="345.5" font-size="14" font-weight="400" fill="#536c7c">-5</text>
+<path d="M555 340.5L934 340.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="544" y="305.0" font-size="14" font-weight="400" fill="#536c7c">0</text>
+<path d="M555 300.0L934 300.0" stroke="#8495a0" stroke-width="1.4"/>
+<text text-anchor="end" x="544" y="264.5" font-size="14" font-weight="400" fill="#536c7c">5</text>
+<path d="M555 259.5L934 259.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="544" y="224.0" font-size="14" font-weight="400" fill="#536c7c">10</text>
+<path d="M555 219.0L934 219.0" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="544" y="183.5" font-size="14" font-weight="400" fill="#536c7c">15</text>
+<path d="M555 178.5L934 178.5" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="end" x="544" y="143.0" font-size="14" font-weight="400" fill="#536c7c">20</text>
+<path d="M555 138.0L934 138.0" stroke="#d3dee2" stroke-width="1"/>
+<text text-anchor="middle" x="560" y="380" font-size="16" font-weight="400" fill="#192f43">1</text>
+<text text-anchor="middle" x="652" y="380" font-size="16" font-weight="400" fill="#192f43">2</text>
+<text text-anchor="middle" x="744" y="380" font-size="16" font-weight="400" fill="#192f43">4</text>
+<text text-anchor="middle" x="836" y="380" font-size="16" font-weight="400" fill="#192f43">8</text>
+<text text-anchor="middle" x="928" y="380" font-size="16" font-weight="400" fill="#192f43">16</text>
+<polyline fill="none" stroke="#315e98" stroke-width="3" points="560,315.95 652,331.11 744,316.28 836,288.6 928,273.59" stroke-dasharray="8 5"/>
+<rect x="555.5" y="311.45" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="647.5" y="326.61" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="739.5" y="311.78" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="831.5" y="284.1" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<rect x="923.5" y="269.09" width="9" height="9" fill="white" stroke="#315e98" stroke-width="2"/>
+<polyline fill="none" stroke="#006e65" stroke-width="3" points="560,323.45 652,342.75 744,334.57 836,314.01 928,302.39"/>
+<circle cx="560" cy="323.45" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="652" cy="342.75" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="744" cy="334.57" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="836" cy="314.01" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<circle cx="928" cy="302.39" r="5.5" fill="#006e65" stroke="white" stroke-width="1.5"/>
+<text text-anchor="middle" x="495" y="421" font-size="17" font-weight="400" fill="#536c7c">Position tolerance in pixels on the 256 × 256 evaluation grid</text>
+</g></svg>

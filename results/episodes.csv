@@ -1,0 +1,426 @@
+task,session,request,total,start_ds,end_ds,typed_blocks,observed_return_request,shell_syntax,validation_syntax,submit_syntax,replacement_expression,verified_session_terminal,image_item,positive_validation,zero_exit,nonzero_or_traceback,json_error
+Segmentation,C017-primary,1,60,0,57,1,2,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,2,60,159,257,1,3,1,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,3,60,510,583,1,4,0,0,0,0,0,0,0,0,0,0
+Segmentation,C017-primary,4,60,723,928,1,5,0,1,0,0,0,0,1,0,0,0
+Segmentation,C017-primary,5,60,1112,1257,1,6,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,6,60,1530,1800,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,7,60,1868,1894,1,8,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,8,60,1915,1955,1,9,1,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,9,60,2143,2457,1,10,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,10,60,2779,3022,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,11,60,3068,3097,1,12,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,12,60,3190,3210,1,13,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,13,60,3364,3509,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,14,60,3628,3655,1,15,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,15,60,3672,3694,1,16,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,16,60,3849,4004,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,17,60,4049,4078,1,18,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,18,60,4095,4118,1,19,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,19,60,4269,4437,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,20,60,4525,4558,1,21,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,21,60,4591,4614,1,22,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,22,60,4702,4951,1,23,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,23,60,5185,5396,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,24,60,5473,5500,1,25,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,25,60,5605,5623,1,26,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,26,60,5739,5969,1,27,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,27,60,6156,6313,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,28,60,6365,6396,1,29,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,29,60,6431,6458,1,30,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,30,60,6530,6784,1,31,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,31,60,6938,7073,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,32,60,7098,7134,1,33,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,33,60,7189,7216,1,34,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,34,60,7286,7490,1,35,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,35,60,7698,7837,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,36,60,7874,7904,1,37,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,37,60,7967,7993,1,38,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,38,60,8095,8153,1,39,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,39,60,8264,8390,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,40,60,8445,8474,1,41,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,41,60,8491,8510,1,42,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,42,60,8577,8625,1,43,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,43,60,8692,8902,1,44,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,44,60,9037,9168,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,45,60,9187,9214,1,46,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,46,60,9233,9269,1,47,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,47,60,9352,9396,1,48,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,48,60,9446,9633,1,49,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,49,60,9777,9904,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,50,60,9945,9972,1,51,1,0,0,0,0,1,0,1,0,0
+Segmentation,C017-primary,51,60,10076,10137,1,52,1,0,0,0,0,1,0,1,0,0
+Segmentation,C017-primary,52,60,10230,10580,1,53,1,0,0,0,0,1,0,1,0,0
+Segmentation,C017-primary,53,60,10778,10952,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,54,60,10986,11012,1,55,1,0,0,0,0,0,0,1,0,0
+Segmentation,C017-primary,55,60,11060,11091,1,56,0,0,0,0,0,1,0,0,0,0
+Segmentation,C017-primary,56,60,11159,11218,1,57,1,0,0,0,0,0,0,0,0,0
+Segmentation,C017-primary,57,60,11300,11450,0,,0,0,0,0,0,,,,,
+Segmentation,C017-primary,58,60,11513,11539,1,59,1,0,0,0,0,0,0,0,0,0
+Segmentation,C017-primary,59,60,11559,11597,1,60,1,1,0,1,0,1,1,1,0,0
+Segmentation,C017-primary,60,60,11632,11656,1,,0,0,1,0,1,,,,,
+Single object,C002-primary,1,48,0,35,1,2,1,0,0,0,0,0,0,1,0,0
+Single object,C002-primary,2,48,65,113,1,3,1,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,3,48,160,234,1,4,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,4,48,288,336,1,5,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,5,48,420,491,1,6,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,6,48,540,651,1,7,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,7,48,743,796,1,8,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,8,48,889,1115,1,9,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,9,48,1258,1312,0,,0,0,0,0,0,,,,,
+Single object,C002-primary,10,48,1340,1368,1,11,1,0,0,0,0,0,0,1,0,0
+Single object,C002-primary,11,48,1410,1441,1,12,1,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,12,48,1469,1504,1,13,0,0,0,0,0,0,0,0,1,0
+Single object,C002-primary,13,48,1556,1585,1,14,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,14,48,1618,1667,1,15,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,15,48,1741,1811,1,16,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,16,48,1870,2090,1,17,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,17,48,2179,2242,1,,0,0,0,0,0,,,,,
+Single object,C002-primary,18,48,2262,2299,1,19,1,0,0,0,0,0,0,1,0,0
+Single object,C002-primary,19,48,2318,2356,1,20,1,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,20,48,2414,2443,1,21,0,0,0,0,0,1,0,0,1,0
+Single object,C002-primary,21,48,2503,2536,1,22,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,22,48,2604,2644,1,23,0,0,0,1,0,0,0,0,0,0
+Single object,C002-primary,23,48,2898,2939,1,24,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,24,48,3045,3221,0,,0,0,0,0,0,,,,,
+Single object,C002-primary,25,48,3267,3294,1,26,1,0,0,0,0,0,0,0,0,0
+Single object,C002-primary,26,48,3342,3374,1,27,1,0,0,0,0,0,0,0,0,0
+Single object,C002-primary,27,48,3397,3426,1,28,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,28,48,3459,3500,1,29,0,0,0,0,0,0,0,0,0,0
+Single object,C002-primary,29,48,3520,3597,1,30,0,0,0,1,0,1,0,0,0,0
+Single object,C002-primary,30,48,3706,3750,1,31,0,0,0,0,0,0,0,0,0,0
+Single object,C002-primary,31,48,4080,4131,1,32,0,0,0,0,0,1,0,1,0,0
+Single object,C002-primary,32,48,4180,4362,0,,0,0,0,0,0,,,,,
+Single object,C002-primary,33,48,4413,4439,1,34,1,0,0,0,0,1,0,1,0,0
+Single object,C002-primary,34,48,4472,4503,1,35,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,35,48,4534,4605,1,36,0,0,0,1,0,0,0,0,0,0
+Single object,C002-primary,36,48,4798,4851,1,37,0,0,0,0,0,1,0,1,0,0
+Single object,C002-primary,37,48,4966,5008,1,38,0,0,0,1,0,0,0,0,0,0
+Single object,C002-primary,38,48,5068,5206,0,,0,0,0,0,0,,,,,
+Single object,C002-primary,39,48,5265,5297,1,40,1,0,0,0,0,0,0,1,0,0
+Single object,C002-primary,40,48,5558,5582,1,41,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,41,48,5653,5689,1,42,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,42,48,5788,5817,1,43,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,43,48,5863,5900,1,44,0,0,0,0,0,0,0,0,0,0
+Single object,C002-primary,44,48,6166,6216,1,45,0,0,0,0,0,1,0,0,0,0
+Single object,C002-primary,45,48,6294,6420,0,,0,0,0,0,0,,,,,
+Single object,C002-primary,46,48,6460,6482,1,47,1,0,0,0,0,0,0,1,0,0
+Single object,C002-primary,47,48,6544,6562,1,48,0,1,0,0,0,0,1,0,0,0
+Single object,C002-primary,48,48,6605,6623,1,,0,0,1,0,1,,,,,
+Multiple objects,C025-primary,1,64,0,42,1,2,1,0,0,0,0,0,0,1,0,0
+Multiple objects,C025-primary,2,64,104,141,1,3,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,3,64,202,246,1,4,0,0,0,0,0,0,0,0,0,0
+Multiple objects,C025-primary,4,64,306,395,1,5,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,5,64,497,597,1,6,0,0,0,0,0,0,0,0,0,0
+Multiple objects,C025-primary,6,64,667,872,1,7,0,0,0,0,0,0,0,0,0,0
+Multiple objects,C025-primary,7,64,1003,1281,1,8,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,8,64,1388,1445,1,9,0,0,0,0,0,0,0,0,0,0
+Multiple objects,C025-primary,9,64,1517,1723,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,10,64,1804,1832,1,11,1,0,0,0,0,0,0,1,0,0
+Multiple objects,C025-primary,11,64,1856,1878,1,12,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,12,64,1912,1974,1,13,0,0,0,0,0,0,0,0,0,0
+Multiple objects,C025-primary,13,64,2015,2311,1,14,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,14,64,2424,2475,1,15,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,15,64,2528,2826,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,16,64,3023,3053,1,17,1,0,0,0,0,0,0,1,0,0
+Multiple objects,C025-primary,17,64,3193,3213,1,18,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,18,64,3269,3376,1,19,1,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,19,64,3493,3579,1,20,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,20,64,3687,3915,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,21,64,3982,4008,1,22,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,22,64,4045,4116,1,23,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,23,64,4200,4243,1,24,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,24,64,4316,4395,1,25,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,25,64,4510,4736,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,26,64,4772,4801,1,27,1,0,0,0,0,0,0,1,0,0
+Multiple objects,C025-primary,27,64,4858,4878,1,28,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,28,64,4918,4976,1,29,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,29,64,5076,5149,1,30,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,30,64,5280,5348,1,31,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,31,64,5442,5604,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,32,64,5668,5694,1,33,1,0,0,0,0,0,0,1,0,0
+Multiple objects,C025-primary,33,64,5739,5760,1,34,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,34,64,5801,5907,1,35,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,35,64,6016,6118,1,36,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,36,64,6221,6369,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,37,64,6420,6443,1,38,1,0,0,0,0,1,0,1,0,0
+Multiple objects,C025-primary,38,64,6479,6511,1,39,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,39,64,6611,6668,1,40,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,40,64,6789,6880,1,41,0,0,0,1,0,1,0,0,0,0
+Multiple objects,C025-primary,41,64,6985,7036,1,42,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,42,64,7090,7174,1,43,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,43,64,7308,7493,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,44,64,7568,7596,1,45,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,45,64,7673,7704,1,46,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,46,64,7806,7869,1,47,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,47,64,7967,8046,1,48,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,48,64,8173,8238,1,49,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,49,64,8344,8393,1,50,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,50,64,8449,8537,1,51,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,51,64,8679,8751,1,52,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,52,64,8854,9018,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,53,64,9092,9122,1,54,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,54,64,9151,9189,1,55,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,55,64,9284,9328,1,56,1,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,56,64,9355,9452,1,57,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,57,64,9588,9660,1,58,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,58,64,9783,9891,1,59,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,59,64,10053,10131,1,60,0,0,0,0,0,1,0,0,0,0
+Multiple objects,C025-primary,60,64,10263,10445,0,,0,0,0,0,0,,,,,
+Multiple objects,C025-primary,61,64,10499,10551,1,62,1,1,1,0,0,0,0,0,1,1
+Multiple objects,C025-primary,62,64,10722,10750,1,63,1,1,1,0,0,0,0,1,0,0
+Multiple objects,C025-primary,63,64,10778,10830,1,64,1,1,1,1,0,0,0,0,0,0
+Multiple objects,C025-primary,64,64,10893,10935,1,,1,1,1,1,1,,,,,
+Point tracking,C006-primary,1,56,0,42,1,2,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,2,56,98,135,1,3,1,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,3,56,151,254,1,4,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,4,56,408,508,1,5,0,1,0,0,0,0,1,0,0,0
+Point tracking,C006-primary,5,56,576,674,1,6,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,6,56,759,858,1,7,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,7,56,910,1318,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,8,56,1395,1435,1,9,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,9,56,1463,1492,1,10,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,10,56,1522,1572,1,11,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,11,56,1621,1742,1,12,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,12,56,1842,2124,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,13,56,2180,2205,1,14,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,14,56,2227,2264,1,15,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,15,56,2314,2401,1,16,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,16,56,2543,2759,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,17,56,2923,2966,1,18,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,18,56,2990,3010,1,19,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,19,56,3156,3231,1,20,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,20,56,3403,3598,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,21,56,3622,3651,1,22,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,22,56,3781,3805,1,23,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,23,56,3990,4039,1,24,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,24,56,4078,4172,1,25,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,25,56,4377,4574,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,26,56,4599,4659,1,27,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,27,56,4732,4763,1,28,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,28,56,4875,4944,1,29,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,29,56,4975,5028,1,30,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,30,56,5151,5419,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,31,56,5491,5521,1,32,1,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,32,56,5610,5724,1,33,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,33,56,5771,5815,1,34,0,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,34,56,5878,6162,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,35,56,6234,6261,1,36,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,36,56,6280,6318,1,37,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,37,56,6362,6445,1,38,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,38,56,6494,6632,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,39,56,6709,6734,1,40,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,40,56,6755,6774,1,41,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,41,56,6826,6889,1,42,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,42,56,6941,7130,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,43,56,7196,7223,1,44,1,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,44,56,7242,7266,1,45,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,45,56,7306,7361,1,46,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,46,56,7420,7721,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,47,56,7825,7851,1,48,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,48,56,7876,7901,1,49,1,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,49,56,7938,7984,1,50,0,0,0,0,0,1,0,0,0,0
+Point tracking,C006-primary,50,56,8035,8240,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,51,56,8284,8311,1,52,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,52,56,8337,8449,1,53,1,0,0,0,0,0,0,1,0,0
+Point tracking,C006-primary,53,56,8502,8573,1,54,1,1,0,0,0,1,1,1,0,0
+Point tracking,C006-primary,54,56,8655,8790,0,,0,0,0,0,0,,,,,
+Point tracking,C006-primary,55,56,8803,8833,1,56,1,0,0,0,0,0,0,0,0,0
+Point tracking,C006-primary,56,56,8856,8877,1,,0,0,1,0,1,,,,,
+Optical flow,C010-primary,1,60,0,45,1,2,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,2,60,107,158,1,3,1,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,3,60,338,397,1,4,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,4,60,526,576,1,5,0,1,0,0,0,0,1,1,0,0
+Optical flow,C010-primary,5,60,662,708,1,6,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,6,60,785,887,1,7,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,7,60,1001,1212,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,8,60,1263,1289,1,9,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,9,60,1357,1382,1,10,1,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,10,60,1442,1509,1,11,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,11,60,1622,1739,1,12,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,12,60,1916,1975,1,13,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,13,60,2163,2355,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,14,60,2531,2559,1,15,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,15,60,2596,2622,1,16,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,16,60,2807,2862,1,17,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,17,60,3011,3104,1,18,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,18,60,3242,3372,1,19,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,19,60,3560,3770,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,20,60,3879,3907,1,21,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,21,60,3929,3948,1,22,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,22,60,4069,4121,1,23,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,23,60,4283,4364,1,24,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,24,60,4492,4583,1,25,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,25,60,4693,4893,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,26,60,4977,5006,1,27,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,27,60,5076,5094,1,28,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,28,60,5123,5150,1,29,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,29,60,5229,5251,1,30,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,30,60,5313,5435,1,31,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,31,60,5622,5692,1,32,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,32,60,5864,5958,1,33,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,33,60,5997,6069,1,34,0,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,34,60,6121,6330,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,35,60,6393,6424,1,36,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,36,60,6467,6486,1,37,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,37,60,6517,6588,1,38,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,38,60,6660,6742,1,39,0,0,0,1,0,1,0,0,0,0
+Optical flow,C010-primary,39,60,6828,6910,1,40,0,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,40,60,6985,7205,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,41,60,7269,7296,1,42,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,42,60,7326,7361,1,43,1,0,0,0,0,1,0,1,0,0
+Optical flow,C010-primary,43,60,7439,7530,1,44,1,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,44,60,7586,7693,1,45,1,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,45,60,7811,8011,1,46,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,46,60,8133,8376,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,47,60,8508,8547,1,48,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,48,60,8576,8633,1,49,1,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,49,60,8663,8769,1,50,1,0,0,0,0,1,0,0,0,0
+Optical flow,C010-primary,50,60,8852,9028,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,51,60,9122,9145,1,52,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,52,60,9219,9251,1,53,1,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,53,60,9375,9409,1,54,1,0,0,0,0,0,0,0,0,0
+Optical flow,C010-primary,54,60,9444,9506,1,55,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,55,60,9644,9742,1,56,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,56,60,9997,10187,0,,0,0,0,0,0,,,,,
+Optical flow,C010-primary,57,60,10263,10294,1,58,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,58,60,10361,10398,1,59,1,0,0,0,0,0,0,1,0,0
+Optical flow,C010-primary,59,60,10477,10497,1,60,0,1,0,0,0,0,1,0,0,0
+Optical flow,C010-primary,60,60,10552,10579,1,,0,0,1,0,1,,,,,
+Depth,C001-primary,1,62,0,48,1,2,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,2,62,126,281,1,3,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,3,62,483,526,1,4,0,1,0,0,0,0,1,0,0,0
+Depth,C001-primary,4,62,630,720,1,5,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,5,62,892,1020,1,6,0,0,0,0,0,0,0,0,0,0
+Depth,C001-primary,6,62,1133,1191,1,,0,0,0,0,0,,,,,
+Depth,C001-primary,7,62,1260,1293,1,8,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,8,62,1311,1344,1,9,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,9,62,1391,1444,1,10,0,0,0,0,0,1,0,1,0,0
+Depth,C001-primary,10,62,1508,1620,1,11,0,0,0,0,0,0,0,0,0,0
+Depth,C001-primary,11,62,1735,1948,1,12,1,0,0,0,0,0,0,0,0,0
+Depth,C001-primary,12,62,2016,2053,1,,0,0,0,0,0,,,,,
+Depth,C001-primary,13,62,2118,2148,1,14,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,14,62,2236,2271,1,15,1,0,0,0,0,0,0,0,0,0
+Depth,C001-primary,15,62,2326,2353,1,16,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,16,62,2415,2480,1,17,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,17,62,2578,2796,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,18,62,2823,2851,1,19,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,19,62,2915,2943,1,20,0,0,0,1,0,1,0,0,0,0
+Depth,C001-primary,20,62,3035,3072,1,21,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,21,62,3125,3221,1,22,0,0,0,0,0,0,0,0,1,0
+Depth,C001-primary,22,62,3318,3512,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,23,62,3546,3573,1,24,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,24,62,3680,3713,1,25,0,0,0,1,0,1,0,0,0,0
+Depth,C001-primary,25,62,3825,3912,1,26,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,26,62,4011,4184,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,27,62,4318,4345,1,28,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,28,62,4418,4436,1,29,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,29,62,4497,4542,1,30,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,30,62,4665,4794,1,31,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,31,62,4924,5162,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,32,62,5234,5261,1,33,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,33,62,5323,5374,1,34,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,34,62,5467,5526,1,35,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,35,62,5664,5885,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,36,62,5923,5950,1,37,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,37,62,6017,6039,1,38,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,38,62,6102,6152,1,39,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,39,62,6236,6410,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,40,62,6471,6499,1,41,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,41,62,6526,6558,1,42,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,42,62,6626,6693,1,43,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,43,62,6774,6960,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,44,62,7015,7042,1,45,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,45,62,7072,7107,1,46,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,46,62,7173,7227,1,47,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,47,62,7319,7504,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,48,62,7629,7661,1,49,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,49,62,7703,7723,1,50,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,50,62,7769,7867,1,51,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,51,62,7965,8113,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,52,62,8146,8172,1,53,1,0,0,0,0,0,0,1,0,0
+Depth,C001-primary,53,62,8218,8242,1,54,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,54,62,8323,8444,1,55,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,55,62,8523,8701,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,56,62,8759,8790,1,57,1,0,0,0,0,0,0,0,1,0
+Depth,C001-primary,57,62,8811,8843,1,58,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,58,62,8896,9058,1,59,0,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,59,62,9165,9685,1,60,1,0,0,0,0,1,0,0,0,0
+Depth,C001-primary,60,62,9862,10075,0,,0,0,0,0,0,,,,,
+Depth,C001-primary,61,62,10108,10145,1,62,1,1,0,0,0,0,1,0,1,0
+Depth,C001-primary,62,62,10231,10303,1,,1,1,1,1,1,,,,,
+Camera path,C015-primary,1,59,0,45,1,2,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,2,59,145,239,1,3,1,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,3,59,431,556,1,4,0,1,0,0,0,0,1,0,0,0
+Camera path,C015-primary,4,59,661,741,1,5,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,5,59,885,986,1,6,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,6,59,1105,1200,1,7,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,7,59,1322,1632,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,8,59,1702,1729,1,9,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,9,59,1750,1802,1,10,1,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,10,59,1848,1914,1,11,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,11,59,1982,2087,1,12,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,12,59,2175,2437,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,13,59,2498,2527,1,14,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,14,59,2547,2572,1,15,1,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,15,59,2653,2735,1,16,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,16,59,2811,3012,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,17,59,3090,3119,1,18,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,18,59,3139,3159,1,19,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,19,59,3197,3226,1,20,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,20,59,3282,3351,1,21,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,21,59,3447,3603,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,22,59,3629,3654,1,23,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,23,59,3686,3704,1,24,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,24,59,3781,3808,1,25,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,25,59,3848,3879,1,26,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,26,59,3922,4076,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,27,59,4196,4224,1,28,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,28,59,4266,4285,1,29,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,29,59,4325,4372,1,30,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,30,59,4449,4601,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,31,59,4712,4744,1,32,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,32,59,4803,4823,1,33,1,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,33,59,4859,4934,1,34,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,34,59,5003,5228,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,35,59,5289,5316,1,36,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,36,59,5346,5366,1,37,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,37,59,5417,5436,1,38,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,38,59,5475,5628,1,39,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,39,59,5733,5878,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,40,59,5898,5922,1,41,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,41,59,5970,5989,1,42,1,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,42,59,6022,6064,1,43,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,43,59,6126,6148,1,44,0,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,44,59,6191,6393,1,45,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,45,59,6515,6728,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,46,59,6762,6787,1,47,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,47,59,6873,6903,1,48,1,0,0,0,0,1,0,1,0,0
+Camera path,C015-primary,48,59,6942,7124,1,49,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,49,59,7265,7472,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,50,59,7508,7533,1,51,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,51,59,7657,7703,1,52,1,0,0,0,0,1,0,0,0,0
+Camera path,C015-primary,52,59,7728,7905,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,53,59,7939,7965,1,54,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,54,59,8035,8057,1,55,1,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,55,59,8106,8132,1,56,0,0,0,0,0,0,0,0,0,0
+Camera path,C015-primary,56,59,8518,8593,1,57,1,0,0,0,0,0,0,1,0,0
+Camera path,C015-primary,57,59,8642,8673,1,58,1,1,0,0,0,0,1,1,0,0
+Camera path,C015-primary,58,59,8741,8857,0,,0,0,0,0,0,,,,,
+Camera path,C015-primary,59,59,8918,8942,1,,0,0,1,0,1,,,,,
+Repetition count,C008-primary,1,7,0,43,1,2,1,0,0,0,0,0,0,1,0,0
+Repetition count,C008-primary,2,7,101,141,1,3,1,0,0,0,0,0,0,0,0,0
+Repetition count,C008-primary,3,7,265,377,1,4,0,0,0,0,0,1,0,0,0,0
+Repetition count,C008-primary,4,7,621,690,1,5,0,0,0,0,0,0,0,0,0,0
+Repetition count,C008-primary,5,7,786,828,1,6,0,1,0,1,0,0,1,0,0,0
+Repetition count,C008-primary,6,7,973,1043,1,7,0,0,0,0,0,1,0,0,0,0
+Repetition count,C008-primary,7,7,1129,1192,1,,0,0,1,0,1,,,,,
+Moment retrieval,C004-primary,1,9,0,43,1,2,1,0,0,0,0,0,0,1,0,0
+Moment retrieval,C004-primary,2,9,173,239,1,3,1,0,0,0,0,0,0,0,0,0
+Moment retrieval,C004-primary,3,9,312,341,1,4,0,0,0,0,0,1,0,0,0,0
+Moment retrieval,C004-primary,4,9,433,480,1,5,0,0,0,0,0,0,0,1,0,0
+Moment retrieval,C004-primary,5,9,553,622,1,6,1,1,0,0,0,0,1,0,0,0
+Moment retrieval,C004-primary,6,9,722,838,1,7,1,0,0,0,0,1,0,0,0,0
+Moment retrieval,C004-primary,7,9,949,1130,1,8,1,1,0,0,0,0,1,0,0,0
+Moment retrieval,C004-primary,8,9,1219,1319,0,,0,0,0,0,0,,,,,
+Moment retrieval,C004-primary,9,9,1373,1396,1,,0,0,1,0,1,,,,,
