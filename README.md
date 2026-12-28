@@ -38,7 +38,7 @@ uv tool install harbor==0.31.0
 CV=https://github.com/hokindeng/code-vision-bench/blob/v1.0/configs
 RAW=https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0
 
-# 1. Check your setup: nine inputs with known answers, 0.8 GB. No model, no key
+# 1. Check your setup: nine inputs with known answers, 1 GB. No model, no key
 harbor run -c $CV/oracle.yaml --job-name check
 
 # 2. A built-in agent on two short inputs. You pay your model provider
