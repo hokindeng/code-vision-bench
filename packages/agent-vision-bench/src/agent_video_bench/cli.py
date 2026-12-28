@@ -114,6 +114,15 @@ def parser():
     return p
 
 
+def sandbox_starts():
+    import subprocess
+    from code_vision.executor_linux import available
+    if not available():
+        return False
+    return subprocess.run([shutil.which("bwrap") or "bwrap", "--unshare-all", "--ro-bind", "/", "/", "--", "/usr/bin/true"],
+                          capture_output=True, timeout=10, check=False).returncode == 0
+
+
 def dispatch(args):
     if args.command == 'fleet-prepare':
         from .fleet import prepare
@@ -190,13 +199,9 @@ def dispatch(args):
         return {"contracts": registry(), "official_benchmarks_accepted": False}
     if args.command == "doctor":
         import os
-        import subprocess
-        from code_vision.executor_linux import available
-        check = subprocess.run([shutil.which("bwrap") or "bwrap", "--unshare-all", "--ro-bind", "/", "/", "--", "/usr/bin/true"],
-                               capture_output=True, timeout=10, check=False) if available() else None
         return {"environment": environment_identity(), "available_cpu_cores": len(os.sched_getaffinity(0)),
                 "local_two_core_slots": len(os.sched_getaffinity(0)) // 2,
-                "isolation_namespace_probe": bool(check and check.returncode == 0),
+                "isolation_namespace_probe": sandbox_starts(),
                 "paid_requests": 0, "gpu_operations": 0, "remote_workers_deployed": False}
     # The independent scorer/data environment deliberately excludes the Agent
     # runner and transaction kernel. Import them only for campaign operations.
@@ -211,6 +216,9 @@ def dispatch(args):
         root = Path(args.root).resolve()
         if root.exists():
             raise Invalid("Demo destination must be new; resume the existing campaign instead")
+        if not args.prepare_only and not sandbox_starts():
+            raise Invalid("The bubblewrap sandbox cannot start here, so no program of the agent would run. "
+                          "See 'Install and test' in packages/agent-vision-bench/README.md")
         paths = make_samples(root / "data")
         locked = prepare(root / "campaign", demo_config(), paths)
         if args.prepare_only:
@@ -264,8 +272,11 @@ def dispatch(args):
 
 def main():
     try:
-        result = dispatch(parser().parse_args())
+        args = parser().parse_args()
+        result = dispatch(args)
         print(canonical(result))
+        if args.command == "demo" and result.get("valid_trials", 0) < result.get("planned_trials", 0):
+            return 1
         if result.get("needs_review") or result.get("status", {}).get("needs_review"):
             return 3
         return 0

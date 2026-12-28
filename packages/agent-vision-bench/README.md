@@ -30,7 +30,7 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s packages/agent-vision-bench/tests
 ```
 
-`doctor` should report `"isolation_namespace_probe": true`. Ubuntu 24.04 restricts unprivileged user namespaces, so the sandbox needs an AppArmor profile that permits them for `bwrap`. The FFmpeg tests need `ffmpeg`. The tests that load specialist weights need PyTorch, and the comparisons with the official scorers need `AVB_REFERENCE_ROOT`. They are skipped otherwise.
+`doctor` has to report `"isolation_namespace_probe":true`. Ubuntu 24.04 restricts unprivileged user namespaces, so the sandbox needs an AppArmor profile that permits them for `bwrap`. Without it, `demo` stops with an error. A good `demo` ends with `"valid_trials":18` of 18. It exits with an error if a trial has no valid prediction. The HTTP tests need `curl` and the FFmpeg tests `ffmpeg`. The tests that load specialist weights need PyTorch, and the comparisons with the official scorers need `AVB_REFERENCE_ROOT`. They are skipped otherwise.
 
 ## Run an experiment
 
@@ -39,4 +39,4 @@ python3 -m venv .venv
 3. Provide a model endpoint and Codex CLI 0.177.4.
 4. `avb prepare` freezes inputs, limits and prices. `avb run` executes, `avb seal` closes the predictions, `avb evaluate` scores them and `avb report` writes the tables.
 
-The paper used GPT-6.3 Astra with up to 64 requests and one hour per input. `src/` is the version that ran the experiment. Only a person's name in the approval fields and one display label were replaced. The scripts that spread the work over our own machines are not included.
+The paper used GPT-6.3 Astra with up to 64 requests and one hour per input. `src/` is the version that ran the experiment, with three kinds of change. A person's name in the approval fields and one display label were replaced. Answers with numbers above a billion are refused, and very long lists of tracks no longer exhaust the memory. Error messages say more. The published scores do not move. The scripts that spread the work over our own machines are not included.

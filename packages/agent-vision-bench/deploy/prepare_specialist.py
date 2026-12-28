@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -73,7 +74,9 @@ SPECIALISTS = {
 
 
 def git(directory, *arguments):
-    return subprocess.run(['git', '-C', str(directory), *arguments], check=True, stdout=subprocess.PIPE, text=True).stdout
+    # Large files that the sources keep in Git LFS are not needed: the weights come from the links in docs/specialists.md.
+    return subprocess.run(['git', '-C', str(directory), *arguments], check=True, stdout=subprocess.PIPE, text=True,
+                          env={**os.environ, 'GIT_LFS_SKIP_SMUDGE': '1'}).stdout
 
 
 def clone(repository, commit, target):
