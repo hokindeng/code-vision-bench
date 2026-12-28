@@ -64,6 +64,12 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
 
 
+def sample_json(row):
+    """What the verifier knows about the input."""
+    return dump({**{k: row[k] for k in ("name", "task", "task_id", "input_id", "metric", "higher_is_better", "online",
+                                        "width", "height", "timestamps_s", "inputs")}, "frame_count": row["frames"]})
+
+
 def fallback_source():
     text = (PACKAGE / "evaluation.py").read_text(encoding="utf-8")
     function = next(n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == "fixed_fallback")
@@ -117,13 +123,20 @@ class Builder:
         for name in modules:
             self.copy(PACKAGE / (name + ".py"), folder / "agent_video_bench" / (name + ".py"), {})
 
+    def verifier(self, tests):
+        """The scorer without its two input files. replay.py runs the same folder on the host."""
+        for name in ("score.py", "commits.py"):
+            self.copy(TEMPLATES / "verifier" / name, tests / name, {})
+        self.library(tests / "lib", VERIFIER_LIB)
+        self.write(tests / "lib/agent_video_bench/fallback.py", self.fallback)
+
     def task(self, row):
         task, tokens = self.out / "tasks" / row["name"], self.tokens(row)
         mode = TEMPLATES / ("online" if row["online"] else "offline")
         environment, tests, solution = task / "environment", task / "tests", task / "solution"
         files = [(TEMPLATES / "task.toml", task), (mode / "instruction.md", task),
                  *((mode / n, environment) for n in ("Dockerfile", "avb.py", "prepare.py")),
-                 *((TEMPLATES / "verifier" / n, tests) for n in ("Dockerfile", "test.sh", "score.py", "commits.py")),
+                 *((TEMPLATES / "verifier" / n, tests) for n in ("Dockerfile", "test.sh")),
                  (TEMPLATES / "fetch.py", tests),
                  *((mode / n, solution) for n in ("solve.sh", "oracle.py")),
                  (TEMPLATES / "solution/perfect.py", solution), (TEMPLATES / "fetch.py", solution)]
@@ -135,13 +148,10 @@ class Builder:
         for source, folder in files:
             self.copy(source, folder / source.name, tokens)
         self.library(server / "lib", AGENT_LIB)
-        self.library(tests / "lib", VERIFIER_LIB)
-        self.write(tests / "lib/agent_video_bench/fallback.py", self.fallback)
+        self.verifier(tests)
         self.write(environment / "config.json", dump({k: row[k] for k in (
             "name", "task", "task_id", "input_id", "online", "media", "frames", "frames_exact")}))
-        self.write(tests / "sample.json", dump({
-            **{k: row[k] for k in ("name", "task", "task_id", "input_id", "metric", "higher_is_better", "online",
-                                   "width", "height", "timestamps_s", "inputs")}, "frame_count": row["frames"]}))
+        self.write(tests / "sample.json", sample_json(row))
 
     def registry(self, rows):
         self.write(self.out / "registry.json", json.dumps([{

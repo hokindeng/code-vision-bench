@@ -1,0 +1,1 @@
+RUN pip install --no-cache-dir --disable-pip-version-check filelock==4.2.4 fsspec==2026.6.0 jinja2==3.1.6 markupsafe==3.0.3 mpmath==1.3.0 setuptools==75.8.0 sympy==1.13.1 typing_extensions==4.16.0 && pip install --no-cache-dir --disable-pip-version-check --no-deps --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
