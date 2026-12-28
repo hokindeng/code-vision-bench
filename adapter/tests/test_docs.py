@@ -46,18 +46,25 @@ class Pages(unittest.TestCase):
                     if anchor and target.suffix == ".md":
                         self.assertIn(anchor, anchors(target))
 
-    def test_first_table_is_the_result_file(self):
+    def test_first_table_is_the_result_files(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
-        shown = {m[0]: m[1:] for m in re.findall(r"^\| ([^|]+?) \| (\d+) \| [^|]*([↑↓]) \| ([\d.*]+) \| ([\d.*]+) \|", text, re.M)}
+        shown = {m[0]: m[1:] for m in re.findall(r"^\| ([^|]+?) \| (\d+) \| [^|]*([↑↓]) \| ([\d.*]+) \| ([\d.*]+) \| ([\d.*]+) \| ([\d.*]+) \|", text, re.M)}
         self.assertEqual(set(shown), set(ROWS))
-        with open(ROOT / "results/first-attempts.csv", encoding="utf-8") as stream:
-            rows = {r["task"]: r for r in csv.DictReader(stream) if r["split"] == "All"}
-        for name, (inputs, arrow, agent, specialist) in shown.items():
-            row = rows[ROWS[name]]
-            a, s, up = float(row["agent"]), float(row["specialist"]), row["direction"] == "up"
-            with self.subTest(task=name):
-                self.assertEqual((inputs, arrow), (row["n"], "↑" if up else "↓"))
-                self.assertEqual((agent, specialist), (f"**{a:.3f}**", f"{s:.3f}") if (a > s) == up else (f"{a:.3f}", f"**{s:.3f}**"))
+        for file, column in (("completed", 2), ("first-attempts", 4)):
+            with open(ROOT / f"results/{file}.csv", encoding="utf-8") as stream:
+                rows = {r["task"]: r for r in csv.DictReader(stream) if r["split"] == "All"}
+            for name, (inputs, arrow, *numbers) in shown.items():
+                row, (agent, specialist) = rows[ROWS[name]], numbers[column - 2:column]
+                a, s, up = float(row["agent"]), float(row["specialist"]), row["direction"] == "up"
+                with self.subTest(task=name, file=file):
+                    self.assertEqual((inputs, arrow), (row["n"], "↑" if up else "↓"))
+                    self.assertEqual((agent, specialist), (f"**{a:.3f}**", f"{s:.3f}") if (a > s) == up else (f"{a:.3f}", f"**{s:.3f}**"))
+
+    def test_authors_have_one_order(self):
+        cited = re.search(r"author = \{(.+)\}", (ROOT / "README.md").read_text(encoding="utf-8"))[1].split(" and ")
+        file = re.findall(r'given-names: "(.+)"\n    family-names: "(.+)"', (ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+        self.assertEqual(cited, [f"{family}, {given}" for given, family in file])
+        self.assertEqual(len(cited), 21)
 
     def test_commands_name_existing_files(self):
         for page in PAGES:

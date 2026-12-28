@@ -15,19 +15,19 @@
 </p>
 <p align="center"><sub>Real predictions. For each task: the input in the middle of the score differences, among inputs where both gave a valid first answer. The scores are for that input only. <a href="#about-the-picture">Sources</a></sub></p>
 
-| Task | Inputs | Metric | Agent | Specialist | Name of the specialist |
-| --- | ---: | --- | ---: | ---: | --- |
-| Segmentation | 30 | J&F ↑ | **0.765** | 0.731 | ReferFormer |
-| Point tracking | 75 | AJ ↑ | **0.749** | 0.707 | CoTracker3 |
-| Metric depth | 9 | AbsRel ↓ | **0.127** | 0.207 | Metric Video Depth Anything |
-| Camera trajectory | 11 | ATE RMSE ↓ | **0.116** | 0.126 | DROID-SLAM |
-| Moment retrieval | 98 | mAP ↑ | **0.579** | 0.434 | CG-DETR |
-| Repetition counting | 24 | Normalized MAE ↓ | 2.642 | **0.826** | IVAC-P2L |
-| Single-object tracking | 31 | Success AUC ↑ | 0.714 | **0.733** | MixFormerV2-B |
-| Multi-object tracking | 13 | HOTA ↑ | 0.369 | **0.516** | DiffMOT |
-| Optical flow | 12 | EPE ↓ | 5.303 | **1.690** | VideoFlow |
+| Task | Inputs | Metric | Agent | Specialist | Agent, first attempt | Specialist, first attempt | Name of the specialist |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| Segmentation | 30 | J&F ↑ | **0.846** | 0.731 | **0.765** | 0.731 | ReferFormer |
+| Point tracking | 75 | AJ ↑ | **0.780** | 0.707 | **0.749** | 0.707 | CoTracker3 |
+| Metric depth | 9 | AbsRel ↓ | **0.127** | 0.207 | **0.127** | 0.207 | Metric Video Depth Anything |
+| Camera trajectory | 11 | ATE RMSE ↓ | **0.116** | 0.126 | **0.116** | 0.126 | DROID-SLAM |
+| Moment retrieval | 98 | mAP ↑ | **0.579** | 0.495 | **0.579** | 0.434 | CG-DETR |
+| Repetition counting | 24 | Normalized MAE ↓ | 2.642 | **0.826** | 2.642 | **0.826** | IVAC-P2L |
+| Single-object tracking | 31 | Success AUC ↑ | 0.730 | **0.733** | 0.714 | **0.733** | MixFormerV2-B |
+| Multi-object tracking | 13 | HOTA ↑ | 0.397 | **0.516** | 0.369 | **0.516** | DiffMOT |
+| Optical flow | 12 | EPE ↓ | 2.837 | **1.690** | 5.303 | **1.690** | VideoFlow |
 
-↑ higher is better, ↓ lower is better. The agent is Codex CLI 0.177.4 with GPT-6.3 Astra, the same for every task. These are first attempts on all 303 inputs, and a missing answer counts with a substitute score. The table does not show that either system is better overall. [What it shows and what it does not](#what-the-comparison-shows)
+↑ higher is better, ↓ lower is better. The agent is Codex CLI 0.177.4 with GPT-6.3 Astra, the same for every task. **21 answers were missing at the first attempt and were filled in later. The same five tasks lead either way.** In the first-attempt columns a missing answer counts with a substitute score. If you run your own agent once, compare it with the first-attempt columns. The table does not show that either system is better overall. [What it shows and what it does not](#what-the-comparison-shows)
 
 ## Test your own agent
 
@@ -48,7 +48,7 @@ harbor run -c $CV/quick.yaml -a codex -m openai/YOUR-MODEL --job-name first
 curl -LO $RAW/examples/my_agent.py
 PYTHONPATH=. harbor run -c $CV/quick.yaml -a my_agent:MyAgent --job-name mine
 
-# 4. The table above, for your job
+# 4. Your scores, next to the first attempts of the paper
 uv run $RAW/report.py jobs/first
 ```
 
@@ -58,11 +58,11 @@ Then use `sample.yaml` for one input of each task, or `full.yaml` for all 303. *
 - [Requirements, rules and differences from the paper](docs/harbor.md). The inputs, scorer and time limit are those of the paper. No agent with a model has been run through the Harbor version yet, so we make no claim that scores are the same.
 - [Send us a result](CONTRIBUTING.md#send-us-a-result).
 
-The agent gets the frames and one question, and has one hour. The reference answers stay in a separate container without network. In the two box-tracking tasks the agent sees frame *t* + 1 only after it has committed its answer for frame *t*.
+The agent gets the frames and one question, and has one hour. During that hour it can reach only its model and the place where it hands in its answer. When the hour is over the answer is final. The reference answers stay in a separate container without network. [What this protects against](docs/harbor.md#what-the-sandbox-guarantees) In the two box-tracking tasks the agent sees frame *t* + 1 only after it has committed its answer for frame *t*.
 
 ## What the comparison shows
 
-- **Five averages favor the agent, four favor the specialist.** Input by input, the agent wins more often than it loses in six tasks. The sixth is counting: it wins 14 of 24 videos and ties on five, yet has the worse average, because one video with no complete repetition makes up 95% of its error.
+- **Five averages favor the agent, four favor the specialist,** in both pairs of columns. The points below are about first attempts, which our test was planned for. Input by input, the agent wins more often than it loses in six tasks. The sixth is counting: it wins 14 of 24 videos and ties on five, yet has the worse average, because one video with no complete repetition makes up 95% of its error.
 - **Most of these differences could be chance.** No full task met all the conditions we had set in advance for calling the agent better. After correction for nine tests only moment retrieval has a small p-value (0.0081), and eleven missing specialist answers inflate that gap. The study shows neither that the agent is better overall nor that the two are equal.
 - **One group met the rule: the 47 point-tracking videos of a robot moving blocks**, all from RGB-Stacking and kept out of our development. The agent led on 42, by 8.50 AJ points on average (Holm p = 0.0432). On the 28 DAVIS videos it trailed by 2.89.
 - **Small tasks say little.** Depth has nine inputs from one source, and camera trajectory has eleven from two.
@@ -79,9 +79,9 @@ The agent gets the frames and one question, and has one hour. The reference answ
 
 ## How failures are counted
 
-Both systems gave a valid answer on **282 of 303** first attempts. The agent missed ten answers and the specialists missed eleven, all of them in moment retrieval. The table above gives each missing answer a fixed substitute, such as empty masks.
+Both systems gave a valid answer on **282 of 303** first attempts. The agent missed ten answers and the specialists missed eleven, all of them in moment retrieval. The first-attempt columns give each missing answer a fixed substitute, such as empty masks.
 
-A second, exploratory comparison fills these 21 gaps with later runs and with two answers rebuilt from recorded tracking boxes. The budgets differ, so it cannot replace the first one. **Six of nine gaps change in size, and none changes direction.**
+The main columns fill these 21 gaps with later runs and with two answers rebuilt from recorded tracking boxes. The budgets differ, so this comparison is exploratory and does not replace the planned test of first attempts. **Six of nine gaps change in size, and none changes direction.**
 
 <p align="center">
   <a href="study/README.md#compare-the-same-inputs">
@@ -93,7 +93,7 @@ A second, exploratory comparison fills these 21 gaps with later runs and with tw
 </p>
 
 - **Point tracking.** The lead over CoTracker3 is **4.25 AJ points** on first attempts and **7.31** after completion. The three added answers replace a large penalty for missing files. [Rebuild the comparison](study/README.md#rebuild-the-point-tracking-comparison)
-- **Moment retrieval.** The eleven missing specialist answers inflate the first gap to **14.44 mAP points**. With a repaired specialist it is **8.33**, and no longer significant: Holm p = 0.2808 for this repair alone, 0.2106 after completing all tasks. [Why the two values differ](study/README.md#why-the-adjustment-changes)
+- **Moment retrieval.** The eleven missing specialist answers inflate the first gap to **14.44 mAP points**. With a [repaired specialist](docs/specialists.md#moment-retrieval-cg-detr), run again on all 98 inputs, it is **8.33**, and no longer significant: Holm p = 0.2808 for this repair alone, 0.2106 after completing all tasks. [Why the two values differ](study/README.md#why-the-adjustment-changes)
 
 [Scores and counts](results/comparison.svg) · [First attempts](results/first-attempts.csv) · [Completed pairs](results/completed.csv) · [What changed](results/transitions.csv) · [All results](results/RESULTS.md) · [Protocol](results/PROTOCOL.md)
 
@@ -168,7 +168,7 @@ CC BY-NC 4.0 for our own files, see [LICENSE](LICENSE). The videos, reference an
 ```bibtex
 @misc{codevision2026,
   title  = {Coding Agents Are State-of-the-Art Computer Vision Models},
-  author = {Luo, Zixuan and Luo, Dezhi and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Zee, Desmond and Tong, Jingqi and Cai, Zhongang and Yang, Lei and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and Yang, Mengyue and Huang, Ziqi and An, Xiang and Liu, Ziwei and Wang, Maijunxian and Ji, Ran and Deng, Hokin},
+  author = {Luo, Zixuan and Luo, Dezhi and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Zee, Desmond and Tong, Jingqi and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and An, Xiang and Yang, Mengyue and Huang, Ziqi and Liu, Ziwei and Yang, Lei and Cai, Zhongang and Wang, Maijunxian and Ji, Ran and Deng, Hokin},
   year   = {2026},
   url    = {https://code-vision-model.com/}
 }

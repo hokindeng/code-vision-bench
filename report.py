@@ -9,7 +9,8 @@ seven metrics are plain means over the inputs of a task. An input without a vali
 paper's fixed substitute score, also after an error of the agent or its model. There is no overall number.
 
 If an input was run more than once, its first attempt counts. Jobs with several agents give one table for each.
-The two columns of the paper appear only where every input of the task was scored.
+The two columns of the paper appear only where every input of the task was scored. They are its first attempts, because one
+run of your agent is a first attempt too. The main table of the paper has later answers in place of 21 missing ones.
 """
 import argparse
 import json
@@ -97,7 +98,7 @@ def table(scores):
 
 
 def show(rows):
-    head = ("Task", "Metric", "Scored", "Delivered", "Score", "Paper: agent", "Paper: specialist")
+    head = ("Task", "Metric", "Scored", "Delivered", "Score", "Paper, first attempt: agent", "specialist")
     number = lambda x: "" if x is None else f"{x:.4f}"  # noqa: E731
     lines = [head] + [(r["task"], f"{r['metric']} {'↑' if r['higher_is_better'] else '↓'}", f"{r['scored']}/{r['total']}",
                        str(r["delivered"]), number(r["score"]), number(r["paper_agent"]), number(r["paper_specialist"])) for r in rows]
