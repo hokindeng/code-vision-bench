@@ -6,7 +6,7 @@ There are three ways, depending on where your agent runs.
 
 | Your agent | Use |
 | --- | --- |
-| is one that Harbor has | `-a codex -m openai/YOUR-MODEL` or `-a claude-code -m anthropic/YOUR-MODEL`. `harbor run --help` lists the names. [Others need more hosts for their setup](harbor.md#installing-other-agents) |
+| is one that Harbor has | `-a codex -m openai/YOUR-MODEL` or `-a claude-code -m anthropic/YOUR-MODEL`. `harbor run --help` lists the names. Set the key of the model first, `export OPENAI_API_KEY=...` or `export ANTHROPIC_API_KEY=...`. [Others need more hosts for their setup](harbor.md#installing-other-agents), and [Gemini needs a relay](harbor.md#gemini) |
 | is a loop on your computer that sends shell commands | [`examples/my_agent.py`](../examples/my_agent.py), below |
 | is a program that has to be installed in the container | [a small class](#an-agent-that-runs-in-the-container) |
 
@@ -59,7 +59,8 @@ class MyCli(BaseInstalledAgent):
 
     @with_prompt_template
     async def run(self, instruction, environment, context):
-        await self.exec_as_agent(environment, f"~/.local/bin/my-command {shlex.quote(instruction)}")
+        command = f"~/.local/bin/my-command {shlex.quote(instruction)}"
+        await self.exec_as_agent(environment, f"{command} 2>&1 | tee /logs/agent/output.txt")  # kept in the job folder
 ```
 
 ```sh
@@ -67,7 +68,7 @@ PYTHONPATH=. harbor run -c <config> -a my_cli:MyCli \
   --allow-agent-host api.example.com --ae MY_API_KEY=$MY_API_KEY
 ```
 
-Name every host the agent needs during its hour. Get the wheels for Linux and Python 3.12. The container has Python 3.12, NumPy, SciPy, Pillow, OpenCV, Node 22, npm, git, curl and ripgrep, and the agent is the user `agent`. The Harbor documentation has [more on custom agents](https://docs.harborframework.com/agents/custom-agents), such as reading tokens and trajectories.
+Everything in `/logs/agent` ends up in `agent/` of the trial. Let your program print its commands there: it is the only record of what the agent did. Name every host the agent needs during its hour. Get the wheels for Linux and Python 3.12. The container has Python 3.12, NumPy, SciPy, Pillow, OpenCV, Node 22, npm, git, curl and ripgrep, and the agent is the user `agent`. The Harbor documentation has [more on custom agents](https://docs.harborframework.com/agents/custom-agents), such as reading tokens and trajectories.
 
 ## What the agent finds
 

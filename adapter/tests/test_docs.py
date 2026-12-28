@@ -83,6 +83,19 @@ class Pages(unittest.TestCase):
                 self.assertIn(value, text, name)
 
 
+class GeminiRelay(unittest.TestCase):
+    def test_only_calls_to_a_model_pass(self):
+        spec = importlib.util.spec_from_file_location("gemini_relay", ROOT / "examples/gemini_relay.py")
+        relay = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(relay)
+        for path in ("/v1beta/models", "/v1beta/models?key=a-b_C&pageSize=5", "/v1/models/gemini-x.1", "/v1beta/models/gemini-x:generateContent",
+                     "/v1beta/models/gemini-x:streamGenerateContent?alt=sse"):
+            self.assertTrue(relay.MODEL_CALL.fullmatch(path), path)
+        for path in ("/", "/dm-tapnet/tapvid_davis.zip", "http://storage.googleapis.com/dm-tapnet/tapvid_davis.zip", "/v1beta/files", "/v1beta/models/../files",
+                     "//storage.googleapis.com/v1beta/models", "/v1beta/models/x:batchGenerateContent", "/v1beta/models?a=/x", "/v1beta/models\n", "/v1beta/models/a/b"):
+            self.assertFalse(relay.MODEL_CALL.fullmatch(path), path)
+
+
 HAVE = all(importlib.util.find_spec(m) for m in ("harbor", "numpy", "PIL", "cv2"))
 
 

@@ -25,7 +25,7 @@ How others can run the agent, or "not public":
 
 The job folder holds the submitted answers, so we can score them again with `harbor job regrade`. It also shows the hosts, the setup and the commands of the agent. The reference answers are public and [your setup code is trusted](docs/harbor.md#what-the-sandbox-guarantees), so this folder is what makes a result credible. **Look for keys in it before you upload it.** Without the folder we list a result as reported by its authors, not as checked by us.
 
-Please report failures as they are. An input where the agent or its provider failed counts with the substitute score. Do not run it a second time.
+Please report failures as they are. An input where the agent or its provider failed counts with the substitute score. Do not run it a second time. The one exception are inputs that `report.py` lists as without a score. [Which ones these are](docs/harbor.md#inputs-without-a-score)
 
 ## Report a problem
 

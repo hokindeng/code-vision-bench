@@ -16,6 +16,8 @@ import argparse
 import json
 import math
 import pathlib
+import re
+import shlex
 import sys
 
 TASKS = {  # folder name: (metric, higher is better, inputs, agent in the paper, specialist in the paper)
@@ -29,6 +31,11 @@ TASKS = {  # folder name: (metric, higher is better, inputs, agent in the paper,
     "repetition-counting": ("normalized_MAE", False, 24, 2.6425, 0.8262),
     "moment-retrieval": ("moment_mAP", True, 98, 0.5787, 0.4343),
 }
+
+# Hosts that lead to reference answers when a run opens them, and the tasks concerned. See docs/harbor.md.
+GITHUB = ("moment-retrieval", "single-object-tracking")
+ANSWER_HOSTS = {"huggingface.co": tuple(TASKS), "hf.co": tuple(TASKS), "googleapis.com": ("point-tracking",), "github.com": GITHUB,
+                "githubusercontent.com": GITHUB, "pypi.org": GITHUB, "pythonhosted.org": GITHUB, "debian.org": GITHUB}
 
 
 def aggregate(task, scores):
@@ -59,21 +66,51 @@ def system_of(result):
     return (info.get("name") or "unknown agent") + (f", {model}" if model else "")
 
 
+def input_name(trial, result):
+    return result.get("task_name", trial.name).split("/")[-1]
+
+
+def answer_hosts(trial, result):
+    """Hosts that this trial opened and that lead to the reference answer of its own task."""
+    config = result.get("config") or {}
+    hosts = {h for part in ("agent", "environment") for h in (config.get(part) or {}).get("extra_allowed_hosts") or []}
+    try:  # the host of a built-in agent's model, which Harbor adds itself
+        hosts |= set(re.findall(r"Allowlisting inference host '([^']+)'", (trial / "trial.log").read_text(encoding="utf-8", errors="replace")))
+    except OSError:
+        pass
+    task = input_name(trial, result).split("__")[0]
+    return {h for h in hosts for known, tasks in ANSWER_HOSTS.items() if task in tasks and ("." + h.lower()).endswith("." + known)}
+
+
+def again(folder, trials):
+    """The command that repeats the trials without a score, if their errors tell them from the trials with one."""
+    error = lambda result: (result.get("exception_info") or {}).get("exception_type")  # noqa: E731
+    lost = {error(r) for _, r, s in trials if s is None}
+    if None in lost or lost & {error(r) for _, r, s in trials if s is not None}:
+        return None
+    return " ".join(["harbor job resume -p", shlex.quote(str(folder)), *(f"-f {e}" for e in sorted(lost))])
+
+
 def read_jobs(folders):
-    """({system: {input name: score}}, {system: {input name: why there is no score}}, notes)"""
-    trials, notes = [], []
+    """({system: {input name: score}}, {system: {input name: why there is no score}}, {system: {host: tasks}}, notes)"""
+    trials, notes, opened = [], [], {}
     for folder in folders:
         found = [p.parent for p in sorted(folder.glob("*/result.json"))]
         if not found:
             sys.exit(f"{folder} holds no Harbor trials. Give the folder of one job, for example jobs/first.")
-        trials += [(t, read_json(t / "result.json") or {}, read_json(t / "verifier/score.json")) for t in found]
+        found = [(t, read_json(t / "result.json") or {}, read_json(t / "verifier/score.json")) for t in found]
+        if any(s is None for _, _, s in found) and (command := again(folder, found)):
+            notes.append(f"To run the inputs without a score again: {command}")
+        trials += found
     scored, lost = {}, {}
     for trial, result, score in sorted(trials, key=lambda t: t[1].get("started_at") or ""):
         system = system_of(result)
         scores, failures = scored.setdefault(system, {}), lost.setdefault(system, {})
+        if system != "oracle":
+            for host in answer_hosts(trial, result):
+                opened.setdefault(system, {}).setdefault(host, set()).add(input_name(trial, result).split("__")[0])
         if score is None or score.get("schema") != "code-vision.score.v1":
-            name = result.get("task_name", trial.name).split("/")[-1]
-            failures.setdefault(name, (result.get("exception_info") or {}).get("exception_type") or "no score.json")
+            failures.setdefault(input_name(trial, result), (result.get("exception_info") or {}).get("exception_type") or "no score.json")
         elif score["name"] in scores:
             notes.append(f"{score['name']} was run more than once. The first attempt counts; {trial.name} is not used.")
         else:
@@ -81,7 +118,7 @@ def read_jobs(folders):
     for system, failures in lost.items():
         for name in set(failures) & set(scored[system]):
             del failures[name]
-    return scored, lost, notes
+    return scored, lost, opened, notes
 
 
 def table(scores):
@@ -116,20 +153,23 @@ def main():
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    scored, lost, notes = read_jobs(args.jobs)
+    scored, lost, opened, notes = read_jobs(args.jobs)
     out = []
     for system, scores in scored.items():
         rows = table(scores)
-        out.append({"system": system, "rows": rows, "without_score": lost[system]})
+        hosts = {host: sorted(tasks) for host, tasks in sorted(opened.get(system, {}).items())}
+        out.append({"system": system, "rows": rows, "without_score": lost[system], "opened_answer_hosts": hosts})
         print(f"\n{system}")
         if rows:
             show(rows)
         if any(r["scored"] != r["total"] for r in rows):
             print("Not every input was scored, so this is not a result to compare with the paper.")
         if lost[system]:
-            print(f"{len(lost[system])} inputs without a score. They are not in the table. Run them again:")
+            print(f"{len(lost[system])} inputs without a score. They are not in the table:")
             for name, reason in sorted(lost[system].items()):
                 print(f"  {name}: {reason}")
+        for host, tasks in hosts.items():
+            print(f"{host} was open. It leads to reference answers of {', '.join(tasks)}. Say so when you report these rows.")
     for note in notes:
         print(note)
     if args.json:

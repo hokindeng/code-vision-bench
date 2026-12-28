@@ -38,10 +38,11 @@ uv tool install harbor==0.31.0
 CV=https://github.com/hokindeng/code-vision-bench/blob/v1.0/configs
 RAW=https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0
 
-# 1. Check your setup: nine inputs with known answers, 0.8 GB. No model
+# 1. Check your setup: nine inputs with known answers, 0.8 GB. No model, no key
 harbor run -c $CV/oracle.yaml --job-name check
 
 # 2. A built-in agent on two short inputs. You pay your model provider
+export OPENAI_API_KEY=...        # for claude-code: ANTHROPIC_API_KEY
 harbor run -c $CV/quick.yaml -a codex -m openai/YOUR-MODEL --job-name first
 
 # 3. Your own agent. This example calls no model, so it is free to try
@@ -51,6 +52,8 @@ PYTHONPATH=. harbor run -c $CV/quick.yaml -a my_agent:MyAgent --job-name mine
 # 4. Your scores, next to the first attempts of the paper
 uv run $RAW/report.py jobs/first
 ```
+
+The setup is fine if step 1 ends without errors and `report.py jobs/check` shows 1 delivered answer for each task, with the best possible score: 1 for segmentation, point tracking, multi-object tracking and moment retrieval, 0 for depth, camera trajectory, counting and flow, and 0.95 for single-object tracking, [where 1 cannot be reached](docs/harbor.md#read-the-score).
 
 Then use `sample.yaml` for one input of each task, or `full.yaml` for all 303. **The full run is large.** It downloads 18.8 GB of inputs and reference answers. In the paper the 303 first attempts took 52.7 hours of session time, 153.8 million input tokens and 4.6 million output tokens.
 
@@ -125,7 +128,7 @@ python3 -B study score --shift 1      # score a synthetic track that is one pixe
 python3 -B study score --shift 0.99   # 0.01 pixel closer: AJ 1.00, because the threshold is strict
 ```
 
-The [analysis](results/reproduce.py) starts from aggregates, and takes the intervals and raw p-values as given. To compute every score again from the predictions, see [the adapter](adapter/README.md#when-the-dataset-changes). This gave the published value for all 691 scored results. [Score your own coordinates](study/README.md#score-one-track)
+The [analysis](results/reproduce.py) starts from aggregates, and takes the intervals and raw p-values as given. To compute every score again from the predictions, see [the adapter](adapter/README.md#when-the-dataset-changes). This gave the published value for all 691 scores in the dataset. The answers of the repaired retrieval specialist are not there, so its 0.495 cannot be computed again from here. We give [two averages](results/retrieval.csv), one for the 87 inputs it had answered before and one for the 11 new ones. [Score your own coordinates](study/README.md#score-one-track)
 
 ## The runner of the paper
 
@@ -139,14 +142,14 @@ python3 -m venv .venv
 .venv/bin/avb demo runs/demo
 ```
 
-This needs Linux, Python 3.12, `bubblewrap` and `libseccomp`.
+This needs Linux, Python 3.12, `bubblewrap` and `libseccomp`. `doctor` has to print `"isolation_namespace_probe":true`. On Ubuntu 24.04 it is `false` until [the sandbox is allowed](packages/agent-vision-bench/README.md#install-and-test), and the demo stops with an error.
 
 ## What is here
 
 | Path | Contents |
 | --- | --- |
 | [configs/](configs), [tasks/](tasks), [registry.json](registry.json) | The 303 Harbor tasks, written by [adapter/](adapter/README.md) |
-| [examples/my_agent.py](examples/my_agent.py) | A complete agent to start from |
+| [examples/](examples) | [`my_agent.py`](examples/my_agent.py), a complete agent to start from, and [`gemini_relay.py`](examples/gemini_relay.py) for [agents that call Gemini](docs/harbor.md#gemini) |
 | [report.py](report.py) | The nine-task table for a Harbor job |
 | [docs/](docs) | Your own agent, Harbor, the specialists, and how a score is computed |
 | [study/](study/README.md) | Tutorial: compare the systems, score a track, replay a decision, read a trace |

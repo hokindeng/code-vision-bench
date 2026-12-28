@@ -34,6 +34,7 @@ macOS, ARM and cloud sandboxes are not tested. Every task needs a sandbox that s
 | One task | `harbor run --repo hokindeng/code-vision-bench@v1.0 -d depth -a <agent> -m <model>` |
 | One task, from a clone | `harbor run --registry-path registry.json -d depth -a <agent> -m <model>`, in the root of the clone |
 | Go on with an interrupted job | `harbor job resume -p jobs/<job>` |
+| Repeat trials that ended with one kind of error | `harbor job resume -p jobs/<job> -f AgentAuthenticationError`. `report.py` prints the command for [inputs without a score](#inputs-without-a-score) |
 | Score a finished job again, from a clone | `harbor job regrade jobs/<job> -p tasks` |
 
 The nine names for `-d` are `segmentation`, `single-object-tracking`, `multi-object-tracking`, `point-tracking`, `optical-flow`, `depth`, `camera-trajectory`, `repetition-counting` and `moment-retrieval`.
@@ -49,7 +50,7 @@ uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/report
 Harbor shows three numbers for each input:
 
 - **The metric of the task**, as in the paper. Without a valid answer it is the score of the paper's fixed substitute, such as empty masks or a count of zero.
-- **`valid`**: 1 if there was a valid answer, else 0.
+- **`valid`**: 1 if there was a valid answer, else 0. Read it together with the metric: in one counting video, `repcount-train143-formal`, the right count is zero, so there even a missing answer has the best metric, 0. The reward is 0 all the same. This is the rule of the paper.
 - **`reward`**, from 0 to 1, for tools that need one number where higher is better. It is the metric if higher is better, `1 / (1 + metric)` if lower is better, and 0 without a valid answer. It is not a result of the paper. Do not rank systems by its average: for repetition counting this turns the paper's result around.
 
 The known answers reach the best value in eight tasks. In single-object tracking they reach between 0.71 and 0.95, 0.92 on average, because the metric gives no credit for frames where the object is absent, and none at its strictest threshold.
@@ -60,8 +61,17 @@ The known answers reach the best value in eight tasks. In single-object tracking
 - **The setup code of your agent is trusted.** It runs before the hour starts. It must not fetch reference answers or leave anything about them behind. Harbor cannot check that, so we ask for the job folder and for how the agent is set up.
 - **An agent that runs on your computer is not behind this wall.** Do not give it web search or files of this dataset.
 - **No learned vision models and no other language models.** The task text says so. Harbor does not check it, so please do.
-- **One attempt for each input.** `report.py` counts the first. An error of the agent or of its model counts as a failure, as in the paper. If the setup broke before the agent could start, there is no score, and that input may be run again.
+- **One attempt for each input.** `report.py` counts the first. An error of the agent or of its model counts as a failure, as in the paper. Only [inputs without a score](#inputs-without-a-score) may be run again.
 - A model may have seen the videos or the labels in training. We cannot check that, for our own runs either.
+
+### Inputs without a score
+
+For some errors Harbor does not score the trial. `report.py` lists these inputs and leaves them out of the table.
+
+- **The setup broke before the agent could start**: the container, the installation, or the memory of the machine.
+- **The model refused the key, the model name or the version of the agent**: `AgentAuthenticationError`, `ModelNotFoundError`, `AgentVersionTooOldError` and similar. Harbor treats them like this also when the agent had already worked for a while, for example because the key was revoked.
+
+You may run these again. `report.py` prints the command where it can. If the agent had already worked on the input, say so when you send us the result.
 
 ## What the sandbox guarantees
 
@@ -73,12 +83,28 @@ The answers are public, so the question is who can reach them, and when.
 | The agent's hour | The host of its model, and the helper container that takes answers | The model and every program it starts |
 | After the hour, until the container stops | The two hosts of the setup again | Only programs that the agent left running |
 
-- **The model cannot reach the answers, and neither can anything it starts.** The two setup hosts do not lead to them, and neither do `api.openai.com`, `api.anthropic.com` and `openrouter.ai`. We tested these. The one exception we know is named below. This includes connections that setup code opened and left open: at that time there was nothing to connect to but the two hosts.
+- **The model cannot reach the answers, and neither can anything it starts.** The two setup hosts do not lead to them, and neither do `api.openai.com`, `api.anthropic.com` and `openrouter.ai`. We tested these. Connections that setup code opened and left open do not help either: at that time there was nothing to connect to but the two hosts. The host of the Gemini API does lead to answers, so [Gemini needs a relay](#gemini).
 - **The answer is final when the hour is over.** `avb submit` sends it to the helper container, and only this copy is scored. For box tracking it is the list of committed frames. The network to the helper closes with the hour. The helper answers one request per connection and drops a request that has not arrived completely within one second, so a program that was left running cannot finish one later. Harbor takes about two seconds to close the hour. A request that was sent before the network switched can still arrive in that time.
 - **Not covered.** Your setup code and an agent that runs on your own computer. What a model remembers from training. And web search that your model provider runs on its side: Harbor switches it off for the built-in agents that let it, for others switch it off yourself.
-- **One exception: agents that call Gemini directly.** Google serves its storage under the same addresses as `generativelanguage.googleapis.com`, and the reference answers of TAP-Vid are in that storage. A program could get there by hiding the name of the storage host inside a request to the model host. We have not found a way to close this in Harbor. Check the commands of such a run.
+- **Hosts that you open yourself.** `report.py` names every open host that we know to lead to reference answers, with the tasks concerned.
 
 We attacked this with scripted agents in Harbor 0.31.0, one offline and one online task: with connections opened during setup, with requests half sent before the end, and with a program left running. No answer was reached and no submission changed.
+
+### Gemini
+
+**Do not open `generativelanguage.googleapis.com` to the container.** Google serves its public storage under the same addresses, and the reference answers of TAP-Vid are in that storage. A program can get them by naming the storage host inside a request to the model host. We tried it in Harbor, and it works. Harbor opens this host by itself for a built-in agent with a Gemini model.
+
+Use [`gemini_relay.py`](../examples/gemini_relay.py) instead. It runs on your computer and passes on calls to a model, nothing else. The container then reaches only the relay:
+
+```sh
+curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/examples/gemini_relay.py
+python3 gemini_relay.py &
+export GEMINI_API_KEY=... GOOGLE_GEMINI_BASE_URL=http://172.17.0.1:8790
+harbor run -c <config> -a gemini-cli -m gemini/YOUR-MODEL \
+  --allow-environment-host raw.githubusercontent.com --allow-environment-host github.com --allow-environment-host nodejs.org
+```
+
+`172.17.0.1` is the usual address of your computer on Docker's default network. Harbor opens whole addresses, so the container reaches every other server that listens there too. Do not have one with files of this dataset. A model behind another provider, such as `openrouter.ai`, needs no relay.
 
 ## Installing other agents
 
@@ -111,7 +137,7 @@ The task text, inputs, answer formats, time limit, substitute answers and scorer
 | Sandbox | bubblewrap | Docker |
 | Frames for counting and retrieval | PNG files | Decoded from the original video when the container starts, and compared with the checksums of the paper's PNG files |
 
-**No agent with a model has been run through the Harbor version yet.** We checked the scorer: it gives the published value for all 691 scored results of the paper. We have not checked whether the same agent scores the same here as in the paper.
+**No agent with a model has been run through the Harbor version yet.** We checked the scorer: it gives the published value for all 691 scores in the dataset. These do not include the 0.495 of the repaired retrieval specialist, [whose answers are not there](specialists.md#moment-retrieval-cg-detr). We have not checked whether the same agent scores the same here as in the paper.
 
 ## If something goes wrong
 
@@ -119,6 +145,7 @@ The task text, inputs, answer formats, time limit, substitute answers and scorer
 - **`unknown flag: --file`** or a message about buildx: install the Docker buildx plugin.
 - **`No module named`**: put `PYTHONPATH=.` in front of `harbor run`, in the folder of your agent.
 - **The agent cannot be installed**: its setup needs a host that is not open. See [installing other agents](#installing-other-agents).
+- **`AgentAuthenticationError`**, or **`could not determine or estimate the inference endpoint`** for a built-in agent: the key of the model is not set. Harbor adds the host of the model only if it finds the key, so do not open hosts by hand. Set it, for example `export OPENAI_API_KEY=...`, and run `harbor job resume -p jobs/<job> -f AgentAuthenticationError`. The same `harbor run` command again would only print the old result.
 - **The agent cannot reach its model**: Harbor allows the usual host of a built-in agent. As soon as you use `--allow-agent-host`, your list replaces it, so name every host.
 - **`exposes no native web search`**: only a note. Your agent has no web tool that Harbor could switch off.
 - **The disk fills up**: `docker builder prune` frees the build cache of all your projects, `harbor` and others.

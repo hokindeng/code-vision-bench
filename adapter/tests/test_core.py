@@ -381,6 +381,24 @@ class VerifierTest(unittest.TestCase):
                 (folder / "answer/prediction.json").write_text(text)
                 self.refused(row, folder, "invalid submission")
 
+    def test_refusals_say_what_is_wrong(self):
+        from agent_video_bench.common import Invalid
+        from agent_video_bench.tasks import array, box, number, probability
+        np.save(FOLDER / "m.npy", np.zeros((48, 64), np.int64))
+        np.save(FOLDER / "s.npy", np.float32(1))
+        for call, text in (
+                (lambda: number(None, "count"), "Expected a finite number for count, got nothing"),
+                (lambda: number("3", "count"), "Expected a finite number for count, got str"),
+                (lambda: number(True, "count"), "Expected a finite number for count, got bool"),
+                (lambda: number(math.inf, "count"), "Expected a finite number for count, got inf"),
+                (lambda: probability(None), "Expected a finite number for score, got nothing"),
+                (lambda: box(["1", 2, 3, 4]), "Expected a finite number for box, got str"),
+                (lambda: array(FOLDER, "m.npy", (48, 64), "bu", 10**6), "m.npy: expected bool or unsigned integer 48x64, got int64 48x64"),
+                (lambda: array(FOLDER, "s.npy", (48, 64), "f", 10**6), "s.npy: expected float 48x64, got float32 scalar")):
+            with self.subTest(text), self.assertRaises(Invalid) as caught:
+                call()
+            self.assertEqual(str(caught.exception), text)
+
     def test_no_accepted_answer_breaks_the_scorer(self):
         """The largest numbers the check accepts are scored in every task. Larger ones are refused by the check, with a reason."""
         def arrays(plural):
@@ -601,6 +619,30 @@ class ReportTest(unittest.TestCase):
         [system] = json.loads((job / "t.json").read_text())
         [row] = system["rows"]
         self.assertEqual((row["scored"], row["total"], row["delivered"], row["score"], row["paper_agent"]), (3, 24, 2, 2.0, None))
+
+    def test_how_to_run_again(self):
+        """The command is given only if it cannot remove a trial that has a score."""
+        a, b, key = "depth__a", "repetition-counting__b", {"exception_info": {"exception_type": "AgentAuthenticationError"}}
+        job = self.job((a, None, "2026", key), (b, self.count_score(b, 1), "2026", {}))
+        self.assertIn(f"again: harbor job resume -p {job} -f AgentAuthenticationError\n", self.run_report(job)[1])
+        for extra in ({}, key):
+            job = self.job((a, None, "2026", key), (a, None, "2026", extra), (b, self.count_score(b, 1), "2026", extra))
+            self.assertNotIn("harbor job resume", self.run_report(job)[1])
+
+    def test_open_hosts_that_lead_to_answers_are_named(self):
+        def report(name, agent=(), environment=(), log="", system="a"):
+            config = {"agent": {"extra_allowed_hosts": list(agent)}, "environment": {"extra_allowed_hosts": list(environment)}}
+            job = self.job((name, {**self.count_score(name, 0), "task": name.split("__")[0]}, "2026",
+                            {"config": config, "agent_info": {"name": system}}))
+            next(job.glob("*__*")).joinpath("trial.log").write_text(log)
+            self.run_report(job, "--json", job / "t.json")
+            return json.loads((job / "t.json").read_text())[0]["opened_answer_hosts"]
+        gemini = "Allowlisting inference host 'generativelanguage.googleapis.com' for agent 'gemini-cli' from a best guess"
+        self.assertEqual(report("point-tracking__x", log=gemini), {"generativelanguage.googleapis.com": ["point-tracking"]})
+        self.assertEqual(report("depth__x", log=gemini, environment=["github.com"]), {})
+        self.assertEqual(report("moment-retrieval__x", environment=["pypi.org", "nodejs.org"]), {"pypi.org": ["moment-retrieval"]})
+        self.assertEqual(report("depth__x", agent=["*.hf.co", "nothf.co"]), {"*.hf.co": ["depth"]})
+        self.assertEqual(report("depth__x", agent=["huggingface.co"], system="oracle"), {})
 
     def test_complete_task_shows_the_paper(self):
         names = [f"repetition-counting__{i}" for i in range(24)]
