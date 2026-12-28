@@ -121,7 +121,7 @@ CC BY-NC 4.0, see [LICENSE](LICENSE). The datasets and the specialist models bel
 ```bibtex
 @misc{codevision2026,
   title  = {Coding Agents Are State-of-the-Art Computer Vision Models},
-  author = {Luo, Zixuan and Wang, Maijunxian and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Ji, Ran and Tong, Jingqi and Cai, Zhongang and Yang, Lei and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and Yang, Mengyue and Huang, Ziqi and Zee, Desmond and Luo, Dezhi and Deng, Hokin},
+  author = {Luo, Zixuan and Wang, Maijunxian and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Ji, Ran and Tong, Jingqi and Cai, Zhongang and Yang, Lei and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and Yang, Mengyue and Huang, Ziqi and An, Xiang and Liu, Ziwei and Zee, Desmond and Luo, Dezhi and Deng, Hokin},
   year   = {2026},
   url    = {https://code-vision-model.com/}
 }
