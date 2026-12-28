@@ -11,17 +11,21 @@ import json
 import os
 import pathlib
 import shutil
+import socket
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
+import unittest.mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 ADAPTER, ROOT = HERE.parent, HERE.parents[1]
-ONLINE, PACKAGE = ADAPTER / "templates/online", ROOT / "packages/agent-vision-bench/src"
-sys.path[:0] = [str(HERE), str(ADAPTER / "templates/solution"), str(ADAPTER / "templates/verifier"), str(PACKAGE), str(ONLINE)]
+TEMPLATES, ONLINE, PACKAGE = ADAPTER / "templates", ADAPTER / "templates/online", ROOT / "packages/agent-vision-bench/src"
+sys.path[:0] = [str(HERE), str(ADAPTER / "templates/solution"), str(ADAPTER / "templates/verifier"), str(PACKAGE), str(ONLINE), str(TEMPLATES)]
 import commits  # noqa: E402
+import gate  # noqa: E402
 import make_fixture  # noqa: E402
 
 BOX = {"box": [1, 2, 3, 4]}
@@ -61,7 +65,8 @@ class Case(unittest.TestCase):
     def start(self):
         self.server = subprocess.Popen(
             [sys.executable, "-B", str(ONLINE / "stream/server.py")], stdout=subprocess.PIPE, text=True,
-            env={**os.environ, "CV_DATA": str(DATA[self.task_id] / "input"), "CV_LOG": str(self.log), "CV_PORT": "0", "PYTHONPATH": str(PACKAGE)})
+            env={**os.environ, "CV_DATA": str(DATA[self.task_id] / "input"), "CV_LOG": str(self.log), "CV_PORT": "0",
+                 "CV_FIRST": str(self.folder / "first"), "PYTHONPATH": os.pathsep.join([str(PACKAGE), str(TEMPLATES)])})
         self.hello = self.server.stdout.readline()
         self.port = int(self.hello.rsplit(" ", 1)[1])
 
@@ -149,6 +154,38 @@ class BoxServerTest(Case):
         self.assertEqual(self.ask("POST", "/commit", b"{}", {"Content-Length": "x"})[0], 400)
         self.assertEqual(self.log.read_bytes(), b"")
         self.assertEqual(self.commit(0)[0], 200)
+
+    def test_a_commit_begun_in_time_and_finished_later_counts_for_nothing(self):
+        """The network to this server closes with the agent's phase. An open connection must not outlive it."""
+        body = json.dumps({"frame": 0, "prediction": BOX}).encode()
+        head = b"POST /commit HTTP/1.1\r\nHost: stream\r\nContent-Length: %d\r\n\r\n" % len(body)
+        get = b"GET /current HTTP/1.1\r\nHost: stream\r\nConnection: keep-alive\r\n\r\n"
+        for first, second, replies in ((head + body[:-1], body[-1:], 0), (head[:30], head[30:] + body, 0), (b"", head + body, 0), (get, head + body, 1)):
+            with socket.create_connection(("127.0.0.1", self.port), timeout=10) as connection:
+                connection.sendall(first)
+                time.sleep(gate.REQUEST_SECONDS + 0.3)
+                try:
+                    connection.sendall(second)
+                    reply = b"".join(iter(lambda: connection.recv(65536), b""))
+                except (ConnectionResetError, BrokenPipeError):
+                    reply = b"HTTP/1.1" * replies
+            self.assertEqual(reply.count(b"HTTP/1.1"), replies)
+            self.assertEqual(self.log.read_bytes(), b"")
+        self.assertEqual(self.commit(0)[0], 200)
+
+    def test_frame_0_is_ready_before_the_agent_starts(self):
+        """The agent's container cannot reach the server yet, so the frame comes through a shared folder."""
+        prepare = module(ONLINE / "prepare.py")
+        prepare.FIRST, prepare.TASK, prepare.READY = self.folder / "first", self.folder / "task", self.folder / "ready"
+        prepare.TASK.mkdir()
+        saved = []
+        with unittest.mock.patch("PIL.Image.Image.save", lambda image, path, format: saved.append((path, image.mode))), \
+                unittest.mock.patch.object(prepare.shutil, "chown"):
+            prepare.main()
+            prepare.main()
+        self.assertEqual(saved, [("/input/initial-00.png", "RGB")])
+        self.assertEqual(json.loads((prepare.TASK / "input.json").read_text()), json.loads(self.ask("GET", "/current")[1]))
+        self.assertEqual([p.name for p in (prepare.TASK / "frames").iterdir()], ["000000.jpg"])
 
     def test_restart_keeps_the_commits(self):
         self.commit(0)

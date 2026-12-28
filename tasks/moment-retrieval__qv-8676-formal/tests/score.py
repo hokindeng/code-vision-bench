@@ -2,8 +2,9 @@
 """Score one submission with the paper's scorer and write reward.json and score.json.
 
 An answer that is missing, incomplete or malformed is a result: valid 0, reward 0, and the metric of the
-paper's fixed substitute answer. An error while scoring is a broken verifier: the program fails and writes
-no reward, so it can never look like a zero.
+paper's fixed substitute answer. So is an answer that the scorer cannot handle while it can handle the substitute:
+no answer can escape its score by breaking the scorer. If the substitute cannot be scored either, the verifier is
+broken: the program fails and writes no reward, so that never looks like a zero.
 """
 import argparse
 import json
@@ -14,7 +15,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
 sys.path.insert(0, str(HERE))
-from agent_video_bench.common import Invalid, canonical, load_json  # noqa: E402
+from agent_video_bench.common import canonical, load_json  # noqa: E402
 from agent_video_bench.fallback import fixed_fallback  # noqa: E402
 from agent_video_bench.protocol_metrics import AnnotationReader, ProtocolMetrics  # noqa: E402
 from agent_video_bench.protocol_settings import settings_template  # noqa: E402
@@ -75,10 +76,9 @@ def evaluate(meta, args):
         if reason is None:
             try:
                 result = metrics.score(public, folder, AnnotationReader(args.labels, record))
-            except Invalid as error:
-                if str(error) != "Non-finite number: protocol score":
-                    raise
-                reason = "invalid submission: values too large to score"
+                json.dumps(result, allow_nan=False)
+            except Exception as error:
+                reason = f"the scorer failed on this answer: {type(error).__name__}: {error}"[:500]
         if reason is not None:
             fixed_fallback(public, scratch / "fallback", FALLBACK)
             result = metrics.score(public, scratch / "fallback", AnnotationReader(args.labels, record))

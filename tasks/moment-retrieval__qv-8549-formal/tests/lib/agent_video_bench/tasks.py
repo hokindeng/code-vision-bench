@@ -52,11 +52,22 @@ def registry_hash():
     return digest(registry())
 
 
+# No coordinate, size, depth, distance or count in the nine tasks comes near this. Sums and squares of numbers below
+# it stay finite, so an answer that passes the check can always be scored.
+LARGEST = 1e9
+
+
+def number(value, label):
+    if abs(finite(value, label)) > LARGEST:
+        raise Invalid(f"Larger than {LARGEST:.0e}: {label}")
+    return value
+
+
 def box(value):
     if not isinstance(value, list) or len(value) != 4:
         raise Invalid("Expected xywh box")
     for x in value:
-        finite(x, "box")
+        number(x, "box")
     if value[2] < 0 or value[3] < 0:
         raise Invalid("Box dimensions must be nonnegative")
 
@@ -85,8 +96,11 @@ def array(root, name, shape, kinds, max_bytes):
         raise Invalid("Wrong array shape or dtype")
     flat = a.reshape(-1)
     for start in range(0, flat.size, 1_000_000):
-        if not np.isfinite(flat[start:start + 1_000_000]).all():
+        part = flat[start:start + 1_000_000]
+        if not np.isfinite(part).all():
             raise Invalid("Non-finite array values")
+        if a.dtype.kind == "f" and (np.abs(part) > LARGEST).any():
+            raise Invalid(f"Array values larger than {LARGEST:.0e}")
     return a
 
 
@@ -160,15 +174,17 @@ def validate_prediction(sample, root, *, frame=None, max_bytes=96_000_000):
                 raise Invalid("Trajectory time association changed")
             try:
                 a = np.asarray(row.get("matrix"), dtype=float)
-            except (ValueError, TypeError) as error:
+            except (ValueError, TypeError, OverflowError) as error:
                 raise Invalid("Invalid pose matrix") from error
             if a.shape != (4, 4) or not np.isfinite(a).all() or not np.allclose(a[3], [0, 0, 0, 1], atol=1e-6):
                 raise Invalid("Invalid homogeneous pose")
+            if (np.abs(a) > LARGEST).any():
+                raise Invalid(f"Pose larger than {LARGEST:.0e}")
             r = a[:3, :3]
             if not np.allclose(r.T @ r, np.eye(3), atol=1e-3) or not math.isclose(np.linalg.det(r), 1, abs_tol=1e-3):
                 raise Invalid("Pose rotation must be in SO(3)")
     elif task_id == "V08":
-        if finite(prediction.get("count"), "count") < 0:
+        if number(prediction.get("count"), "count") < 0:
             raise Invalid("Count must be nonnegative")
     elif task_id == "V09":
         rows = records(prediction.get("moments"), "moments")

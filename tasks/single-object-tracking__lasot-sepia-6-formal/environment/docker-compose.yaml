@@ -3,12 +3,18 @@ services:
     depends_on:
       stream:
         condition: service_healthy
+    volumes:
+      - first:/opt/cv/first:ro
   stream:
     build:
       context: ./stream
     networks: [default]
+    volumes:
+      - first:/first
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
       interval: 2s
       timeout: 10s
       retries: 60
+volumes:
+  first:

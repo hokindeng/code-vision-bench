@@ -43,6 +43,11 @@ TASKS = {  # in the order of the paper: (description of the dataset, sentence fo
 AGENT_LIB = ("__init__", "common", "tasks")
 VERIFIER_LIB = AGENT_LIB + ("protocol_settings", "protocol_metrics", "references", "reference_lock")
 RENDERED = {"Dockerfile", "task.toml", "instruction.md", "solve.sh"}
+# Where programs can be installed from before the agent starts. Harbor opens these again when the agent's phase is over,
+# so no host may be here that leads to reference answers. GitHub serves those of LaSOT and QVHighlights. pypi.org,
+# files.pythonhosted.org and deb.debian.org share a delivery network with it: a request to them that names GitHub inside
+# the encrypted part gets GitHub's file (seen on 2026-12-28).
+SETUP_HOSTS = ("registry.npmjs.org", "downloads.claude.ai")
 HEALTHCHECK = """[environment.healthcheck]
 command = "python /opt/cv/prepare.py"
 timeout_sec = 900.0
@@ -87,8 +92,9 @@ class Builder:
             "NAME": row["name"], "TASK": row["task"], "INPUT_ID": row["input_id"], "METRIC": row["metric"],
             "SOURCE_DATASET": row["source_dataset"],
             "DESCRIPTION": json.dumps(f"{TASKS[row['task']][1]} in a {row['source_dataset']} video of {size}.")[1:-1],
-            "ARTIFACTS": '[{ source = "/stream/commits.jsonl", service = "stream" }]' if row["online"] else '["/submission"]',
-            "ALLOWED_HOSTS": '["stream"]' if row["online"] else "[]",
+            "ARTIFACTS": '[{ source = "/stream/commits.jsonl", service = "stream" }]' if row["online"]
+                         else '[{ source = "/submission", service = "desk" }]',
+            "SETUP_HOSTS": json.dumps(SETUP_HOSTS), "ALLOWED_HOSTS": '["stream"]' if row["online"] else '["desk"]',
             "HEALTHCHECK": HEALTHCHECK if row["online"] or row["media"] == "video" else "",
             "PREPARE": "" if row["media"] == "video" else "&& python /opt/cv/prepare.py",
             "CARD": json.dumps({"task": row["card"]}, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
@@ -135,19 +141,21 @@ class Builder:
         mode = TEMPLATES / ("online" if row["online"] else "offline")
         environment, tests, solution = task / "environment", task / "tests", task / "solution"
         files = [(TEMPLATES / "task.toml", task), (mode / "instruction.md", task),
-                 *((mode / n, environment) for n in ("Dockerfile", "avb.py", "prepare.py")),
+                 *((mode / n, environment) for n in ("Dockerfile", "docker-compose.yaml", "avb.py", "prepare.py")),
                  *((TEMPLATES / "verifier" / n, tests) for n in ("Dockerfile", "test.sh")),
                  (TEMPLATES / "fetch.py", tests),
                  *((mode / n, solution) for n in ("solve.sh", "oracle.py")),
                  (TEMPLATES / "solution/perfect.py", solution), (TEMPLATES / "fetch.py", solution)]
-        server = environment / "stream" if row["online"] else environment
+        helper = "stream" if row["online"] else "desk"  # the second container: it takes what the agent hands in
+        files += [*((mode / helper / n, environment / helper) for n in ("Dockerfile", "server.py")),
+                  (TEMPLATES / "gate.py", environment / helper)]
         if row["online"]:
-            files += [*((mode / n, environment) for n in ("native_stream.py", "docker-compose.yaml")),
-                      *((mode / "stream" / n, server) for n in ("Dockerfile", "server.py"))]
-        files.append((TEMPLATES / "fetch.py", server))
+            files.append((mode / "native_stream.py", environment))
+        input_side = environment / "stream" if row["online"] else environment
+        files.append((TEMPLATES / "fetch.py", input_side))
         for source, folder in files:
             self.copy(source, folder / source.name, tokens)
-        self.library(server / "lib", AGENT_LIB)
+        self.library(input_side / "lib", AGENT_LIB)
         self.verifier(tests)
         self.write(environment / "config.json", dump({k: row[k] for k in (
             "name", "task", "task_id", "input_id", "online", "media", "frames", "frames_exact")}))

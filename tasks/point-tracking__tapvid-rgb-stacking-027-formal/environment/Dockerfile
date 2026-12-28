@@ -5,7 +5,8 @@ COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git procps ripgrep && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir --disable-pip-version-check numpy==2.5.5 scipy==1.18.1 pillow==12.3.0 opencv-python-headless==4.14.0.94
-RUN useradd -m -u 1000 agent && mkdir -p /task /work /input /submission /opt/cv && chown agent /work /submission
+RUN npm install -g @openai/codex@0.177.4 && npm cache clean --force
+RUN useradd -m -u 1000 agent && mkdir -p /task /work /input /opt/cv && chown agent /work
 RUN printf '#!/bin/sh\nexec python /opt/cv/avb.py "$@"\n' > /usr/local/bin/avb && chmod 755 /usr/local/bin/avb
 WORKDIR /work
 COPY fetch.py avb.py prepare.py /opt/cv/

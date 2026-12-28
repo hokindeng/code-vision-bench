@@ -13,7 +13,9 @@ Agent and version:
 Model and version, date of the run:
 Command, and the config file if you changed it:
 Limits you set, such as requests or tokens:
-Hosts the agent could reach:
+Hosts the agent could reach, during its setup and during its hour:
+What the setup of the agent does, or where its code is:
+Web search or other tools on the side of the model provider (expected: none):
 Other models or learned vision tools it used (expected: none):
 Inputs without a score, and why:
 Tokens and cost, if you know them:
@@ -21,7 +23,7 @@ Where the job folder can be downloaded:
 How others can run the agent, or "not public":
 ```
 
-The job folder holds the submitted answers, so we can score them again with `harbor job regrade`. **Look for keys in it before you upload it.** Without the folder we list a result as reported by its authors, not as checked by us.
+The job folder holds the submitted answers, so we can score them again with `harbor job regrade`. It also shows the hosts, the setup and the commands of the agent. The reference answers are public and [your setup code is trusted](docs/harbor.md#what-the-sandbox-guarantees), so this folder is what makes a result credible. **Look for keys in it before you upload it.** Without the folder we list a result as reported by its authors, not as checked by us.
 
 Please report failures as they are. An input where the agent or its provider failed counts with the substitute score. Do not run it a second time.
 

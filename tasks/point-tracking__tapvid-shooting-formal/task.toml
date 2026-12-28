@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/submission"]
+artifacts = [{ source = "/submission", service = "desk" }]
 
 [task]
 name = "code-vision/point-tracking__tapvid-shooting-formal"
@@ -12,7 +12,8 @@ metric = "AJ"
 source_dataset = "TAP-Vid"
 
 [environment]
-network_mode = "public"
+network_mode = "allowlist"
+allowed_hosts = ["registry.npmjs.org", "downloads.claude.ai"]
 build_timeout_sec = 3600.0
 cpus = 2
 memory_mb = 5120
@@ -21,7 +22,7 @@ memory_mb = 5120
 timeout_sec = 3600.0
 user = "agent"
 network_mode = "allowlist"
-allowed_hosts = []
+allowed_hosts = ["desk"]
 
 [verifier]
 environment_mode = "separate"

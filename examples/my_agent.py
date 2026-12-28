@@ -25,7 +25,7 @@ class MyAgent(BaseAgent):
         return "1.0"
 
     async def setup(self, environment: BaseEnvironment) -> None:
-        """Runs before the hour starts, with open internet."""
+        """Runs before the hour starts. The container can reach npm only. Use environment.upload_file for your own files."""
 
     async def run(self, instruction: str, environment: BaseEnvironment, context: AgentContext) -> None:
         """Runs for at most one hour. Only a submitted answer counts, or for online tasks every committed frame."""

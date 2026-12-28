@@ -7,7 +7,8 @@
     POST /commit       {"frame": t, "prediction": {...}}   store the prediction for frame t, release frame t+1
 
 Every stored prediction is one line of the log. A line is never changed, and the log is what the verifier scores.
-The agent runs in another container and can reach nothing here except these four requests.
+The agent runs in another container and can reach nothing here except these four requests, and only while its time runs.
+Frame 0 does not wait for a request: the server puts it into a volume that the agent's container can read.
 """
 import json
 import os
@@ -17,21 +18,16 @@ import signal
 import sys
 import tempfile
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "lib"))
+import gate  # noqa: E402
 from agent_video_bench.common import canonical  # noqa: E402
 from agent_video_bench.tasks import validate_prediction  # noqa: E402
+from gate import Refused  # noqa: E402
 
 MAX_BODY = 1_000_000
 MAX_ANSWER = 15_999_000  # the scorer reads at most 16 MB of JSON
 BAD_INPUT = (ValueError, LookupError, TypeError, AttributeError, ArithmeticError, RecursionError)
-
-
-class Refused(Exception):
-    def __init__(self, status, text):
-        super().__init__(text)
-        self.status = status
 
 
 def parse(body):
@@ -83,8 +79,8 @@ class Stream:
     def size_of(self, frame, prediction):
         return len(canonical(self.answer_rows(frame, prediction)))
 
-    def view(self):
-        t = self.cursor
+    def view(self, t=None):
+        t = self.cursor if t is None else t
         return {**self.sample, "frames": self.sample["frames"][t:t + 1], "current_frame": t}
 
     def reply(self):
@@ -127,6 +123,14 @@ class Stream:
             self.rows.append(prediction)
             return self.reply()
 
+    def release_first(self, folder):
+        """input.json and the picture of frame 0, as before any commit."""
+        first = self.view(0)
+        path = pathlib.Path(folder) / first["frames"][0]["path"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((self.data / first["frames"][0]["path"]).read_bytes())
+        (pathlib.Path(folder) / "input.json").write_text(json.dumps(first, ensure_ascii=False), encoding="utf-8")
+
     def image(self, frame):
         with self.lock:
             cursor = self.cursor
@@ -137,28 +141,8 @@ class Stream:
         return (self.data / self.sample["frames"][frame]["path"]).read_bytes()
 
 
-class Handler(BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"
-    disable_nagle_algorithm = True
+class Handler(gate.Handler):
     stream = None
-
-    def send(self, status, body, kind="application/json"):
-        self.send_response(status)
-        self.send_header("Content-Type", kind)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-    def answer(self, make):
-        try:
-            result = make()
-        except Refused as refusal:
-            self.send(refusal.status, json.dumps({"error": str(refusal)}).encode())
-        else:
-            if isinstance(result, bytes):
-                self.send(200, result, "application/octet-stream")
-            else:
-                self.send(200, json.dumps(result).encode())
 
     def do_GET(self):
         def make():
@@ -174,36 +158,19 @@ class Handler(BaseHTTPRequestHandler):
         self.answer(make)
 
     def do_POST(self):
-        length = self.headers.get("Content-Length", "")
-        known = re.fullmatch("[0-9]{1,15}", length) is not None
-        body, left = b"", int(length) if known else 0
-        small = left <= MAX_BODY
-        while left > 0:  # a body that is too large is read and dropped, so that the client gets the answer
-            chunk = self.rfile.read(min(left, 1 << 16))
-            if not chunk:
-                break
-            left -= len(chunk)
-            body += chunk if small else b""
-        self.close_connection |= not known
-
         def make():
+            body = self.body(MAX_BODY)
             if self.path != "/commit":
                 raise Refused(404, "Predictions go to /commit")
-            if not known:
-                raise Refused(400, "Content-Length is missing")
-            if not small:
-                raise Refused(413, "The prediction for one frame is larger than 1 MB")
             return self.stream.commit(*parse(body))
         self.answer(make)
-
-    def log_message(self, *args):
-        pass
 
 
 def main():
     signal.signal(signal.SIGTERM, lambda *_: os._exit(0))  # every line of the log is already written
     Handler.stream = Stream(os.environ.get("CV_DATA", "/data"), os.environ.get("CV_LOG", "/stream/commits.jsonl"))
-    server = ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("CV_PORT", "8000"))), Handler)
+    Handler.stream.release_first(os.environ.get("CV_FIRST", "/first"))
+    server = gate.Server(("0.0.0.0", int(os.environ.get("CV_PORT", "8000"))), Handler)
     print(f"{Handler.stream.count} frames, {Handler.stream.cursor} committed, port {server.server_port}", flush=True)
     server.serve_forever()
 

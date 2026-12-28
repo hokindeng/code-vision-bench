@@ -9,7 +9,7 @@ For maintainers. It writes the 303 Harbor tasks in `tasks/`, `registry.json` and
 | `replay.py` | Runs the verifier on published predictions and on the reference answers, without Docker |
 | `check_job.py` | Checks a finished Harbor job of the oracle or of an agent that does nothing |
 | `oracle-values.csv` | The best value the metric can give for each input |
-| `templates/` | The files of a task. `{{NAME}}` marks what the generator fills in |
+| `templates/` | The files of a task. `{{NAME}}` marks what the generator fills in. `offline/desk` and `online/stream` are the helper containers that take the answers, `gate.py` is what they share |
 | `tests/make_fixture.py` | Nine small synthetic inputs in the layout of the dataset |
 
 ## Change something
@@ -22,6 +22,11 @@ python adapter/generate.py
 python adapter/generate.py --check
 python -m unittest discover -s adapter/tests
 ```
+
+## Rules for the network
+
+- `SETUP_HOSTS` in `generate.py` is open during setup and again after the agent's hour. Do not add a host that leads to reference answers. Hosts that share a delivery network with GitHub do: ask them over TLS for a file with `Host: raw.githubusercontent.com` before you add one.
+- A helper container keeps no connection, and a request has to be complete within one second. Harbor needs about two seconds to switch the network, and this order is what makes a submission final. Measure it again before you move to another version of Harbor.
 
 ## Test in containers, without the public dataset
 
@@ -53,4 +58,4 @@ python adapter/replay.py oracle --data-dir DATASET --out adapter/oracle-values.c
 
 `reward.json` has three numbers: `reward`, `valid` (1 or 0) and the metric of the task. `reward` is the metric if higher is better, `1 / (1 + metric)` if lower is better, and 0 without a valid submission. In that case the metric holds the score of the paper's fixed substitute answer. `score.json` adds the reason, the auxiliary metrics and the statistics that `report.py` needs to pool HOTA and EPE over a task.
 
-A missing, incomplete or malformed answer is a failed attempt. An error in the scorer is not: it writes no reward, and `report.py` lists the input as not scored.
+A missing, incomplete or malformed answer is a failed attempt. So is an answer that makes the scorer fail while the substitute can be scored, with the error as the reason. If the substitute cannot be scored either, the verifier is broken: it writes no reward, and `report.py` lists the input as not scored.

@@ -58,10 +58,32 @@ def repetition_metrics(prediction, target):
     if prediction < 0 or target < 0 or int(target) != target:
         raise Invalid("Count annotation must be a nonnegative integer")
     # Matches TransRAC: torch.round ties to even, epsilon 0.1, inclusive OBO.
-    rounded = float(np.rint(prediction))
+    rounded = float(np.rint(float(prediction)))  # rint knows no Python integers above 64 bits
     difference = abs(rounded - target)
     return {"normalized_MAE": difference / (target + 0.1), "OBO": float(difference <= 1),
             "rounded_count": rounded}
+
+
+MANY_TRACKS = 2000
+
+
+def identity_metrics(evaluator, data):
+    """The IDF1 family of TrackEval's Identity.
+
+    Its cost matrix has (people + tracks) squared cells. If every detection is a track of its own, that is more memory
+    than a computer has. With many tracks the same assignment is solved on people x tracks only: the smallest number of
+    false positives and negatives belongs to the largest number of matched frames, so the three counts are the same.
+    """
+    if data["num_tracker_ids"] <= MANY_TRACKS or not data["num_gt_dets"]:
+        return evaluator.eval_sequence(data)
+    from scipy.optimize import linear_sum_assignment
+    together = np.zeros((data["num_gt_ids"], data["num_tracker_ids"]))
+    for people, tracks, similarity in zip(data["gt_ids"], data["tracker_ids"], data["similarity_scores"], strict=True):
+        a, b = np.nonzero(np.greater_equal(similarity, evaluator.threshold))
+        together[people[a], tracks[b]] += 1
+    matched = int(together[linear_sum_assignment(together, maximize=True)].sum())
+    return evaluator._compute_final_fields({
+        "IDTP": matched, "IDFN": data["num_gt_dets"] - matched, "IDFP": data["num_tracker_dets"] - matched})
 
 
 def _plain(value):
@@ -172,7 +194,7 @@ class ProtocolMetrics:
                                "DO_PREPROC": self.settings["V03"]["preprocess"], "PRINT_CONFIG": False})
             raw = dataset.get_raw_seq_data("prediction", seq)
             data = dataset.get_preprocessed_seq_data(raw, "pedestrian")
-            hota, identity = HOTA().eval_sequence(data), Identity({"PRINT_CONFIG": False}).eval_sequence(data)
+            hota, identity = HOTA().eval_sequence(data), identity_metrics(Identity({"PRINT_CONFIG": False}), data)
         return {"value": float(np.mean(hota["HOTA"])),
                 "auxiliary": {"DetA": float(np.mean(hota["DetA"])), "AssA": float(np.mean(hota["AssA"])), "IDF1": float(identity["IDF1"])},
                 "statistics": {"hota": _plain(hota), "identity": _plain(identity)}}

@@ -6,31 +6,66 @@
 
 Neither says anything about how good the answer is. You may submit again before the time is over: the last
 accepted answer counts. A refused answer leaves the one before it in place.
+
+The answer is copied to another container, the submission desk. It takes answers only while the agent's time runs.
 """
+import http.client
 import json
+import os
 import pathlib
-import shutil
 import sys
+import time
+import urllib.parse
 
 HOME = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HOME / "lib"))
 from agent_video_bench.common import inside  # noqa: E402
 from agent_video_bench.tasks import validate_prediction  # noqa: E402
 
-TASK, WORK, SUBMISSION = pathlib.Path("/task"), pathlib.Path("/work"), pathlib.Path("/submission")
+TASK, WORK, DESK = pathlib.Path("/task"), pathlib.Path("/work"), "desk:8000"
+TRIES = 8
 BAD_FILE = (ValueError, LookupError, TypeError, AttributeError, ArithmeticError, EOFError, OSError, RecursionError)
 
 
+def ask(method, path, body, size):
+    """The reply of the desk. OSError: there was none, so it may be tried again. ValueError: the desk refused."""
+    connection = http.client.HTTPConnection(DESK, timeout=120, blocksize=1 << 20)
+    try:
+        connection.request(method, path, body, {"Content-Length": str(size)})
+        response = connection.getresponse()
+        reply = json.loads(response.read())
+    except (http.client.HTTPException, json.JSONDecodeError) as error:
+        raise OSError(f"no answer from the submission desk: {type(error).__name__}") from error
+    finally:
+        connection.close()
+    if response.status != 200:
+        raise ValueError(reply["error"])
+    return reply
+
+
+def post(path, value):
+    data = json.dumps(value).encode()
+    return ask("POST", path, data, len(data))
+
+
 def hand_in(files):
-    """Copy the listed files. SUBMITTED is written last, so half a copy never counts."""
-    (SUBMISSION / "SUBMITTED").unlink(missing_ok=True)
-    for old in SUBMISSION.iterdir():
-        shutil.rmtree(old) if old.is_dir() and not old.is_symlink() else old.unlink()
+    """Send the files, then make them the submission with one last request. Before that, nothing counts."""
+    upload, sizes = post("/uploads", {})["upload"], {}
     for name in files:
-        target = SUBMISSION / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(inside(WORK, name), target)
-    (SUBMISSION / "SUBMITTED").touch()
+        with open(inside(WORK, name), "rb") as file:
+            sizes[name] = os.fstat(file.fileno()).st_size
+            ask("PUT", f"/uploads/{upload}/{urllib.parse.quote(name)}", file, sizes[name])
+    post("/submit", {"upload": upload, "files": sizes})
+
+
+def hand_in_with_patience(files):
+    for attempt in range(1, TRIES + 1):
+        try:
+            return hand_in(files)
+        except OSError:
+            if attempt == TRIES:
+                raise
+            time.sleep(0.5 * attempt)
 
 
 def main(arguments):
@@ -41,7 +76,7 @@ def main(arguments):
         sample = json.loads((TASK / "input.json").read_text(encoding="utf-8"))
         files = validate_prediction(sample, WORK)["files"]
         if arguments == ["submit"]:
-            hand_in(files)
+            hand_in_with_patience(files)
     except BAD_FILE as error:
         print(json.dumps({"error": str(error) or type(error).__name__, "quality_feedback": None}))
         return 1

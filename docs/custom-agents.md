@@ -6,7 +6,7 @@ There are three ways, depending on where your agent runs.
 
 | Your agent | Use |
 | --- | --- |
-| is one that Harbor has, such as Codex, Claude Code, Gemini CLI or OpenHands | `-a codex -m openai/YOUR-MODEL`. `harbor run --help` lists the names |
+| is one that Harbor has | `-a codex -m openai/YOUR-MODEL` or `-a claude-code -m anthropic/YOUR-MODEL`. `harbor run --help` lists the names. [Others need more hosts for their setup](harbor.md#installing-other-agents) |
 | is a loop on your computer that sends shell commands | [`examples/my_agent.py`](../examples/my_agent.py), below |
 | is a program that has to be installed in the container | [a small class](#an-agent-that-runs-in-the-container) |
 
@@ -39,10 +39,11 @@ async def next_command(self, instruction, history):
 
 ## An agent that runs in the container
 
-Harbor installs the program while the container still has open internet. After that only your model can be reached. This is the whole class. Put your own package and command in it.
+Harbor installs the program before the hour starts. The container can then reach npm, but not PyPI or GitHub, [because they lead to reference answers](harbor.md#installing-other-agents). So upload everything that is not on npm from your computer. During the hour only your model can be reached. This is the whole class. Put your own files and command in it.
 
 ```python
 import shlex
+from pathlib import Path
 
 from harbor.agents.installed.base import BaseInstalledAgent, with_prompt_template
 
@@ -53,7 +54,8 @@ class MyCli(BaseInstalledAgent):
         return "my-cli"
 
     async def install(self, environment):
-        await self.exec_as_agent(environment, "pip install --user my-package")
+        await environment.upload_dir(Path(__file__).parent / "wheels", "/opt/wheels")  # pip download -d wheels my-package
+        await self.exec_as_agent(environment, "pip install --user --no-index --find-links /opt/wheels my-package")
 
     @with_prompt_template
     async def run(self, instruction, environment, context):
@@ -65,7 +67,7 @@ PYTHONPATH=. harbor run -c <config> -a my_cli:MyCli \
   --allow-agent-host api.example.com --ae MY_API_KEY=$MY_API_KEY
 ```
 
-Name every host the agent needs. The container has Python 3.12, NumPy, SciPy, Pillow, OpenCV, Node 22, npm, git, curl and ripgrep, and the agent is the user `agent`. The Harbor documentation has [more on custom agents](https://docs.harborframework.com/agents/custom-agents), such as reading tokens and trajectories.
+Name every host the agent needs during its hour. Get the wheels for Linux and Python 3.12. The container has Python 3.12, NumPy, SciPy, Pillow, OpenCV, Node 22, npm, git, curl and ripgrep, and the agent is the user `agent`. The Harbor documentation has [more on custom agents](https://docs.harborframework.com/agents/custom-agents), such as reading tokens and trajectories.
 
 ## What the agent finds
 
@@ -75,7 +77,7 @@ Name every host the agent needs. The container has Python 3.12, NumPy, SciPy, Pi
 | `/task/frames/` | All frames. For the two tracking tasks with boxes, only the frames released so far |
 | `/work` | Its folder. The answer goes to `/work/prediction.json`, with arrays beside it as `.npy` files |
 | `avb validate` | Checks the format, and that no frame or question is missing. Says nothing about quality |
-| `avb submit` | Hands in the answer. **An answer that was not submitted counts as a failure.** It may submit again, and the last accepted answer counts |
+| `avb submit` | Hands in the answer. **An answer that was not submitted counts as a failure.** It may submit again, and the last accepted answer counts. When the hour is over it is final |
 
 Single- and multi-object tracking are online. The agent gets one frame, commits the boxes for it, and only then gets the next one. A committed frame cannot be changed, and all frames have to be committed.
 

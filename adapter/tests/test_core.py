@@ -20,6 +20,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+import unittest.mock
 
 import numpy as np
 
@@ -161,6 +162,25 @@ class GeneratorTest(unittest.TestCase):
                 self.assertNotIn(row["label_sha256"], text)
                 self.assertNotIn(row["label_file"], text)
 
+    def test_no_way_to_the_answers_at_any_time(self):
+        """Harbor applies the network of [environment] again when the agent's phase is over. Programs may still run then."""
+        import tomllib
+        # The last three pass requests on to GitHub, which serves reference answers of two datasets.
+        closed = ("huggingface.co", "hf.co", "github.com", "githubusercontent.com", "googleapis.com", "google.com", "jsdelivr.net",
+                  "pypi.org", "pythonhosted.org", "debian.org")
+        for path in [*(self.out / "tasks").glob("*/task.toml"), *(ROOT / "tasks").glob("*/task.toml")]:
+            task = tomllib.loads(path.read_text())
+            setup, agent = task["environment"], task["agent"]
+            helper = "stream" if "object-tracking" in path.parent.name else "desk"
+            with self.subTest(task=path.parent.name):
+                self.assertEqual((setup["network_mode"], agent["network_mode"], task["verifier"]["environment"]["network_mode"]),
+                                 ("allowlist", "allowlist", "no-network"))
+                self.assertEqual(agent["allowed_hosts"], [helper])
+                self.assertNotIn(helper, setup["allowed_hosts"])
+                self.assertFalse([h for h in setup["allowed_hosts"] if h.endswith(closed) or "*" in h])
+                self.assertEqual([(a["service"]) for a in task["artifacts"]], [helper])
+                self.assertIn(f"  {helper}:\n", (path.parent / "environment/docker-compose.yaml").read_text())
+
     def test_harbor_accepts_every_file(self):
         if importlib.util.find_spec("harbor") is None:
             self.skipTest("harbor is not installed")
@@ -213,7 +233,7 @@ class VerifierTest(unittest.TestCase):
         (folder / "answer").mkdir()
         return row, build_manifest.read_input_json(DATA / row["input_file"], row["input_json_sha256"]), folder
 
-    def run_score(self, row, folder, submit=True, log=None):
+    def run_score(self, row, folder, submit=True, log=None, program="score.py"):
         answer = folder / "answer"
         if submit and not row["online"]:
             (answer / "SUBMITTED").touch()
@@ -222,7 +242,7 @@ class VerifierTest(unittest.TestCase):
         if row["online"]:
             (folder / "commits.jsonl").write_text(log or "")
         shutil.rmtree(folder / "out", ignore_errors=True)
-        return subprocess.run([sys.executable, "-B", str(self.tests / "score.py"), *(x for k, v in {
+        return subprocess.run([sys.executable, "-B", str(self.tests / program), *(x for k, v in {
             "sample": "sample.json", "labels": "labels", "submission": "answer", "commits": "commits.jsonl", "out": "out",
         }.items() for x in ("--" + k, str(folder / v))), "--references", str(REFERENCES)], capture_output=True, text=True)
 
@@ -361,11 +381,75 @@ class VerifierTest(unittest.TestCase):
                 (folder / "answer/prediction.json").write_text(text)
                 self.refused(row, folder, "invalid submission")
 
-    def test_values_too_large_to_score(self):
-        def far(prediction, folder):
-            np.save(folder / prediction["flows"][0]["path"], np.full((48, 64, 2), 1e200))
-        row, folder = self.answer("optical-flow", far)
-        self.refused(row, folder, "too large")
+    def test_no_accepted_answer_breaks_the_scorer(self):
+        """The largest numbers the check accepts are scored in every task. Larger ones are refused by the check, with a reason."""
+        def arrays(plural):
+            def change(value, prediction, folder):
+                for r in prediction[plural]:
+                    np.save(folder / r["path"], np.full_like(np.load(folder / r["path"]), value, dtype=np.float64))
+            return change
+
+        def tracks(value, prediction, folder):
+            np.save(folder / "tracks.npy", np.full_like(np.load(folder / "tracks.npy"), value, dtype=np.float64))
+
+        def boxes(plural):
+            def change(value, prediction, folder):
+                for i, r in enumerate(prediction[plural]):
+                    r["box"] = [value, -value, value, value] if i % 2 else [-value, value, value, value]
+            return change
+
+        def camera(value, prediction, folder):
+            for i, r in enumerate(prediction["poses"]):
+                for j in range(3):
+                    r["matrix"][j][3] = value * (-1) ** (i + j)
+        cases = {"optical-flow": arrays("flows"), "depth": arrays("depths"), "point-tracking": tracks, "camera-trajectory": camera,
+                 "single-object-tracking": boxes("boxes"), "multi-object-tracking": boxes("detections"),
+                 "repetition-counting": lambda value, prediction, folder: {"count": value}}
+        for task, change in cases.items():
+            whole = [10 ** 21, 2 ** 64, 10 ** 300] if task in ("repetition-counting", "single-object-tracking", "multi-object-tracking") else []
+            for value in (1e9, 1e155, 1e200, 1e308, *whole):
+                with self.subTest(task=task, value=value):
+                    row, folder = self.answer(task, lambda prediction, folder: change(value, prediction, folder))
+                    if value == 1e9:
+                        self.assertTrue(self.score(row, folder)["valid"])
+                    else:
+                        self.refused(row, folder, "invalid submission")
+
+    def test_a_scorer_that_fails_on_one_answer_counts_it_as_failed(self):
+        row, folder = self.answer("repetition-counting", lambda prediction, folder: {"count": 3})
+        program = (self.tests / "score.py").read_text()
+        (self.tests / "broken.py").write_text(program.replace('if __name__ == "__main__":', """
+real = ProtocolMetrics.score
+def score(self, sample, root, annotation):
+    if "fallback" not in str(root):
+        raise ZeroDivisionError("like a bug")
+    return real(self, sample, root, annotation)
+ProtocolMetrics.score = score
+if __name__ == "__main__":"""))
+        self.refused(row, folder, "the scorer failed on this answer: ZeroDivisionError: like a bug", program="broken.py")
+
+    def test_every_detection_its_own_track(self):
+        """TrackEval would need (people + tracks) squared cells: 3 TB for this answer."""
+        def many(prediction, folder):
+            return {"frame_count": 5, "detections": [
+                {"frame": t, "id": 60_000 * t + i, "box": [6 + 2 * t, 10 + t, 12, 12], "score": 1} for t in range(5) for i in range(12_000)]}
+        row, folder = self.answer("multi-object-tracking", many)
+        identity = self.score(row, folder)["statistics"]["identity"]
+        self.assertEqual((identity["IDTP"], identity["IDFN"], identity["IDFP"]), (1, 9, 59_999))
+
+    def test_identity_counts_are_those_of_trackeval(self):
+        from agent_video_bench import protocol_metrics
+        from agent_video_bench.references import trackeval_modules
+        evaluator, rng = trackeval_modules(REFERENCES)[1]({"PRINT_CONFIG": False}), np.random.default_rng(3)
+        for people, tracks, frames in ((3, 5, 20), (8, 30, 40), (30, 8, 40), (12, 200, 60), (1, 1, 1)):
+            here = [(np.flatnonzero(rng.random(people) < 0.7), np.flatnonzero(rng.random(tracks) < 0.3)) for _ in range(frames)]
+            data = {"num_gt_ids": people, "num_tracker_ids": tracks, "gt_ids": [a for a, _ in here], "tracker_ids": [b for _, b in here],
+                    "similarity_scores": [rng.random((len(a), len(b))) for a, b in here],
+                    "num_gt_dets": sum(len(a) for a, _ in here), "num_tracker_dets": sum(len(b) for _, b in here)}
+            if not data["num_tracker_dets"]:
+                continue
+            with unittest.mock.patch.object(protocol_metrics, "MANY_TRACKS", 0):
+                self.assertEqual(protocol_metrics.identity_metrics(evaluator, data), evaluator.eval_sequence(data))
 
     def test_huge_identities_do_not_break_the_scorer(self):
         def huge(prediction, folder):

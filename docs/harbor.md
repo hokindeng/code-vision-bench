@@ -19,7 +19,7 @@ Every input of the paper is one [Harbor](https://docs.harborframework.com) task,
 - The sample downloads 0.8 GB. The full set downloads 16.6 GB of inputs and 2.2 GB of reference answers.
 - In the paper, the median session took between 2 minutes (counting) and 21 minutes (depth).
 
-macOS, ARM and cloud sandboxes are not tested. The two box-tracking tasks need a sandbox that supports Docker Compose.
+macOS, ARM and cloud sandboxes are not tested. Every task needs a sandbox that supports Docker Compose, because a small helper container takes the answers.
 
 ## Which command
 
@@ -44,7 +44,7 @@ The nine names for `-d` are `segmentation`, `single-object-tracking`, `multi-obj
 uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/report.py jobs/<job>
 ```
 
-**Only this table can be compared with the paper, and only in rows where all inputs were scored.** HOTA and EPE are pooled over the inputs of a task, so Harbor's own average gives other numbers for them. There is no overall score, because the nine metrics have different units.
+**Only this table can be compared with the paper, and only in rows where all inputs were scored.** It shows the first attempts of the paper beside your scores, because one run of your agent is a first attempt too. The main table of the paper has later answers in place of 21 that were missing. HOTA and EPE are pooled over the inputs of a task, so Harbor's own average gives other numbers for them. There is no overall score, because the nine metrics have different units.
 
 Harbor shows three numbers for each input:
 
@@ -56,11 +56,38 @@ The known answers reach the best value in eight tasks. In single-object tracking
 
 ## Rules for a valid result
 
-- **Labels are public files.** They are not in the agent's container, and the agent cannot reach them while it works. Do not change that: no public network, and no `--allow-agent-host` for huggingface.co or the sites of the source datasets.
+- **Labels are public files.** They are not in the agent's container, and the agent cannot reach them while it works. Do not change that: no public network, and neither `--allow-agent-host` nor `--allow-environment-host` for huggingface.co, GitHub or the sites of the source datasets, except as described [below](#installing-other-agents).
+- **The setup code of your agent is trusted.** It runs before the hour starts. It must not fetch reference answers or leave anything about them behind. Harbor cannot check that, so we ask for the job folder and for how the agent is set up.
 - **An agent that runs on your computer is not behind this wall.** Do not give it web search or files of this dataset.
 - **No learned vision models and no other language models.** The task text says so. Harbor does not check it, so please do.
 - **One attempt for each input.** `report.py` counts the first. An error of the agent or of its model counts as a failure, as in the paper. If the setup broke before the agent could start, there is no score, and that input may be run again.
 - A model may have seen the videos or the labels in training. We cannot check that, for our own runs either.
+
+## What the sandbox guarantees
+
+The answers are public, so the question is who can reach them, and when.
+
+| When | What can be reached | Who runs |
+| --- | --- | --- |
+| Setup, before the hour | `registry.npmjs.org` and `downloads.claude.ai` | Your setup code. It is trusted |
+| The agent's hour | The host of its model, and the helper container that takes answers | The model and every program it starts |
+| After the hour, until the container stops | The two hosts of the setup again | Only programs that the agent left running |
+
+- **The model cannot reach the answers, and neither can anything it starts.** No host in the table leads to them, with the one exception named below. This includes connections that setup code opened and left open: at that time there was nothing to connect to but the two hosts.
+- **The answer is final when the hour is over.** `avb submit` sends it to the helper container, and only this copy is scored. For box tracking it is the list of committed frames. The network to the helper closes with the hour. The helper answers one request per connection and drops a request that has not arrived completely within one second, so a program that was left running cannot finish one later. Harbor takes about two seconds to close the hour. A request that was sent before the network switched can still arrive in that time.
+- **Not covered.** Your setup code and an agent that runs on your own computer. Web search that your model provider runs on its side. Harbor switches it off for the built-in agents that let it. For others, switch it off yourself. And what a model remembers from training.
+- **One exception: agents that call Gemini directly.** Google serves its storage under the same addresses as `generativelanguage.googleapis.com`, and the reference answers of TAP-Vid are in that storage. A program could get there by hiding the name of the storage host inside a request to the model host. We have not found a way to close this in Harbor. Check the commands of such a run.
+
+We attacked this with scripted agents in Harbor 0.31.0, one offline and one online task: with connections opened during setup, with requests half sent before the end, and with a program left running. No answer was reached and no submission changed.
+
+## Installing other agents
+
+- **Codex** is in the image, in the version of the paper, 0.177.4. Harbor uses it if you name no version.
+- **Claude Code** is installed by Harbor during setup.
+- **Your own program**: upload it from your computer in `install` or `setup`, or install it from npm.
+{{OTHERS}}
+
+GitHub is not open by default because it holds reference answers of LaSOT and QVHighlights. PyPI and the Debian servers are not open because they share a delivery network with GitHub and pass on requests to it. If you open one of them, a program that the agent left running can reach those answers for a moment after the hour. Its submission is closed by then, up to the second described above. Name the hosts when you send us a result.
 
 ## Differences from the paper
 
@@ -72,7 +99,8 @@ The task text, inputs, answer formats, time limit, substitute answers and scorer
 | Budget | One hour, 64 model requests, and limits on tokens and images | One hour. The text names no other limit |
 | First pictures | Up to four previews attached to the prompt | The same previews as files in `/input` |
 | Where the model is called | Outside the sandbox | An installed agent calls it from the container |
-| `avb validate`, `avb submit` | Tools of the runner | Shell commands |
+| `avb validate`, `avb submit` | Tools of the runner | Shell commands. `submit` sends the files to a helper container |
+| Numbers above a billion | Accepted, and could break the scorer | Refused by `avb validate`. No published answer has one |
 | Submitting | Once | Again until the hour ends. The last accepted answer counts |
 | Box tracking | Ends with a submission | Counts as soon as every frame is committed |
 | Sandbox | bubblewrap | Docker |
@@ -82,9 +110,10 @@ The task text, inputs, answer formats, time limit, substitute answers and scorer
 
 ## If something goes wrong
 
-- **`cannot change network policy after start`**, on a busy machine: a test of Harbor ran into its 30-second limit. Run the job again, with a lower `-n`.
+- **`network_mode='allowlist' is not supported`**: Harbor starts a small container to test the kernel, and on a busy machine this test can run into its 30-second limit. Run the job again, with a lower `-n`. If it happens every time, the kernel lacks what Harbor needs to restrict the network.
 - **`unknown flag: --file`** or a message about buildx: install the Docker buildx plugin.
 - **`No module named`**: put `PYTHONPATH=.` in front of `harbor run`, in the folder of your agent.
+- **The agent cannot be installed**: its setup needs a host that is not open. See [installing other agents](#installing-other-agents).
 - **The agent cannot reach its model**: Harbor allows the usual host of a built-in agent. As soon as you use `--allow-agent-host`, your list replaces it, so name every host.
 - **`exposes no native web search`**: only a note. Your agent has no web tool that Harbor could switch off.
 - **The disk fills up**: `docker builder prune` frees the build cache of all your projects, `harbor` and others.
