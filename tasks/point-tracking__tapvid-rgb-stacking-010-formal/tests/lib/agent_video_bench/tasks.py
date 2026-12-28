@@ -73,15 +73,18 @@ def box(value):
 
 
 def probability(value):
-    finite(value, "confidence")
+    finite(value, "score")
     if not 0 <= value <= 1:
-        raise Invalid("Confidence must be in [0,1]")
+        raise Invalid("The score must be in [0,1]")
 
 
 def records(value, label):
     if not isinstance(value, list) or not all(isinstance(x, dict) for x in value):
         raise Invalid("Expected object records: " + label)
     return value
+
+
+DTYPES = {"b": "bool", "bu": "bool or unsigned integer", "f": "float"}
 
 
 def array(root, name, shape, kinds, max_bytes):
@@ -93,7 +96,8 @@ def array(root, name, shape, kinds, max_bytes):
     except (ValueError, OSError) as error:
         raise Invalid("Invalid numeric NPY") from error
     if a.shape != tuple(shape) or a.dtype.kind not in kinds or a.dtype.hasobject:
-        raise Invalid("Wrong array shape or dtype")
+        sizes = ["x".join(map(str, s)) for s in (shape, a.shape)]
+        raise Invalid(f"{name}: expected {DTYPES[kinds]} {sizes[0]}, got {a.dtype.name} {sizes[1] or 'scalar'}")
     flat = a.reshape(-1)
     for start in range(0, flat.size, 1_000_000):
         part = flat[start:start + 1_000_000]

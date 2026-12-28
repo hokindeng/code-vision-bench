@@ -152,7 +152,8 @@ def finite(value, label):
     except OverflowError:
         valid = False
     if not valid:
-        raise Invalid("Non-finite number: " + label)
+        got = "nothing" if value is None else value if type(value) is float else type(value).__name__
+        raise Invalid(f"Expected a finite number for {label}, got {got}")
     return value
 
 
