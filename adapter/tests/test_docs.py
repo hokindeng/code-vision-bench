@@ -1,0 +1,127 @@
+"""The pages for readers agree with the files they describe, and the example agent hands in valid answers.
+
+    python -m unittest discover -s adapter/tests
+
+The example agent needs harbor, numpy, pillow and opencv. No Docker, no network, no model.
+"""
+import asyncio
+import csv
+import importlib.util
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import types
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "adapter/tests"), str(ROOT / "packages/agent-vision-bench/src"), str(ROOT / "packages/agent-vision-bench/deploy")]
+PAGES = [ROOT / p for p in ("README.md", "CONTRIBUTING.md", "adapter/README.md", "study/README.md", "results/README.md",
+                            "packages/agent-vision-bench/README.md")] + sorted((ROOT / "docs").glob("*.md"))
+ROWS = {"Segmentation": "Segmentation", "Point tracking": "Point tracking", "Metric depth": "Depth", "Camera trajectory": "Camera path",
+        "Moment retrieval": "Moment retrieval", "Repetition counting": "Repetition count", "Single-object tracking": "Single object",
+        "Multi-object tracking": "Multiple objects", "Optical flow": "Optical flow"}
+
+
+def anchors(page):
+    text = re.sub(r"```.*?```", "", page.read_text(encoding="utf-8"), flags=re.S)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).strip().replace(" ", "-") for h in re.findall(r"^#+ (.+)$", text, re.M)}
+
+
+class Pages(unittest.TestCase):
+    def test_links_lead_somewhere(self):
+        for page in PAGES:
+            text = page.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:href|src|srcset)="([^"]+)"', text):
+                if link.startswith(("http://", "https://", "mailto:")):
+                    continue
+                path, _, anchor = link.partition("#")
+                target = (page.parent / path).resolve() if path else page
+                with self.subTest(page=page.name, link=link):
+                    self.assertTrue(target.exists())
+                    if anchor and target.suffix == ".md":
+                        self.assertIn(anchor, anchors(target))
+
+    def test_first_table_is_the_result_file(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        shown = {m[0]: m[1:] for m in re.findall(r"^\| ([^|]+?) \| (\d+) \| [^|]*([↑↓]) \| ([\d.*]+) \| ([\d.*]+) \|", text, re.M)}
+        self.assertEqual(set(shown), set(ROWS))
+        with open(ROOT / "results/first-attempts.csv", encoding="utf-8") as stream:
+            rows = {r["task"]: r for r in csv.DictReader(stream) if r["split"] == "All"}
+        for name, (inputs, arrow, agent, specialist) in shown.items():
+            row = rows[ROWS[name]]
+            a, s, up = float(row["agent"]), float(row["specialist"]), row["direction"] == "up"
+            with self.subTest(task=name):
+                self.assertEqual((inputs, arrow), (row["n"], "↑" if up else "↓"))
+                self.assertEqual((agent, specialist), (f"**{a:.3f}**", f"{s:.3f}") if (a > s) == up else (f"{a:.3f}", f"**{s:.3f}**"))
+
+    def test_commands_name_existing_files(self):
+        for page in PAGES:
+            text = page.read_text(encoding="utf-8")
+            for name in re.findall(r"(?:\$CV|v1\.0/configs|-c configs)/(\w+\.yaml)", text):
+                self.assertTrue((ROOT / "configs" / name).is_file(), (page.name, name))
+            for name in re.findall(r"(?:\$RAW|raw\.githubusercontent\.com/hokindeng/code-vision-bench/v1\.0)/([\w./]+)", text):
+                self.assertTrue((ROOT / name).is_file(), (page.name, name))
+
+    def test_specialists_are_the_ones_of_the_script(self):
+        from prepare_specialist import SPECIALISTS
+        text = (ROOT / "docs/specialists.md").read_text(encoding="utf-8")
+        self.assertEqual(text.count("- **License**"), 9)
+        for name, spec in SPECIALISTS.items():
+            for value in (f"`{name}`", spec["repository"], spec["commit"], *spec["weights"]):
+                self.assertIn(value, text, name)
+
+
+HAVE = all(importlib.util.find_spec(m) for m in ("harbor", "numpy", "PIL", "cv2"))
+
+
+@unittest.skipUnless(HAVE, "needs harbor, numpy, pillow and opencv")
+class ExampleAgent(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("my_agent", ROOT / "examples/my_agent.py")
+        cls.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.module)
+        cls.folder = pathlib.Path(tempfile.mkdtemp(prefix="cv-docs-"))
+        cls.addClassCleanup(shutil.rmtree, cls.folder)
+
+    def test_answers_of_the_offline_tasks_are_valid(self):
+        import make_fixture
+        from agent_video_bench.tasks import validate_prediction
+        make_fixture.make(self.folder / "data")
+        archives = [a for a in sorted((self.folder / "data/inputs").glob("*/*.tar")) if "object-tracking" not in a.parent.name]
+        self.assertEqual(len(archives), 7)
+        for archive in archives:
+            with self.subTest(task=archive.parent.name):
+                task, work = self.folder / archive.parent.name / "task", self.folder / archive.parent.name / "work"
+                work.mkdir(parents=True)
+                with tarfile.open(archive) as tar:
+                    tar.extractall(task, filter="data")
+                code = self.module.BASELINE.replace('"/task/', f'"{task}/')
+                subprocess.run([sys.executable, "-c", code], cwd=work, check=True)
+                validate_prediction(json.loads((task / "input.json").read_text()), work)
+
+    def run_agent(self, exit_codes):
+        commands, codes = [], iter(exit_codes)
+
+        async def execute(command, cwd=None):
+            commands.append(command)
+            return types.SimpleNamespace(stdout="out", stderr=None, return_code=next(codes))
+        logs = pathlib.Path(tempfile.mkdtemp(dir=self.folder))
+        context = types.SimpleNamespace()
+        asyncio.run(self.module.MyAgent(logs_dir=logs).run("task", types.SimpleNamespace(exec=execute), context))
+        self.assertEqual(len(json.loads((logs / "history.json").read_text())), len(commands))
+        self.assertEqual(context.metadata, {"commands": len(commands)})
+        return commands
+
+    def test_loop(self):
+        self.assertEqual(self.run_agent([0, 0, 0])[1:], ["avb validate", "avb submit"])
+        self.assertEqual(len(self.run_agent([0, 1])), 2)  # stops after a failed command
+
+
+if __name__ == "__main__":
+    unittest.main()

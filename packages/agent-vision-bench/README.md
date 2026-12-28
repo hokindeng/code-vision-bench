@@ -1,5 +1,7 @@
 # Agent Vision Bench
 
+> This runner produced the results of the paper. To test your own agent, use the [Harbor tasks](../../README.md#test-your-own-agent). They have the same inputs and the same scorer.
+
 The benchmark behind the paper. It gives a coding agent and a specialist the same complete video, seals both predictions and scores them with the same code.
 
 [Overview](../../README.md) · [Protocol](../../results/PROTOCOL.md) · [From video input to a reported number](../../docs/implementation.md)
@@ -33,7 +35,7 @@ python3 -m venv .venv
 ## Run an experiment
 
 1. Download the original datasets and convert them with `deploy/export_*.py`.
-2. Install each specialist from its official repository and wrap it with the matching `deploy/run_*.py`.
+2. Install each specialist from its official repository and wrap it with the matching `deploy/run_*.py`. [Source, weights and setup of all nine](../../docs/specialists.md).
 3. Provide a model endpoint and Codex CLI 0.177.4.
 4. `avb prepare` freezes inputs, limits and prices. `avb run` executes, `avb seal` closes the predictions, `avb evaluate` scores them and `avb report` writes the tables.
 
