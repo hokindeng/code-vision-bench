@@ -1,0 +1,4 @@
+tasks/** linguist-generated=true
+registry.json linguist-generated=true
+configs/** linguist-generated=true
+adapter/manifest.jsonl linguist-generated=true
