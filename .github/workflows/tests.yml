@@ -34,3 +34,16 @@ jobs:
       - run: pip install --no-deps -e . -e packages/agent-vision-bench
       - run: avb demo runs/demo
       - run: python -m unittest discover -s packages/agent-vision-bench/tests
+  harbor-tasks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install harbor==0.31.0 numpy==2.5.5 scipy==1.18.1 pillow==12.3.0 opencv-python-headless==4.14.0.94 scikit-image==0.25.2 zstandard
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python adapter/generate.py --check
+      - run: harbor lint tasks/*
+      - run: python -m unittest discover -s adapter/tests

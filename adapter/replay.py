@@ -21,6 +21,7 @@ import csv
 import hashlib
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -214,8 +215,8 @@ def predictions(replay):
             replay.keep("predictions.jsonl", result)
             results.append((r, key, result))
             print(f"{len(results)}/{len(rows)} {key}: {score['value']:.6f} {compare(r, score) or 'equal'}", flush=True)
-            for path in answer.iterdir() if answer else ():
-                path.unlink()
+            if answer:
+                shutil.rmtree(answer)
     replay.each(list(groups), one)
 
     different = [(key, text) for r, key, result in results if (text := compare(r, result))]
