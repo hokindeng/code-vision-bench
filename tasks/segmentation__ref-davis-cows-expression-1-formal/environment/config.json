@@ -1,0 +1,10 @@
+{
+ "frames": 104,
+ "frames_exact": true,
+ "input_id": "ref-davis-cows-expression-1-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-cows-expression-1-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

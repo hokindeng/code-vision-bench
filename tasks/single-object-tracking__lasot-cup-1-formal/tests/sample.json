@@ -1,0 +1,21 @@
+{
+ "frame_count": 1433,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-cup-1-formal",
+ "inputs": {
+  "initial_box": [
+   1108.0,
+   530.0,
+   82.0,
+   135.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-cup-1-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

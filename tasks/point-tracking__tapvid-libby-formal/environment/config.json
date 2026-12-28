@@ -1,0 +1,10 @@
+{
+ "frames": 49,
+ "frames_exact": true,
+ "input_id": "tapvid-libby-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-libby-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

@@ -1,0 +1,17 @@
+{
+ "frame_count": 3750,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-3007-formal",
+ "inputs": {
+  "duration_s": 150,
+  "query": "The people give a tour of their hotel room."
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-3007-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

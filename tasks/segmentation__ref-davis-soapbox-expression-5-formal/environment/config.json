@@ -1,0 +1,10 @@
+{
+ "frames": 99,
+ "frames_exact": true,
+ "input_id": "ref-davis-soapbox-expression-5-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-soapbox-expression-5-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

@@ -1,0 +1,10 @@
+{
+ "frames": 69,
+ "frames_exact": true,
+ "input_id": "ref-davis-bike-packing-expression-3-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-bike-packing-expression-3-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = ["/submission"]
+
+[task]
+name = "code-vision/moment-retrieval__qv-4203-formal"
+description = "Find the moments that a sentence describes in a QVHighlights video of 4,500 frames at 534x300."
+
+[metadata]
+task = "moment-retrieval"
+input_id = "qv-4203-formal"
+metric = "moment_mAP"
+source_dataset = "QVHighlights"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120
+
+[environment.healthcheck]
+command = "python /opt/cv/prepare.py"
+timeout_sec = 900.0
+retries = 1
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = []
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120

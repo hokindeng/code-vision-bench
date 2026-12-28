@@ -1,0 +1,16 @@
+{
+ "frame_count": 69,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-bike-packing-expression-3-formal",
+ "inputs": {
+  "expression": "an upside-down bike"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-bike-packing-expression-3-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 910
+}

@@ -1,0 +1,16 @@
+{
+ "frame_count": 43,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-scooter-black-expression-7-formal",
+ "inputs": {
+  "expression": "a black heavy bike with a bmw logo in the middle of the road"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-scooter-black-expression-7-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

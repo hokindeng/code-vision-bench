@@ -1,0 +1,16 @@
+{
+ "frame_count": 50,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-kite-surf-expression-11-formal",
+ "inputs": {
+  "expression": "a person wearing a black helmet surfing"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-kite-surf-expression-11-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

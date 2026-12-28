@@ -1,0 +1,16 @@
+{
+ "frame_count": 300,
+ "height": 360,
+ "higher_is_better": false,
+ "input_id": "repcount-stu1_27-formal",
+ "inputs": {
+  "instruction": "Count the complete repetitions of the primary action over the whole video."
+ },
+ "metric": "normalized_MAE",
+ "name": "repetition-counting__repcount-stu1_27-formal",
+ "online": false,
+ "task": "repetition-counting",
+ "task_id": "V08",
+ "timestamps_s": null,
+ "width": 640
+}

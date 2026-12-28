@@ -1,0 +1,10 @@
+{
+ "frames": 1800,
+ "frames_exact": true,
+ "input_id": "lasot-chameleon-6-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-chameleon-6-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

@@ -1,0 +1,10 @@
+{
+ "frames": 69,
+ "frames_exact": true,
+ "input_id": "tapvid-bike-packing-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-bike-packing-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

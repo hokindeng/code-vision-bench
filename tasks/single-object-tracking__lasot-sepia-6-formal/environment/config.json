@@ -1,0 +1,10 @@
+{
+ "frames": 1100,
+ "frames_exact": true,
+ "input_id": "lasot-sepia-6-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-sepia-6-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

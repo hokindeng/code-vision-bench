@@ -1,0 +1,10 @@
+# Written by adapter/generate.py. Do not edit.
+# Two inputs, the shortest of the two tasks with the shortest sessions in the paper.
+n_concurrent_trials: 2
+datasets:
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: repetition-counting
+    task_names: ["repetition-counting__repcount-stu9_71-formal"]
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: moment-retrieval
+    task_names: ["moment-retrieval__qv-9779-formal"]

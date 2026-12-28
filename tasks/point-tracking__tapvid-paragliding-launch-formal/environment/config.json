@@ -1,0 +1,10 @@
+{
+ "frames": 80,
+ "frames_exact": true,
+ "input_id": "tapvid-paragliding-launch-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-paragliding-launch-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

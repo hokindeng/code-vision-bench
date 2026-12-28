@@ -1,0 +1,10 @@
+{
+ "frames": 1211,
+ "frames_exact": true,
+ "input_id": "lasot-frog-9-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-frog-9-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

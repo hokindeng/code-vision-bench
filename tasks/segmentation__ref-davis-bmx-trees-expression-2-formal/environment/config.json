@@ -1,0 +1,10 @@
+{
+ "frames": 80,
+ "frames_exact": true,
+ "input_id": "ref-davis-bmx-trees-expression-2-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-bmx-trees-expression-2-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

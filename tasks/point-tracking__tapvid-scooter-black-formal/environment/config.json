@@ -1,0 +1,10 @@
+{
+ "frames": 43,
+ "frames_exact": true,
+ "input_id": "tapvid-scooter-black-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-scooter-black-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

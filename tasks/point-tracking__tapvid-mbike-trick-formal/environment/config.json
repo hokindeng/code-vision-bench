@@ -1,0 +1,10 @@
+{
+ "frames": 79,
+ "frames_exact": true,
+ "input_id": "tapvid-mbike-trick-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-mbike-trick-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

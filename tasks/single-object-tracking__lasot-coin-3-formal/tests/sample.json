@@ -1,0 +1,21 @@
+{
+ "frame_count": 1020,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-coin-3-formal",
+ "inputs": {
+  "initial_box": [
+   782.0,
+   237.0,
+   118.0,
+   116.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-coin-3-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

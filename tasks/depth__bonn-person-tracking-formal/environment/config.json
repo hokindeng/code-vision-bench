@@ -1,0 +1,10 @@
+{
+ "frames": 580,
+ "frames_exact": true,
+ "input_id": "bonn-person-tracking-formal",
+ "media": "frames",
+ "name": "depth__bonn-person-tracking-formal",
+ "online": false,
+ "task": "depth",
+ "task_id": "V06"
+}

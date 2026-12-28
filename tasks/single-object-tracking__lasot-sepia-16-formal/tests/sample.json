@@ -1,0 +1,21 @@
+{
+ "frame_count": 1548,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-sepia-16-formal",
+ "inputs": {
+  "initial_box": [
+   637.0,
+   233.0,
+   145.0,
+   91.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-sepia-16-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

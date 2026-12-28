@@ -1,0 +1,16 @@
+{
+ "frame_count": 79,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-mbike-trick-expression-7-formal",
+ "inputs": {
+  "expression": "a black motorbike with golden rims"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-mbike-trick-expression-7-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

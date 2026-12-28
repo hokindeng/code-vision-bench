@@ -1,0 +1,10 @@
+{
+ "frames": 1431,
+ "frames_exact": true,
+ "input_id": "tum-freiburg2-360-kidnap-formal",
+ "media": "frames",
+ "name": "camera-trajectory__tum-freiburg2-360-kidnap-formal",
+ "online": false,
+ "task": "camera-trajectory",
+ "task_id": "V07"
+}

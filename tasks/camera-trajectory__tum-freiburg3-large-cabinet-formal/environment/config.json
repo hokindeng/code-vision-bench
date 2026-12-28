@@ -1,0 +1,10 @@
+{
+ "frames": 1011,
+ "frames_exact": true,
+ "input_id": "tum-freiburg3-large-cabinet-formal",
+ "media": "frames",
+ "name": "camera-trajectory__tum-freiburg3-large-cabinet-formal",
+ "online": false,
+ "task": "camera-trajectory",
+ "task_id": "V07"
+}

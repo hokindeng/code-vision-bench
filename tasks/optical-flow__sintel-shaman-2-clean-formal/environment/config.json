@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "sintel-shaman-2-clean-formal",
+ "media": "frames",
+ "name": "optical-flow__sintel-shaman-2-clean-formal",
+ "online": false,
+ "task": "optical-flow",
+ "task_id": "V05"
+}

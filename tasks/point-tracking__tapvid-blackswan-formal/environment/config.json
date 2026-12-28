@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "tapvid-blackswan-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-blackswan-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

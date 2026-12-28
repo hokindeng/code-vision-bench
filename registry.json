@@ -1,0 +1,1277 @@
+[
+ {
+  "name": "segmentation",
+  "version": "1.0",
+  "description": "Mask the object that a sentence describes, in every frame. 30 inputs from Ref-DAVIS17.",
+  "tasks": [
+   {
+    "name": "segmentation__ref-davis-bike-packing-expression-3-formal",
+    "path": "tasks/segmentation__ref-davis-bike-packing-expression-3-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-blackswan-expression-3-formal",
+    "path": "tasks/segmentation__ref-davis-blackswan-expression-3-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-bmx-trees-expression-2-formal",
+    "path": "tasks/segmentation__ref-davis-bmx-trees-expression-2-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-breakdance-expression-3-formal",
+    "path": "tasks/segmentation__ref-davis-breakdance-expression-3-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-camel-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-camel-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-car-roundabout-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-car-roundabout-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-car-shadow-expression-0-formal",
+    "path": "tasks/segmentation__ref-davis-car-shadow-expression-0-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-cows-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-cows-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-dance-twirl-expression-0-formal",
+    "path": "tasks/segmentation__ref-davis-dance-twirl-expression-0-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-dog-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-dog-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-dogs-jump-expression-0-formal",
+    "path": "tasks/segmentation__ref-davis-dogs-jump-expression-0-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-drift-chicane-expression-0-formal",
+    "path": "tasks/segmentation__ref-davis-drift-chicane-expression-0-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-drift-straight-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-drift-straight-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-goat-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-goat-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-gold-fish-expression-13-formal",
+    "path": "tasks/segmentation__ref-davis-gold-fish-expression-13-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-horsejump-high-expression-2-formal",
+    "path": "tasks/segmentation__ref-davis-horsejump-high-expression-2-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-india-expression-4-formal",
+    "path": "tasks/segmentation__ref-davis-india-expression-4-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-judo-expression-6-formal",
+    "path": "tasks/segmentation__ref-davis-judo-expression-6-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-kite-surf-expression-11-formal",
+    "path": "tasks/segmentation__ref-davis-kite-surf-expression-11-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-lab-coat-expression-8-formal",
+    "path": "tasks/segmentation__ref-davis-lab-coat-expression-8-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-libby-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-libby-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-loading-expression-6-formal",
+    "path": "tasks/segmentation__ref-davis-loading-expression-6-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-mbike-trick-expression-7-formal",
+    "path": "tasks/segmentation__ref-davis-mbike-trick-expression-7-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-motocross-jump-expression-1-formal",
+    "path": "tasks/segmentation__ref-davis-motocross-jump-expression-1-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-paragliding-launch-expression-6-formal",
+    "path": "tasks/segmentation__ref-davis-paragliding-launch-expression-6-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-parkour-expression-0-formal",
+    "path": "tasks/segmentation__ref-davis-parkour-expression-0-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-pigs-expression-9-formal",
+    "path": "tasks/segmentation__ref-davis-pigs-expression-9-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-scooter-black-expression-7-formal",
+    "path": "tasks/segmentation__ref-davis-scooter-black-expression-7-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-shooting-expression-6-formal",
+    "path": "tasks/segmentation__ref-davis-shooting-expression-6-formal"
+   },
+   {
+    "name": "segmentation__ref-davis-soapbox-expression-5-formal",
+    "path": "tasks/segmentation__ref-davis-soapbox-expression-5-formal"
+   }
+  ]
+ },
+ {
+  "name": "single-object-tracking",
+  "version": "1.0",
+  "description": "Follow one given object with a box, frame by frame. 31 inputs from LaSOT.",
+  "tasks": [
+   {
+    "name": "single-object-tracking__lasot-bicycle-18-formal",
+    "path": "tasks/single-object-tracking__lasot-bicycle-18-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-book-10-formal",
+    "path": "tasks/single-object-tracking__lasot-book-10-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-bus-2-formal",
+    "path": "tasks/single-object-tracking__lasot-bus-2-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-cat-18-formal",
+    "path": "tasks/single-object-tracking__lasot-cat-18-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-chameleon-6-formal",
+    "path": "tasks/single-object-tracking__lasot-chameleon-6-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-coin-3-formal",
+    "path": "tasks/single-object-tracking__lasot-coin-3-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-coin-7-formal",
+    "path": "tasks/single-object-tracking__lasot-coin-7-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-crocodile-14-formal",
+    "path": "tasks/single-object-tracking__lasot-crocodile-14-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-cup-1-formal",
+    "path": "tasks/single-object-tracking__lasot-cup-1-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-deer-10-formal",
+    "path": "tasks/single-object-tracking__lasot-deer-10-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-dog-1-formal",
+    "path": "tasks/single-object-tracking__lasot-dog-1-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-frog-9-formal",
+    "path": "tasks/single-object-tracking__lasot-frog-9-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-gametarget-7-formal",
+    "path": "tasks/single-object-tracking__lasot-gametarget-7-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-giraffe-15-formal",
+    "path": "tasks/single-object-tracking__lasot-giraffe-15-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-hat-2-formal",
+    "path": "tasks/single-object-tracking__lasot-hat-2-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-hippo-20-formal",
+    "path": "tasks/single-object-tracking__lasot-hippo-20-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-licenseplate-15-formal",
+    "path": "tasks/single-object-tracking__lasot-licenseplate-15-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-lion-1-formal",
+    "path": "tasks/single-object-tracking__lasot-lion-1-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-lion-20-formal",
+    "path": "tasks/single-object-tracking__lasot-lion-20-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-microphone-6-formal",
+    "path": "tasks/single-object-tracking__lasot-microphone-6-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-monkey-3-formal",
+    "path": "tasks/single-object-tracking__lasot-monkey-3-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-motorcycle-9-formal",
+    "path": "tasks/single-object-tracking__lasot-motorcycle-9-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-rubicCube-1-formal",
+    "path": "tasks/single-object-tracking__lasot-rubicCube-1-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-sepia-16-formal",
+    "path": "tasks/single-object-tracking__lasot-sepia-16-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-sepia-6-formal",
+    "path": "tasks/single-object-tracking__lasot-sepia-6-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-sheep-5-formal",
+    "path": "tasks/single-object-tracking__lasot-sheep-5-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-squirrel-19-formal",
+    "path": "tasks/single-object-tracking__lasot-squirrel-19-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-surfboard-4-formal",
+    "path": "tasks/single-object-tracking__lasot-surfboard-4-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-tank-6-formal",
+    "path": "tasks/single-object-tracking__lasot-tank-6-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-tiger-12-formal",
+    "path": "tasks/single-object-tracking__lasot-tiger-12-formal"
+   },
+   {
+    "name": "single-object-tracking__lasot-train-7-formal",
+    "path": "tasks/single-object-tracking__lasot-train-7-formal"
+   }
+  ]
+ },
+ {
+  "name": "multi-object-tracking",
+  "version": "1.0",
+  "description": "Follow every person with a box and a fixed identity, frame by frame. 13 inputs from DanceTrack.",
+  "tasks": [
+   {
+    "name": "multi-object-tracking__dancetrack0018-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0018-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0025-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0025-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0026-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0026-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0034-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0034-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0035-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0035-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0041-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0041-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0043-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0043-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0063-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0063-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0065-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0065-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0073-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0073-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0081-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0081-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0090-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0090-formal"
+   },
+   {
+    "name": "multi-object-tracking__dancetrack0094-formal",
+    "path": "tasks/multi-object-tracking__dancetrack0094-formal"
+   }
+  ]
+ },
+ {
+  "name": "point-tracking",
+  "version": "1.0",
+  "description": "Follow given points and say when each is hidden. 75 inputs from TAP-Vid.",
+  "tasks": [
+   {
+    "name": "point-tracking__tapvid-bike-packing-formal",
+    "path": "tasks/point-tracking__tapvid-bike-packing-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-blackswan-formal",
+    "path": "tasks/point-tracking__tapvid-blackswan-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-bmx-trees-formal",
+    "path": "tasks/point-tracking__tapvid-bmx-trees-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-breakdance-formal",
+    "path": "tasks/point-tracking__tapvid-breakdance-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-car-roundabout-formal",
+    "path": "tasks/point-tracking__tapvid-car-roundabout-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-car-shadow-formal",
+    "path": "tasks/point-tracking__tapvid-car-shadow-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-cows-formal",
+    "path": "tasks/point-tracking__tapvid-cows-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-dance-twirl-formal",
+    "path": "tasks/point-tracking__tapvid-dance-twirl-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-dog-formal",
+    "path": "tasks/point-tracking__tapvid-dog-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-dogs-jump-formal",
+    "path": "tasks/point-tracking__tapvid-dogs-jump-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-drift-chicane-formal",
+    "path": "tasks/point-tracking__tapvid-drift-chicane-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-goat-formal",
+    "path": "tasks/point-tracking__tapvid-goat-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-gold-fish-formal",
+    "path": "tasks/point-tracking__tapvid-gold-fish-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-horsejump-high-formal",
+    "path": "tasks/point-tracking__tapvid-horsejump-high-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-india-formal",
+    "path": "tasks/point-tracking__tapvid-india-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-judo-formal",
+    "path": "tasks/point-tracking__tapvid-judo-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-kite-surf-formal",
+    "path": "tasks/point-tracking__tapvid-kite-surf-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-lab-coat-formal",
+    "path": "tasks/point-tracking__tapvid-lab-coat-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-libby-formal",
+    "path": "tasks/point-tracking__tapvid-libby-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-loading-formal",
+    "path": "tasks/point-tracking__tapvid-loading-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-mbike-trick-formal",
+    "path": "tasks/point-tracking__tapvid-mbike-trick-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-motocross-jump-formal",
+    "path": "tasks/point-tracking__tapvid-motocross-jump-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-paragliding-launch-formal",
+    "path": "tasks/point-tracking__tapvid-paragliding-launch-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-parkour-formal",
+    "path": "tasks/point-tracking__tapvid-parkour-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-pigs-formal",
+    "path": "tasks/point-tracking__tapvid-pigs-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-000-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-000-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-001-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-001-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-002-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-002-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-003-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-003-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-004-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-004-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-005-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-005-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-006-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-006-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-007-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-007-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-008-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-008-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-009-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-009-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-010-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-010-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-011-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-011-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-012-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-012-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-013-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-013-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-014-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-014-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-015-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-015-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-016-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-016-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-017-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-017-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-018-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-018-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-019-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-019-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-020-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-020-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-021-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-021-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-022-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-022-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-023-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-023-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-024-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-024-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-025-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-025-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-026-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-026-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-027-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-027-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-029-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-029-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-030-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-030-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-031-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-031-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-032-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-032-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-033-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-033-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-034-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-034-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-035-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-035-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-036-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-036-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-037-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-037-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-038-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-038-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-039-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-039-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-040-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-040-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-041-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-041-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-042-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-042-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-043-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-043-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-044-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-044-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-046-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-046-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-048-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-048-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-rgb-stacking-049-formal",
+    "path": "tasks/point-tracking__tapvid-rgb-stacking-049-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-scooter-black-formal",
+    "path": "tasks/point-tracking__tapvid-scooter-black-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-shooting-formal",
+    "path": "tasks/point-tracking__tapvid-shooting-formal"
+   },
+   {
+    "name": "point-tracking__tapvid-soapbox-formal",
+    "path": "tasks/point-tracking__tapvid-soapbox-formal"
+   }
+  ]
+ },
+ {
+  "name": "optical-flow",
+  "version": "1.0",
+  "description": "Give the motion of every pixel between neighbouring frames. 12 inputs from Sintel.",
+  "tasks": [
+   {
+    "name": "optical-flow__sintel-alley-2-clean-formal",
+    "path": "tasks/optical-flow__sintel-alley-2-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-alley-2-final-formal",
+    "path": "tasks/optical-flow__sintel-alley-2-final-formal"
+   },
+   {
+    "name": "optical-flow__sintel-bamboo-2-clean-formal",
+    "path": "tasks/optical-flow__sintel-bamboo-2-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-bamboo-2-final-formal",
+    "path": "tasks/optical-flow__sintel-bamboo-2-final-formal"
+   },
+   {
+    "name": "optical-flow__sintel-bandage-2-clean-formal",
+    "path": "tasks/optical-flow__sintel-bandage-2-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-bandage-2-final-formal",
+    "path": "tasks/optical-flow__sintel-bandage-2-final-formal"
+   },
+   {
+    "name": "optical-flow__sintel-cave-4-clean-formal",
+    "path": "tasks/optical-flow__sintel-cave-4-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-cave-4-final-formal",
+    "path": "tasks/optical-flow__sintel-cave-4-final-formal"
+   },
+   {
+    "name": "optical-flow__sintel-market-5-clean-formal",
+    "path": "tasks/optical-flow__sintel-market-5-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-market-5-final-formal",
+    "path": "tasks/optical-flow__sintel-market-5-final-formal"
+   },
+   {
+    "name": "optical-flow__sintel-shaman-2-clean-formal",
+    "path": "tasks/optical-flow__sintel-shaman-2-clean-formal"
+   },
+   {
+    "name": "optical-flow__sintel-shaman-2-final-formal",
+    "path": "tasks/optical-flow__sintel-shaman-2-final-formal"
+   }
+  ]
+ },
+ {
+  "name": "depth",
+  "version": "1.0",
+  "description": "Give the distance to the camera in metres for every pixel. 9 inputs from Bonn.",
+  "tasks": [
+   {
+    "name": "depth__bonn-balloon-tracking2-formal",
+    "path": "tasks/depth__bonn-balloon-tracking2-formal"
+   },
+   {
+    "name": "depth__bonn-balloon2-formal",
+    "path": "tasks/depth__bonn-balloon2-formal"
+   },
+   {
+    "name": "depth__bonn-moving-nonobstructing-box-formal",
+    "path": "tasks/depth__bonn-moving-nonobstructing-box-formal"
+   },
+   {
+    "name": "depth__bonn-moving-obstructing-box-formal",
+    "path": "tasks/depth__bonn-moving-obstructing-box-formal"
+   },
+   {
+    "name": "depth__bonn-moving-obstructing-box2-formal",
+    "path": "tasks/depth__bonn-moving-obstructing-box2-formal"
+   },
+   {
+    "name": "depth__bonn-person-tracking-formal",
+    "path": "tasks/depth__bonn-person-tracking-formal"
+   },
+   {
+    "name": "depth__bonn-placing-nonobstructing-box3-formal",
+    "path": "tasks/depth__bonn-placing-nonobstructing-box3-formal"
+   },
+   {
+    "name": "depth__bonn-removing-nonobstructing-box-formal",
+    "path": "tasks/depth__bonn-removing-nonobstructing-box-formal"
+   },
+   {
+    "name": "depth__bonn-synchronous-formal",
+    "path": "tasks/depth__bonn-synchronous-formal"
+   }
+  ]
+ },
+ {
+  "name": "camera-trajectory",
+  "version": "1.0",
+  "description": "Give the position and direction of the camera for every frame. 11 inputs from TUM RGB-D.",
+  "tasks": [
+   {
+    "name": "camera-trajectory__tum-freiburg2-360-kidnap-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg2-360-kidnap-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-large-cabinet-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-large-cabinet-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-nostructure-notexture-far-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-nostructure-notexture-far-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-nostructure-texture-near-withloop-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-nostructure-texture-near-withloop-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-sitting-rpy-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-sitting-rpy-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-sitting-static-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-sitting-static-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-sitting-xyz-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-sitting-xyz-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-structure-texture-far-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-structure-texture-far-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-structure-texture-near-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-structure-texture-near-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-walking-halfsphere-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-walking-halfsphere-formal"
+   },
+   {
+    "name": "camera-trajectory__tum-freiburg3-walking-xyz-formal",
+    "path": "tasks/camera-trajectory__tum-freiburg3-walking-xyz-formal"
+   }
+  ]
+ },
+ {
+  "name": "repetition-counting",
+  "version": "1.0",
+  "description": "Count how often an action is repeated. 24 inputs from RepCount-A.",
+  "tasks": [
+   {
+    "name": "repetition-counting__repcount-stu10_19-formal",
+    "path": "tasks/repetition-counting__repcount-stu10_19-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu13_32-formal",
+    "path": "tasks/repetition-counting__repcount-stu13_32-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu1_27-formal",
+    "path": "tasks/repetition-counting__repcount-stu1_27-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu1_30-formal",
+    "path": "tasks/repetition-counting__repcount-stu1_30-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu2_39-formal",
+    "path": "tasks/repetition-counting__repcount-stu2_39-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu2_5-formal",
+    "path": "tasks/repetition-counting__repcount-stu2_5-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu3_15-formal",
+    "path": "tasks/repetition-counting__repcount-stu3_15-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu3_57-formal",
+    "path": "tasks/repetition-counting__repcount-stu3_57-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu4_12-formal",
+    "path": "tasks/repetition-counting__repcount-stu4_12-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu4_19-formal",
+    "path": "tasks/repetition-counting__repcount-stu4_19-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu4_28-formal",
+    "path": "tasks/repetition-counting__repcount-stu4_28-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu4_69-formal",
+    "path": "tasks/repetition-counting__repcount-stu4_69-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu5_12-formal",
+    "path": "tasks/repetition-counting__repcount-stu5_12-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu5_55-formal",
+    "path": "tasks/repetition-counting__repcount-stu5_55-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu6_15-formal",
+    "path": "tasks/repetition-counting__repcount-stu6_15-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu7_10-formal",
+    "path": "tasks/repetition-counting__repcount-stu7_10-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu7_4-formal",
+    "path": "tasks/repetition-counting__repcount-stu7_4-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu8_23-formal",
+    "path": "tasks/repetition-counting__repcount-stu8_23-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu8_71-formal",
+    "path": "tasks/repetition-counting__repcount-stu8_71-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu9_57-formal",
+    "path": "tasks/repetition-counting__repcount-stu9_57-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-stu9_71-formal",
+    "path": "tasks/repetition-counting__repcount-stu9_71-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-test1454-formal",
+    "path": "tasks/repetition-counting__repcount-test1454-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-train143-formal",
+    "path": "tasks/repetition-counting__repcount-train143-formal"
+   },
+   {
+    "name": "repetition-counting__repcount-train2737-formal",
+    "path": "tasks/repetition-counting__repcount-train2737-formal"
+   }
+  ]
+ },
+ {
+  "name": "moment-retrieval",
+  "version": "1.0",
+  "description": "Find the moments that a sentence describes. 98 inputs from QVHighlights.",
+  "tasks": [
+   {
+    "name": "moment-retrieval__qv-10029-formal",
+    "path": "tasks/moment-retrieval__qv-10029-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-10173-formal",
+    "path": "tasks/moment-retrieval__qv-10173-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1018-formal",
+    "path": "tasks/moment-retrieval__qv-1018-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-10192-formal",
+    "path": "tasks/moment-retrieval__qv-10192-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1021-formal",
+    "path": "tasks/moment-retrieval__qv-1021-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-10234-formal",
+    "path": "tasks/moment-retrieval__qv-10234-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-10283-formal",
+    "path": "tasks/moment-retrieval__qv-10283-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1047-formal",
+    "path": "tasks/moment-retrieval__qv-1047-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1115-formal",
+    "path": "tasks/moment-retrieval__qv-1115-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1211-formal",
+    "path": "tasks/moment-retrieval__qv-1211-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1440-formal",
+    "path": "tasks/moment-retrieval__qv-1440-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1626-formal",
+    "path": "tasks/moment-retrieval__qv-1626-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1800-formal",
+    "path": "tasks/moment-retrieval__qv-1800-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1842-formal",
+    "path": "tasks/moment-retrieval__qv-1842-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1893-formal",
+    "path": "tasks/moment-retrieval__qv-1893-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1959-formal",
+    "path": "tasks/moment-retrieval__qv-1959-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-1982-formal",
+    "path": "tasks/moment-retrieval__qv-1982-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2124-formal",
+    "path": "tasks/moment-retrieval__qv-2124-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2302-formal",
+    "path": "tasks/moment-retrieval__qv-2302-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2320-formal",
+    "path": "tasks/moment-retrieval__qv-2320-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2323-formal",
+    "path": "tasks/moment-retrieval__qv-2323-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-255-formal",
+    "path": "tasks/moment-retrieval__qv-255-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2556-formal",
+    "path": "tasks/moment-retrieval__qv-2556-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-267-formal",
+    "path": "tasks/moment-retrieval__qv-267-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2768-formal",
+    "path": "tasks/moment-retrieval__qv-2768-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-2822-formal",
+    "path": "tasks/moment-retrieval__qv-2822-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3007-formal",
+    "path": "tasks/moment-retrieval__qv-3007-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3042-formal",
+    "path": "tasks/moment-retrieval__qv-3042-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3183-formal",
+    "path": "tasks/moment-retrieval__qv-3183-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3397-formal",
+    "path": "tasks/moment-retrieval__qv-3397-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3416-formal",
+    "path": "tasks/moment-retrieval__qv-3416-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3503-formal",
+    "path": "tasks/moment-retrieval__qv-3503-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3566-formal",
+    "path": "tasks/moment-retrieval__qv-3566-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3584-formal",
+    "path": "tasks/moment-retrieval__qv-3584-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3773-formal",
+    "path": "tasks/moment-retrieval__qv-3773-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3857-formal",
+    "path": "tasks/moment-retrieval__qv-3857-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3952-formal",
+    "path": "tasks/moment-retrieval__qv-3952-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-3980-formal",
+    "path": "tasks/moment-retrieval__qv-3980-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4203-formal",
+    "path": "tasks/moment-retrieval__qv-4203-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4309-formal",
+    "path": "tasks/moment-retrieval__qv-4309-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4338-formal",
+    "path": "tasks/moment-retrieval__qv-4338-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-436-formal",
+    "path": "tasks/moment-retrieval__qv-436-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4410-formal",
+    "path": "tasks/moment-retrieval__qv-4410-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4457-formal",
+    "path": "tasks/moment-retrieval__qv-4457-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4505-formal",
+    "path": "tasks/moment-retrieval__qv-4505-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4763-formal",
+    "path": "tasks/moment-retrieval__qv-4763-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4796-formal",
+    "path": "tasks/moment-retrieval__qv-4796-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4854-formal",
+    "path": "tasks/moment-retrieval__qv-4854-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-4884-formal",
+    "path": "tasks/moment-retrieval__qv-4884-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-491-formal",
+    "path": "tasks/moment-retrieval__qv-491-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5257-formal",
+    "path": "tasks/moment-retrieval__qv-5257-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5378-formal",
+    "path": "tasks/moment-retrieval__qv-5378-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5480-formal",
+    "path": "tasks/moment-retrieval__qv-5480-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5513-formal",
+    "path": "tasks/moment-retrieval__qv-5513-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5518-formal",
+    "path": "tasks/moment-retrieval__qv-5518-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5694-formal",
+    "path": "tasks/moment-retrieval__qv-5694-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5754-formal",
+    "path": "tasks/moment-retrieval__qv-5754-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5762-formal",
+    "path": "tasks/moment-retrieval__qv-5762-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5826-formal",
+    "path": "tasks/moment-retrieval__qv-5826-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5864-formal",
+    "path": "tasks/moment-retrieval__qv-5864-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-5926-formal",
+    "path": "tasks/moment-retrieval__qv-5926-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6166-formal",
+    "path": "tasks/moment-retrieval__qv-6166-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6411-formal",
+    "path": "tasks/moment-retrieval__qv-6411-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6413-formal",
+    "path": "tasks/moment-retrieval__qv-6413-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6448-formal",
+    "path": "tasks/moment-retrieval__qv-6448-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6511-formal",
+    "path": "tasks/moment-retrieval__qv-6511-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-655-formal",
+    "path": "tasks/moment-retrieval__qv-655-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6587-formal",
+    "path": "tasks/moment-retrieval__qv-6587-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6657-formal",
+    "path": "tasks/moment-retrieval__qv-6657-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6879-formal",
+    "path": "tasks/moment-retrieval__qv-6879-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6956-formal",
+    "path": "tasks/moment-retrieval__qv-6956-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-6977-formal",
+    "path": "tasks/moment-retrieval__qv-6977-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-728-formal",
+    "path": "tasks/moment-retrieval__qv-728-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7338-formal",
+    "path": "tasks/moment-retrieval__qv-7338-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7410-formal",
+    "path": "tasks/moment-retrieval__qv-7410-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7629-formal",
+    "path": "tasks/moment-retrieval__qv-7629-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7745-formal",
+    "path": "tasks/moment-retrieval__qv-7745-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7825-formal",
+    "path": "tasks/moment-retrieval__qv-7825-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-7925-formal",
+    "path": "tasks/moment-retrieval__qv-7925-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8152-formal",
+    "path": "tasks/moment-retrieval__qv-8152-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8156-formal",
+    "path": "tasks/moment-retrieval__qv-8156-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8340-formal",
+    "path": "tasks/moment-retrieval__qv-8340-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8462-formal",
+    "path": "tasks/moment-retrieval__qv-8462-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-848-formal",
+    "path": "tasks/moment-retrieval__qv-848-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8549-formal",
+    "path": "tasks/moment-retrieval__qv-8549-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8676-formal",
+    "path": "tasks/moment-retrieval__qv-8676-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-8792-formal",
+    "path": "tasks/moment-retrieval__qv-8792-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-884-formal",
+    "path": "tasks/moment-retrieval__qv-884-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9026-formal",
+    "path": "tasks/moment-retrieval__qv-9026-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9209-formal",
+    "path": "tasks/moment-retrieval__qv-9209-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9367-formal",
+    "path": "tasks/moment-retrieval__qv-9367-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9528-formal",
+    "path": "tasks/moment-retrieval__qv-9528-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9638-formal",
+    "path": "tasks/moment-retrieval__qv-9638-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9758-formal",
+    "path": "tasks/moment-retrieval__qv-9758-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9779-formal",
+    "path": "tasks/moment-retrieval__qv-9779-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9825-formal",
+    "path": "tasks/moment-retrieval__qv-9825-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9862-formal",
+    "path": "tasks/moment-retrieval__qv-9862-formal"
+   },
+   {
+    "name": "moment-retrieval__qv-9980-formal",
+    "path": "tasks/moment-retrieval__qv-9980-formal"
+   }
+  ]
+ }
+]

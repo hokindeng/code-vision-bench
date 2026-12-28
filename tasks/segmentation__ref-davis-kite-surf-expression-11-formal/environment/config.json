@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "ref-davis-kite-surf-expression-11-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-kite-surf-expression-11-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

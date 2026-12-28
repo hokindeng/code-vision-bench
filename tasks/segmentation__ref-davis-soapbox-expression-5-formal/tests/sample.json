@@ -1,0 +1,16 @@
+{
+ "frame_count": 99,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-soapbox-expression-5-formal",
+ "inputs": {
+  "expression": "a man in a white helmet driving a wooden car"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-soapbox-expression-5-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

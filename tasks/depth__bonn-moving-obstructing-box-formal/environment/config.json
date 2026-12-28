@@ -1,0 +1,10 @@
+{
+ "frames": 590,
+ "frames_exact": true,
+ "input_id": "bonn-moving-obstructing-box-formal",
+ "media": "frames",
+ "name": "depth__bonn-moving-obstructing-box-formal",
+ "online": false,
+ "task": "depth",
+ "task_id": "V06"
+}

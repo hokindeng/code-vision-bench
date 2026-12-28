@@ -1,0 +1,32 @@
+{
+ "frame_count": 662,
+ "height": 480,
+ "higher_is_better": false,
+ "input_id": "bonn-placing-nonobstructing-box3-formal",
+ "inputs": {
+  "intrinsics": [
+   [
+    542.822841,
+    0,
+    315.59352
+   ],
+   [
+    0,
+    542.57687,
+    237.756098
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "metric": "AbsRel",
+ "name": "depth__bonn-placing-nonobstructing-box3-formal",
+ "online": false,
+ "task": "depth",
+ "task_id": "V06",
+ "timestamps_s": null,
+ "width": 640
+}

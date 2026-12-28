@@ -1,0 +1,21 @@
+{
+ "frame_count": 1612,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-tank-6-formal",
+ "inputs": {
+  "initial_box": [
+   776.0,
+   316.0,
+   203.0,
+   105.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-tank-6-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

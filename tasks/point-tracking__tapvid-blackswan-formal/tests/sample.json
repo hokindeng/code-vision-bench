@@ -1,0 +1,48 @@
+{
+ "frame_count": 50,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "tapvid-blackswan-formal",
+ "inputs": {
+  "queries": [
+   {
+    "frame": 0,
+    "id": "point-000000",
+    "x": 445.31655490398407,
+    "y": 89.44099187850952
+   },
+   {
+    "frame": 0,
+    "id": "point-000001",
+    "x": 482.0677582025528,
+    "y": 125.07041931152344
+   },
+   {
+    "frame": 0,
+    "id": "point-000002",
+    "x": 463.2187136411667,
+    "y": 110.31055927276611
+   },
+   {
+    "frame": 0,
+    "id": "point-000003",
+    "x": 266.294814825058,
+    "y": 269.8136615753174
+   },
+   {
+    "frame": 0,
+    "id": "point-000004",
+    "x": 232.72824174165726,
+    "y": 278.75776290893555
+   }
+  ],
+  "query_mode": "first"
+ },
+ "metric": "AJ",
+ "name": "point-tracking__tapvid-blackswan-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04",
+ "timestamps_s": null,
+ "width": 854
+}

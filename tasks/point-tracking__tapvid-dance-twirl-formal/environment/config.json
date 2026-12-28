@@ -1,0 +1,10 @@
+{
+ "frames": 90,
+ "frames_exact": true,
+ "input_id": "tapvid-dance-twirl-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-dance-twirl-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}
