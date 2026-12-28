@@ -139,6 +139,47 @@ class TemporalPreparationChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             function(90, 30, 1)
 
+    def test_repaired_version_fills_only_a_partial_last_unit(self):
+        final_unit = module('run_cg_detr_repaired').final_unit
+        self.assertIsNone(final_unit([0, 2], 4, 2))
+        self.assertEqual(final_unit([0, 134.0], 134.033333, 67), 1)
+        self.assertEqual(final_unit([0, 130, 130.14, 130.24], 130.28, 65), 2)
+        for wrong in (([0], 4, 1), ([0], 4.1, 0), ([0], 4.1, 2)):
+            with self.assertRaises(ValueError):
+                final_unit(*wrong)
+
+    def test_repaired_version_drops_only_empty_intervals(self):
+        valid_windows = module('run_cg_detr_repaired').valid_windows
+        self.assertEqual(valid_windows([[2, 2, .99], [2, 4, .5], [2, 6, .5]], 5), ([[2, 4, .5], [2, 5, .5]], [0], [2]))
+        self.assertEqual(valid_windows([[0, 2, 1.], [2, 4, .25]], 4), ([[0, 2, 1.], [2, 4, .25]], [], []))
+        for row in ([0, 0, 1], [4, 2, .5], [0, 1, float('nan')], [0, 1, 1.5], [0, float('inf'), .6]):
+            with self.assertRaises(ValueError):
+                valid_windows([row], 4)
+
+    def test_repaired_version_adds_the_missing_tail_frame(self):
+        adapter, helper = module('run_cg_detr_repaired'), module('expert_adapter')
+        binary = shutil.which('ffmpeg')
+        self.assertIsNotNone(binary, 'Full feature preparation acceptance requires the pinned FFmpeg runtime')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copy2(Path(binary).resolve(), root / 'ffmpeg')
+            (root / 'auxiliary-lock.json').write_text(json.dumps({'assets': {'ffmpeg': {
+                'path': 'ffmpeg', 'sha256': helper.file_hash(root / 'ffmpeg')}}}))
+            (root / 'output').mkdir()
+            frames = []
+            for i, (time_s, color) in enumerate(((0, 10), (2, 60), (4.1, 120))):
+                path = root / f'{i}.png'
+                Image.fromarray(np.full((16, 16, 3), color, dtype=np.uint8)).save(path)
+                frames.append({'path': path.name, 'sha256': helper.file_hash(path), 'height': 16, 'width': 16, 'timestamp_s': time_s})
+            context = SimpleNamespace(root=root, output=root / 'output', sample_path=root / 'sample.json',
+                                      sample={'frames': frames, 'inputs': {'duration_s': 4.2}})
+            output = root / 'output/clip-input.rgb'
+            output.write_bytes(bytes(224 * 224 * 3 * 2))
+            adapter.append_tail(context, output, 2, 'fps=0.5,scale=224:224,crop=224:224:0:0')
+            pixels = np.fromfile(output, dtype=np.uint8).reshape(3, 224, 224, 3)
+            self.assertEqual((pixels[1].max(), pixels[2].min(), pixels[2].max()), (0, 120, 120))
+            self.assertEqual(json.loads((root / 'output/coverage.json').read_text())['extra_frame'], 2)
+
     @unittest.skipUnless(importlib.util.find_spec('torch'), 'needs PyTorch')
     def test_numeric_caffe2_loading_rejects_objects_and_missing_trained_weights(self):
         import torch

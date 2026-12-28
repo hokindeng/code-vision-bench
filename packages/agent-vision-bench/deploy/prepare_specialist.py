@@ -99,7 +99,8 @@ def fetch(name, directory):
             sys.exit(f'{path} is not the expected file')
         path.write_text(text.replace(line, 'try:\n    ' + line + 'except ImportError:\n    ROIAlign = None\n'))
     (directory / 'weights').mkdir(exist_ok=True)
-    for script in (f'run_{name}.py', 'expert_adapter.py'):
+    repaired = ('run_cg_detr_repaired.py',) if name == 'cg_detr' else ()
+    for script in (f'run_{name}.py', 'expert_adapter.py', *repaired):
         shutil.copyfile(HERE / script, directory / script)
     print(f"{spec['repository']} at {spec['commit']} is in {directory / spec['source']}. Next: weights/{spec['weights'][0]}")
 

@@ -251,4 +251,17 @@ cp "$(command -v ffmpeg)" ffmpeg
 export WEIGHTS=cg-detr-qvhighlights.ckpt
 ```
 
-The adapter in this repository is the one of the first attempts. It produced no answer for 11 of the 98 inputs. The repair reran all 98 with a changed adapter that is not in this repository. Its outcome is in [`results/retrieval.csv`](../results/retrieval.csv).
+Two adapters are here, and `fetch` copies both.
+
+| Adapter | Score in the README | What it does |
+| --- | --- | --- |
+| [`run_cg_detr.py`](../packages/agent-vision-bench/deploy/run_cg_detr.py) | 0.434, first attempt | Produced no answer for 11 of the 98 inputs |
+| [`run_cg_detr_repaired.py`](../packages/agent-vision-bench/deploy/run_cg_detr_repaired.py) | 0.495, main column | Answered all 98 |
+
+The repair was made after we had seen the failures. It changes two things. If `ffmpeg` leaves out the last, incomplete two-second unit of a video, the frame nearest to its middle fills it. Intervals are cut to the length of the video, and empty ones are dropped, where the first version stopped. The model, the weights and the scores of the intervals are the same, and so are the scores on the 87 inputs that had an answer before. To use it:
+
+```sh
+python run_cg_detr_repaired.py --sample input/sample.json --weights weights/$WEIGHTS --output output
+```
+
+The scores of both are in [`results/retrieval.csv`](../results/retrieval.csv). The predictions of the repaired version are not in the dataset, and we have not run this copy again.
