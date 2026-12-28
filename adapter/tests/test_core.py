@@ -219,8 +219,8 @@ class VerifierTest(unittest.TestCase):
             (answer / "SUBMITTED").touch()
         elif submit and log is None:
             log = replay.commit_log(json.loads((answer / "prediction.json").read_text()), row)
-        if log is not None:
-            (folder / "commits.jsonl").write_text(log)
+        if row["online"]:
+            (folder / "commits.jsonl").write_text(log or "")
         shutil.rmtree(folder / "out", ignore_errors=True)
         return subprocess.run([sys.executable, "-B", str(self.tests / "score.py"), *(x for k, v in {
             "sample": "sample.json", "labels": "labels", "submission": "answer", "commits": "commits.jsonl", "out": "out",
@@ -445,7 +445,12 @@ class CommitsTest(unittest.TestCase):
                         '{"frame": 1, "prediction": {"detections": [{"id": 4, "box": [1, 2, 3, 4], "score": 0.5}]}}\n')
         self.assertEqual(commits.to_prediction(path, "V03", 2), (
             {"frame_count": 2, "detections": [{"id": 4, "box": [1, 2, 3, 4], "score": 0.5, "frame": 1}]}, 2))
-        self.assertEqual(commits.to_prediction(FOLDER / "none.jsonl", "V03", 2), (None, 0))
+        path.write_text("")
+        self.assertEqual(commits.to_prediction(path, "V03", 2), (None, 0))
+
+    def test_a_lost_log_is_not_a_zero(self):
+        with self.assertRaises(FileNotFoundError):
+            commits.to_prediction(FOLDER / "none.jsonl", "V03", 2)
 
 
 class ReportTest(unittest.TestCase):

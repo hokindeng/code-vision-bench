@@ -6,16 +6,16 @@ def to_prediction(path, task_id, frame_count):
     """(prediction, frames committed), or (None, frames committed) if the video was not finished.
 
     The log has one line per commit: {"frame": t, "prediction": {"box": ...} or {"detections": [...]}}.
-    Only the server writes it, so a gap or a repeated frame is an error of the benchmark, not of the agent.
+    Only the server writes it, and it writes an empty log before the agent starts. So a missing log, a gap or a
+    repeated frame is an error of the benchmark, not of the agent.
     """
     rows = []
-    if path.is_file():
-        text = path.read_text(encoding="utf-8")
-        for line in text[:text.rfind("\n") + 1].splitlines():  # a last line without its end was never confirmed
-            row = json.loads(line)
-            if row["frame"] != len(rows) or len(rows) >= frame_count:
-                raise RuntimeError(f"{path}: line {len(rows) + 1} has frame {row['frame']}")
-            rows.append(row["prediction"])
+    text = path.read_text(encoding="utf-8")
+    for line in text[:text.rfind("\n") + 1].splitlines():  # a last line without its end was never confirmed
+        row = json.loads(line)
+        if row["frame"] != len(rows) or len(rows) >= frame_count:
+            raise RuntimeError(f"{path}: line {len(rows) + 1} has frame {row['frame']}")
+        rows.append(row["prediction"])
     if len(rows) < frame_count:
         return None, len(rows)
     if task_id == "V02":

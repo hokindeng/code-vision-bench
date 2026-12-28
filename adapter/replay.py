@@ -95,12 +95,11 @@ class Replay:
         """One run of score.py. `answer` is a folder with prediction.json, or None for no submission."""
         out = pathlib.Path(tempfile.mkdtemp(dir=folder))
         submission = answer or out
-        if answer is not None:
-            if row["online"]:
-                prediction = json.loads((answer / "prediction.json").read_text(encoding="utf-8"))
-                (out / "commits.jsonl").write_text(commit_log(prediction, row), encoding="utf-8")
-            else:
-                (answer / "SUBMITTED").touch()
+        if row["online"]:
+            log = commit_log(json.loads((answer / "prediction.json").read_text(encoding="utf-8")), row) if answer else ""
+            (out / "commits.jsonl").write_text(log, encoding="utf-8")
+        elif answer is not None:
+            (answer / "SUBMITTED").touch()
         run = subprocess.run([sys.executable, "-B", str(self.tests / "score.py"), "--sample", str(folder / "sample.json"),
                               "--labels", str(folder / "labels"), "--references", str(self.references), "--submission", str(submission),
                               "--commits", str(out / "commits.jsonl"), "--out", str(out)], capture_output=True, text=True)
