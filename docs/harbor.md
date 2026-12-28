@@ -13,7 +13,7 @@ Every input of the paper is one [Harbor](https://docs.harborframework.com) task,
 
 **Time and space, measured on a shared 8-core machine.**
 
-- The first task builds the shared layers: 49 seconds for the agent's image and 65 for the scorer's, or 111 for depth. The images take 1.1 GB and 0.8 GB, and 2.9 GB for the depth scorer.
+- The first task builds the shared layers: 88 seconds for the agent's image and 65 for the scorer's, or 111 for depth. The images take 1.7 GB and 0.8 GB, 2.9 GB for the depth scorer, and 0.2 GB for the helper.
 - After that, each of the nine sample inputs took 1 to 3 minutes in all with an agent that needs only seconds. So this is the time to add to your agent's own.
 - A counting or retrieval video is decoded before the hour starts. One of the longest took 113 seconds.
 - The sample downloads 0.8 GB. The full set downloads 16.6 GB of inputs and 2.2 GB of reference answers.
@@ -73,9 +73,9 @@ The answers are public, so the question is who can reach them, and when.
 | The agent's hour | The host of its model, and the helper container that takes answers | The model and every program it starts |
 | After the hour, until the container stops | The two hosts of the setup again | Only programs that the agent left running |
 
-- **The model cannot reach the answers, and neither can anything it starts.** No host in the table leads to them, with the one exception named below. This includes connections that setup code opened and left open: at that time there was nothing to connect to but the two hosts.
+- **The model cannot reach the answers, and neither can anything it starts.** The two setup hosts do not lead to them, and neither do `api.openai.com`, `api.anthropic.com` and `openrouter.ai`. We tested these. The one exception we know is named below. This includes connections that setup code opened and left open: at that time there was nothing to connect to but the two hosts.
 - **The answer is final when the hour is over.** `avb submit` sends it to the helper container, and only this copy is scored. For box tracking it is the list of committed frames. The network to the helper closes with the hour. The helper answers one request per connection and drops a request that has not arrived completely within one second, so a program that was left running cannot finish one later. Harbor takes about two seconds to close the hour. A request that was sent before the network switched can still arrive in that time.
-- **Not covered.** Your setup code and an agent that runs on your own computer. Web search that your model provider runs on its side. Harbor switches it off for the built-in agents that let it. For others, switch it off yourself. And what a model remembers from training.
+- **Not covered.** Your setup code and an agent that runs on your own computer. What a model remembers from training. And web search that your model provider runs on its side: Harbor switches it off for the built-in agents that let it, for others switch it off yourself.
 - **One exception: agents that call Gemini directly.** Google serves its storage under the same addresses as `generativelanguage.googleapis.com`, and the reference answers of TAP-Vid are in that storage. A program could get there by hiding the name of the storage host inside a request to the model host. We have not found a way to close this in Harbor. Check the commands of such a run.
 
 We attacked this with scripted agents in Harbor 0.31.0, one offline and one online task: with connections opened during setup, with requests half sent before the end, and with a program left running. No answer was reached and no submission changed.
@@ -85,9 +85,14 @@ We attacked this with scripted agents in Harbor 0.31.0, one offline and one onli
 - **Codex** is in the image, in the version of the paper, 0.177.4. Harbor uses it if you name no version.
 - **Claude Code** is installed by Harbor during setup.
 - **Your own program**: upload it from your computer in `install` or `setup`, or install it from npm.
-{{OTHERS}}
+- **Other agents of Harbor** need more hosts for their setup. Open them with one `--allow-environment-host` for each. These were enough when we installed the agents, without calling a model:
 
-GitHub is not open by default because it holds reference answers of LaSOT and QVHighlights. PyPI and the Debian servers are not open because they share a delivery network with GitHub and pass on requests to it. If you open one of them, a program that the agent left running can reach those answers for a moment after the hour. Its submission is closed by then, up to the second described above. Name the hosts when you send us a result.
+| Agent | `--allow-environment-host` |
+| --- | --- |
+| Gemini CLI, OpenCode, another version of Codex | `raw.githubusercontent.com`, `github.com`, `nodejs.org` |
+| mini-SWE-agent | `deb.debian.org`, `astral.sh`, `releases.astral.sh`, `pypi.org`, `files.pythonhosted.org` |
+
+GitHub is not open by default because it holds reference answers of LaSOT and QVHighlights. PyPI and the Debian servers are not open because they share a delivery network with GitHub and pass on requests to it. If you open one of them, a program that the agent left running can reach those answers after the hour, and in the first second it may still finish a request that it began before. So the guarantee above does not hold for LaSOT and QVHighlights then. Name the hosts when you send us a result, and look for programs that were left running.
 
 ## Differences from the paper
 
