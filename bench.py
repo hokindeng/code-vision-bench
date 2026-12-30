@@ -289,7 +289,8 @@ def simple_agent(model, instruction, shell):
 
     messages = [{"role": "system", "content": RULE}, {"role": "user", "content": instruction}]
     for _ in range(64):
-        reply = (litellm.completion(model=model, messages=messages).choices[0].message.content or "").strip()
+        reply = litellm.completion(model=model, messages=messages, num_retries=5)  # for a lost connection
+        reply = (reply.choices[0].message.content or "").strip()
         if reply == "DONE":
             return
         if reply.startswith("LOOK "):
@@ -387,7 +388,9 @@ def answers(model):
 
 
 def finished(job):
-    return {p.parent for p in job.glob("*/result.json")}
+    """Folders of the samples that are done. Stopped ones are not: Harbor runs them again on resume."""
+    trials = {p.parent: read_json(p) or {} for p in job.glob("*/result.json")}
+    return {t for t, r in trials.items() if (r.get("exception_info") or {}).get("exception_type") != "CancelledError"}
 
 
 def tell(trial, count, total):
