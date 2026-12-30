@@ -7,6 +7,7 @@ your own agent, replace `next_command` and keep the rest. The commands it gives 
 any of the nine tasks, so scores are low. This class runs on your computer. An agent that has to be installed in the
 container is a different class: see docs/custom-agents.md.
 """
+
 import json
 
 from harbor.agents.base import BaseAgent
@@ -35,8 +36,13 @@ class MyAgent(BaseAgent):
             if command is None:
                 break
             result = await environment.exec(command, cwd="/work")
-            history.append({"command": command, "exit_code": result.return_code,
-                            "output": (result.stdout or "") + (result.stderr or "")})
+            history.append(
+                {
+                    "command": command,
+                    "exit_code": result.return_code,
+                    "output": (result.stdout or "") + (result.stderr or ""),
+                }
+            )
             (self.logs_dir / "history.json").write_text(json.dumps(history, indent=1), encoding="utf-8")
         context.metadata = {"commands": len(history)}  # n_input_tokens, n_output_tokens and cost_usd go here too
 
@@ -52,7 +58,7 @@ class MyAgent(BaseAgent):
         return commands[len(history)] if len(history) < len(commands) else None
 
 
-BASELINE = r'''
+BASELINE = r"""
 import json, shutil, sys
 import numpy as np
 
@@ -94,4 +100,4 @@ match task["task_id"]:
     case "V09":  # moment retrieval: the whole video
         answer = {"moments": [{"start_s": 0.0, "end_s": question["duration_s"], "score": 0.5}]}
 json.dump(answer, open("prediction.json", "w"))
-'''
+"""

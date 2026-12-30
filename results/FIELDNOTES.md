@@ -1,10 +1,10 @@
 # Nine programs, one per task
 
-[Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Definitions](SOURCES.md) · [Request markers](episodes.csv)
+[Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Definitions](DATA.md) · [Request markers](tables/episodes.csv)
 
 A structurally valid file can still put a wheel outside a box, call a hidden point visible or miss a lift. To follow a particular decision, start with the request that issued the code, find the later request that received the result and then check what reached the scorer. The three events can be far apart.
 
-For each task we took the first valid primary session in a fixed anonymized order. The nine sessions cover 425 requests. Of 352 recorded tool blocks, 340 have a linked return, including 186 that returned an image. The output and timing table in Figure 21 and the scores in Table 27 refer to these same sessions. The horse in Figure 2 is a separate repeat. The judo clip in Figure 12 is a separate first attempt.
+Figure, table and page numbers refer to the paper. For each task we took the first valid primary session in a fixed anonymized order. The nine sessions cover 425 requests. Of 352 recorded tool blocks, 340 have a linked return, including 186 that returned an image. The output and timing table in Figure 21 and the scores in Table 27 refer to these same sessions. The horse in Figure 2 is a separate repeat. The judo clip in Figure 12 is a separate first attempt.
 
 ## Segmentation
 
@@ -48,11 +48,13 @@ Figure 4 counts the first attempts in which a function call appears, including a
 
 ## Inspect the evidence
 
+From the repository root:
+
 ```sh
-python3 -B comparison.py --programs
-python3 -B comparison.py --programs --csv
+python3 -B results/analysis/comparison.py --programs
+python3 -B results/analysis/comparison.py --programs --csv
 ```
 
-The first command checks nine individual records and the task totals for 303 first attempts. Each row in [episodes.csv](episodes.csv) is one request. The event flags describe a block issued then. Its linked return, if observed, arrives at the later index in `observed_return_request`. Blank result flags mean unobserved. The final verified submission is a separate session fact.
+The first command checks nine individual records and the task totals for 303 first attempts. Each row in [episodes.csv](tables/episodes.csv) is one request. The event flags describe a block issued then. Its linked return, if observed, arrives at the later index in `observed_return_request`. Blank result flags mean unobserved. The final verified submission is a separate session fact.
 
 The timeline contains structural markers. The full text of every request, program and output is in the [public traces](https://huggingface.co/datasets/Omni-Reason/code-vision).

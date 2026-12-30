@@ -1,6 +1,6 @@
 # Test your own agent
 
-[Overview](../README.md) · [Requirements, rules and differences from the paper](harbor.md) · [Send us a result](../CONTRIBUTING.md)
+[Overview](../README.md) · [Requirements, rules and differences from the paper](harbor.md) · [Submit a result](../CONTRIBUTING.md#submit-a-result)
 
 There are three ways, depending on where your agent runs.
 
@@ -15,7 +15,7 @@ There are three ways, depending on where your agent runs.
 [`my_agent.py`](../examples/my_agent.py) is a complete agent. It calls no model, so you can run it before you change anything.
 
 ```sh
-curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/examples/my_agent.py
+curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/examples/my_agent.py
 PYTHONPATH=. harbor run -c https://github.com/hokindeng/code-vision-bench/blob/v1.0/configs/quick.yaml \
   -a my_agent:MyAgent --job-name mine
 ```
@@ -24,8 +24,8 @@ It hands in constant answers, so its scores are low: it counts four repetitions 
 
 ```python
 async def next_command(self, instruction, history):
-    reply = await my_model(self.model_name, instruction, history)   # yours
-    return reply.command                                            # or None to stop
+    reply = await my_model(self.model_name, instruction, history)  # yours
+    return reply.command  # or None to stop
 ```
 
 - `instruction` is the full text of the task. `history` has every command so far with its output and exit code.
@@ -54,7 +54,9 @@ class MyCli(BaseInstalledAgent):
         return "my-cli"
 
     async def install(self, environment):
-        await environment.upload_dir(Path(__file__).parent / "wheels", "/opt/wheels")  # pip download -d wheels my-package
+        await environment.upload_dir(
+            Path(__file__).parent / "wheels", "/opt/wheels"
+        )  # pip download -d wheels my-package
         await self.exec_as_agent(environment, "pip install --user --no-index --find-links /opt/wheels my-package")
 
     @with_prompt_template
@@ -83,7 +85,9 @@ Everything in `/logs/agent` ends up in `agent/` of the trial. Let your program p
 Single- and multi-object tracking are online. The agent gets one frame, commits the boxes for it, and only then gets the next one. A committed frame cannot be changed, and all frames have to be committed.
 
 ```python
-import sys; sys.path.insert(0, "/input")
+import sys
+
+sys.path.insert(0, "/input")
 from native_stream import current, commit
 
 view = current()
@@ -92,4 +96,4 @@ while view["frames"]:
     view = commit(view["current_frame"], {"box": [x, y, width, height]})
 ```
 
-The format of each answer is part of the task text. The nine formats, with the exact checks, are in [`tasks.py`](../packages/agent-vision-bench/src/agent_video_bench/tasks.py). `my_agent.py` writes a valid answer for all of them.
+The format of each answer is part of the task text. The nine formats, with the exact checks, are in [`tasks.py`](../src/code_vision/bench/tasks.py). `my_agent.py` writes a valid answer for all of them.

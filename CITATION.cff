@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper when using this code or data."
 title: "Coding Agents Are State-of-the-Art Computer Vision Models"
 type: software
-license: CC-BY-NC-4.0
+license: Apache-2.0
 url: "https://code-vision-model.com/"
 repository-code: "https://github.com/hokindeng/code-vision-bench"
 authors:

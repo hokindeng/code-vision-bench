@@ -1,3 +1,1 @@
-"""Code-Vision experimental runtime. No implicit provider or credentials."""
-
-__version__ = "0.1.0"
+"""Code Vision Bench: the benchmark runner, its sandbox and the specialist adapters of the paper."""

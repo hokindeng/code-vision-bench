@@ -1,6 +1,8 @@
 __pycache__/
 *.egg-info/
 .venv/
-runs/
+build/
+dist/
 jobs/
+runs/
 uv.lock

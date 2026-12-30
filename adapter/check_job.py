@@ -7,6 +7,7 @@
 oracle: every submission counts and has the best value the metric can give for that input.
 nop: no submission counts and every reward is 0.
 """
+
 import argparse
 import csv
 import json
@@ -25,7 +26,9 @@ def problem(trial, expect, values):
     if reward != {"reward": score["reward"], "valid": int(score["valid"]), score["metric"]: score["value"]}:
         return "reward.json and score.json disagree"
     if expect == "nop":
-        return None if not score["valid"] and score["reward"] == 0 else f"valid {score['valid']}, reward {score['reward']}"
+        return (
+            None if not score["valid"] and score["reward"] == 0 else f"valid {score['valid']}, reward {score['reward']}"
+        )
     if not score["valid"]:
         return f"not valid: {score['reason']}"
     if score["name"] not in values:
@@ -39,7 +42,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("job", type=pathlib.Path)
     parser.add_argument("--expect", choices=("oracle", "nop"), required=True)
-    parser.add_argument("--oracle-values", type=pathlib.Path, default=pathlib.Path(__file__).with_name("oracle-values.csv"))
+    parser.add_argument(
+        "--oracle-values", type=pathlib.Path, default=pathlib.Path(__file__).with_name("oracle-values.csv")
+    )
     args = parser.parse_args()
     values = {}
     if args.expect == "oracle":

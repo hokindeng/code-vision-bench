@@ -8,6 +8,7 @@
 
 The same manifest and templates always give the same bytes.
 """
+
 import argparse
 import ast
 import filecmp
@@ -24,19 +25,49 @@ import urllib.parse
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATES = HERE / "templates"
-PACKAGE = ROOT / "packages/agent-vision-bench/src/agent_video_bench"
+PACKAGE = ROOT / "src/code_vision/bench"
+# The published tasks carry the scorer under its first name, and their bytes must not change. So the folder keeps that
+# name, and a line that names a package of this repository is written as it was. Imports inside the scorer are relative.
+TASK_PACKAGE = "agent_video_bench"
+TASK_LINES = {
+    "common.py": (
+        "from code_vision.sandbox import executor_linux, executor, store, contracts",
+        "from code_vision import executor_linux, executor, store, contracts",
+    )
+}
 BASE_URL = "https://huggingface.co/datasets/Omni-Reason/code-vision/resolve/v1.0"
 REPO = "hokindeng/code-vision-bench@v1.0"
 WRITTEN = "# Written by adapter/generate.py. Do not edit.\n"
 
 TASKS = {  # in the order of the paper: (description of the dataset, sentence for one input)
-    "segmentation": ("Mask the object that a sentence describes, in every frame", "Mask the object that a sentence describes"),
-    "single-object-tracking": ("Follow one given object with a box, frame by frame", "Follow one given object with a box, frame by frame,"),
-    "multi-object-tracking": ("Follow every person with a box and a fixed identity, frame by frame", "Follow every person with a box and a fixed identity, frame by frame,"),
-    "point-tracking": ("Follow given points and say when each is hidden", "Follow given points and say when each is hidden"),
-    "optical-flow": ("Give the motion of every pixel between neighbouring frames", "Give the motion of every pixel between neighbouring frames"),
-    "depth": ("Give the distance to the camera in metres for every pixel", "Give the distance to the camera in metres for every pixel"),
-    "camera-trajectory": ("Give the position and direction of the camera for every frame", "Give the position and direction of the camera"),
+    "segmentation": (
+        "Mask the object that a sentence describes, in every frame",
+        "Mask the object that a sentence describes",
+    ),
+    "single-object-tracking": (
+        "Follow one given object with a box, frame by frame",
+        "Follow one given object with a box, frame by frame,",
+    ),
+    "multi-object-tracking": (
+        "Follow every person with a box and a fixed identity, frame by frame",
+        "Follow every person with a box and a fixed identity, frame by frame,",
+    ),
+    "point-tracking": (
+        "Follow given points and say when each is hidden",
+        "Follow given points and say when each is hidden",
+    ),
+    "optical-flow": (
+        "Give the motion of every pixel between neighbouring frames",
+        "Give the motion of every pixel between neighbouring frames",
+    ),
+    "depth": (
+        "Give the distance to the camera in metres for every pixel",
+        "Give the distance to the camera in metres for every pixel",
+    ),
+    "camera-trajectory": (
+        "Give the position and direction of the camera for every frame",
+        "Give the position and direction of the camera",
+    ),
     "repetition-counting": ("Count how often an action is repeated", "Count how often an action is repeated"),
     "moment-retrieval": ("Find the moments that a sentence describes", "Find the moments that a sentence describes"),
 }
@@ -71,8 +102,27 @@ def dump(value):
 
 def sample_json(row):
     """What the verifier knows about the input."""
-    return dump({**{k: row[k] for k in ("name", "task", "task_id", "input_id", "metric", "higher_is_better", "online",
-                                        "width", "height", "timestamps_s", "inputs")}, "frame_count": row["frames"]})
+    return dump(
+        {
+            **{
+                k: row[k]
+                for k in (
+                    "name",
+                    "task",
+                    "task_id",
+                    "input_id",
+                    "metric",
+                    "higher_is_better",
+                    "online",
+                    "width",
+                    "height",
+                    "timestamps_s",
+                    "inputs",
+                )
+            },
+            "frame_count": row["frames"],
+        }
+    )
 
 
 def fallback_source():
@@ -89,12 +139,17 @@ class Builder:
     def tokens(self, row):
         size = f"{row['frames']:,} frames at {row['width']}x{row['height']}"
         values = {
-            "NAME": row["name"], "TASK": row["task"], "INPUT_ID": row["input_id"], "METRIC": row["metric"],
+            "NAME": row["name"],
+            "TASK": row["task"],
+            "INPUT_ID": row["input_id"],
+            "METRIC": row["metric"],
             "SOURCE_DATASET": row["source_dataset"],
             "DESCRIPTION": json.dumps(f"{TASKS[row['task']][1]} in a {row['source_dataset']} video of {size}.")[1:-1],
-            "ARTIFACTS": '[{ source = "/stream/commits.jsonl", service = "stream" }]' if row["online"]
-                         else '[{ source = "/submission", service = "desk" }]',
-            "SETUP_HOSTS": json.dumps(SETUP_HOSTS), "ALLOWED_HOSTS": '["stream"]' if row["online"] else '["desk"]',
+            "ARTIFACTS": '[{ source = "/stream/commits.jsonl", service = "stream" }]'
+            if row["online"]
+            else '[{ source = "/submission", service = "desk" }]',
+            "SETUP_HOSTS": json.dumps(SETUP_HOSTS),
+            "ALLOWED_HOSTS": '["stream"]' if row["online"] else '["desk"]',
             "HEALTHCHECK": HEALTHCHECK if row["online"] or row["media"] == "video" else "",
             "PREPARE": "" if row["media"] == "video" else "&& python /opt/cv/prepare.py",
             "CARD": json.dumps({"task": row["card"]}, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
@@ -110,10 +165,12 @@ class Builder:
         """Byte for byte, except the four kinds of file with tokens."""
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.name in RENDERED:
+
             def value(match):
                 if match[1] not in tokens:
                     raise SystemExit(f"{source}: unknown token {match[0]}")
                 return tokens[match[1]]
+
             text = re.sub(r"\{\{(\w+)\}\}", value, source.read_text(encoding="utf-8"))
             self.write(target, re.sub(r"\n{3,}", "\n\n", text).rstrip("\n") + "\n")
         else:
@@ -127,28 +184,41 @@ class Builder:
 
     def library(self, folder, modules):
         for name in modules:
-            self.copy(PACKAGE / (name + ".py"), folder / "agent_video_bench" / (name + ".py"), {})
+            source, target = PACKAGE / (name + ".py"), folder / TASK_PACKAGE / (name + ".py")
+            self.copy(source, target, {})
+            if source.name in TASK_LINES:
+                here, there = TASK_LINES[source.name]
+                text = source.read_text(encoding="utf-8")
+                if text.count(here) != 1:
+                    raise SystemExit(f"{source}: expected this line once: {here}")
+                self.write(target, text.replace(here, there))
 
     def verifier(self, tests):
         """The scorer without its two input files. replay.py runs the same folder on the host."""
         for name in ("score.py", "commits.py"):
             self.copy(TEMPLATES / "verifier" / name, tests / name, {})
         self.library(tests / "lib", VERIFIER_LIB)
-        self.write(tests / "lib/agent_video_bench/fallback.py", self.fallback)
+        self.write(tests / "lib" / TASK_PACKAGE / "fallback.py", self.fallback)
 
     def task(self, row):
         task, tokens = self.out / "tasks" / row["name"], self.tokens(row)
         mode = TEMPLATES / ("online" if row["online"] else "offline")
         environment, tests, solution = task / "environment", task / "tests", task / "solution"
-        files = [(TEMPLATES / "task.toml", task), (mode / "instruction.md", task),
-                 *((mode / n, environment) for n in ("Dockerfile", "docker-compose.yaml", "avb.py", "prepare.py")),
-                 *((TEMPLATES / "verifier" / n, tests) for n in ("Dockerfile", "test.sh")),
-                 (TEMPLATES / "fetch.py", tests),
-                 *((mode / n, solution) for n in ("solve.sh", "oracle.py")),
-                 (TEMPLATES / "solution/perfect.py", solution), (TEMPLATES / "fetch.py", solution)]
+        files = [
+            (TEMPLATES / "task.toml", task),
+            (mode / "instruction.md", task),
+            *((mode / n, environment) for n in ("Dockerfile", "docker-compose.yaml", "avb.py", "prepare.py")),
+            *((TEMPLATES / "verifier" / n, tests) for n in ("Dockerfile", "test.sh")),
+            (TEMPLATES / "fetch.py", tests),
+            *((mode / n, solution) for n in ("solve.sh", "oracle.py")),
+            (TEMPLATES / "solution/perfect.py", solution),
+            (TEMPLATES / "fetch.py", solution),
+        ]
         helper = "stream" if row["online"] else "desk"  # the second container: it takes what the agent hands in
-        files += [*((mode / helper / n, environment / helper) for n in ("Dockerfile", "server.py")),
-                  (TEMPLATES / "gate.py", environment / helper)]
+        files += [
+            *((mode / helper / n, environment / helper) for n in ("Dockerfile", "server.py")),
+            (TEMPLATES / "gate.py", environment / helper),
+        ]
         if row["online"]:
             files.append((mode / "native_stream.py", environment))
         input_side = environment / "stream" if row["online"] else environment
@@ -157,25 +227,48 @@ class Builder:
             self.copy(source, folder / source.name, tokens)
         self.library(input_side / "lib", AGENT_LIB)
         self.verifier(tests)
-        self.write(environment / "config.json", dump({k: row[k] for k in (
-            "name", "task", "task_id", "input_id", "online", "media", "frames", "frames_exact")}))
+        self.write(
+            environment / "config.json",
+            dump(
+                {
+                    k: row[k]
+                    for k in ("name", "task", "task_id", "input_id", "online", "media", "frames", "frames_exact")
+                }
+            ),
+        )
         self.write(tests / "sample.json", sample_json(row))
 
     def registry(self, rows):
-        self.write(self.out / "registry.json", json.dumps([{
-            "name": task, "version": "1.0", "description": f"{TASKS[task][0]}. {len(group)} inputs from {group[0]['source_dataset']}.",
-            "tasks": [{"name": r["name"], "path": "tasks/" + r["name"]} for r in group],
-        } for task, group in rows.items()], indent=1, ensure_ascii=False) + "\n")
+        self.write(
+            self.out / "registry.json",
+            json.dumps(
+                [
+                    {
+                        "name": task,
+                        "version": "1.0",
+                        "description": f"{TASKS[task][0]}. {len(group)} inputs from {group[0]['source_dataset']}.",
+                        "tasks": [{"name": r["name"], "path": "tasks/" + r["name"]} for r in group],
+                    }
+                    for task, group in rows.items()
+                ],
+                indent=1,
+                ensure_ascii=False,
+            )
+            + "\n",
+        )
 
     def configs(self, rows, source, oracle_hosts):
-        shortest = {task: [min(group, key=lambda r: (r["frames"], r["input_id"]))["name"]] for task, group in rows.items()}
+        shortest = {
+            task: [min(group, key=lambda r: (r["frames"], r["input_id"]))["name"]] for task, group in rows.items()
+        }
         quick = {t: n for t, n in shortest.items() if t in ("repetition-counting", "moment-retrieval")}
         agent = f"agents:\n  - name: oracle\n    extra_allowed_hosts: {json.dumps(oracle_hosts)}\n"
         for name, comment, picks, extra in (
-                ("oracle", "Known answers on one input per task. No model is called.", shortest, agent),
-                ("quick", "Two inputs, the shortest of the two tasks with the shortest sessions in the paper.", quick, ""),
-                ("sample", "One input per task, the one with the fewest frames.", shortest, ""),
-                ("full", "All inputs of the paper.", dict.fromkeys(rows), "")):
+            ("oracle", "Known answers on one input per task. No model is called.", shortest, agent),
+            ("quick", "Two inputs, the shortest of the two tasks with the shortest sessions in the paper.", quick, ""),
+            ("sample", "One input per task, the one with the fewest frames.", shortest, ""),
+            ("full", "All inputs of the paper.", dict.fromkeys(rows), ""),
+        ):
             if not picks:
                 continue
             text = f"{WRITTEN}# {comment}\nn_concurrent_trials: 2\n{extra}datasets:\n"
@@ -189,7 +282,10 @@ class Builder:
 def load(manifest, only):
     rows = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
     for row in rows:
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", row["name"]) or row["name"] != f"{row['task']}__{row['input_id']}":
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", row["name"])
+            or row["name"] != f"{row['task']}__{row['input_id']}"
+        ):
             raise SystemExit(f"invalid name in the manifest: {row['name']}")
     if only:
         rows = [r for r in rows if any(fnmatch.fnmatchcase(r["name"], g) for g in only)]
@@ -230,9 +326,15 @@ def files_of(root):
 
 def differences(fresh, present):
     a, b = files_of(fresh), files_of(present)
-    return sorted([f"missing    {n}" for n in a.keys() - b.keys()] + [f"unexpected {n}" for n in b.keys() - a.keys()]
-                  + [f"different  {n}" for n in a.keys() & b.keys()
-                     if not filecmp.cmp(a[n], b[n], shallow=False) or os.access(a[n], os.X_OK) != os.access(b[n], os.X_OK)])
+    return sorted(
+        [f"missing    {n}" for n in a.keys() - b.keys()]
+        + [f"unexpected {n}" for n in b.keys() - a.keys()]
+        + [
+            f"different  {n}"
+            for n in a.keys() & b.keys()
+            if not filecmp.cmp(a[n], b[n], shallow=False) or os.access(a[n], os.X_OK) != os.access(b[n], os.X_OK)
+        ]
+    )
 
 
 def main():

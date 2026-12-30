@@ -1,6 +1,8 @@
 # Evaluation protocol
 
-[Overview](README.md) · [Results](RESULTS.md)
+[Overview](README.md) · [Results](RESULTS.md) · [Data dictionary](DATA.md)
+
+Figure and table numbers refer to the paper.
 
 ## What the agent sees
 
@@ -40,7 +42,7 @@ Task limits can be tighter. Remote model inference is separate from local agent 
 | Repetition counting | RepCount-A | IVAC-P2L | nMAE ↓ | Zero |
 | Moment retrieval | QVHighlights | CG-DETR, SlowFast and CLIP | mAP ↑ | Empty interval list |
 
-One source group is the unit of paired resampling. Aggregate HOTA over detection and association statistics for 19 thresholds. Weight EPE by valid pixel count. Give other inputs equal weight within their tasks. For point tracking, the per-video procedure in [metrics.py](metrics.py) starts after the query frame. Each Jaccard value counts visibility and positional agreement. Thresholds are measured on a 256 × 256 grid.
+One source group is the unit of paired resampling. Aggregate HOTA over detection and association statistics for 19 thresholds. Weight EPE by valid pixel count. Give other inputs equal weight within their tasks. For point tracking, the per-video procedure in [metrics.py](analysis/metrics.py) starts after the query frame. Each Jaccard value counts visibility and positional agreement. Thresholds are measured on a 256 × 256 grid.
 
 ## Comparing first attempts
 
@@ -57,7 +59,7 @@ We use 10,000 paired source-group bootstrap draws for marginal 95% intervals and
 
 ## Reading a program trace
 
-For each task, select the first valid primary submission in a fixed anonymized order. Selection uses neither the final score nor the contents of the program. Figures 4 and 20 describe the nine sessions, and Table 27 reports their scores. In [episodes.csv](episodes.csv), an issued tool block can be linked to a return on a later request. Validation tests the file structure. Final delivery is checked independently. [Nine cases](FIELDNOTES.md) describes how to follow the observations.
+For each task, select the first valid primary submission in a fixed anonymized order. Selection uses neither the final score nor the contents of the program. Figures 4 and 20 describe the nine sessions, and Table 27 reports their scores. In [episodes.csv](tables/episodes.csv), an issued tool block can be linked to a return on a later request. Validation tests the file structure. Final delivery is checked independently. [Nine cases](FIELDNOTES.md) describes how to follow the observations.
 
 Across all 303 first attempts, 302 sessions contain validation syntax. A return can be linked to the first check in 290 sessions, and 284 show a positive marker. Of these 284, a later return is observed in 256, a later image in 255 and an image followed by another positive check in 205. The remaining 28 all have an online deadline and no linked later return. They contribute no observation about the contents of later returns.
 

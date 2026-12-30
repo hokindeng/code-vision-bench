@@ -1,6 +1,6 @@
 # The nine specialists
 
-[Overview](../README.md) · [Protocol](../results/PROTOCOL.md) · [Adapters](../packages/agent-vision-bench/deploy)
+[Overview](../README.md) · [Protocol](../results/PROTOCOL.md) · [Adapters](../src/code_vision/specialists)
 
 Each task has one published model as its specialist. You do not need any of them to test your own agent. The [dataset](https://huggingface.co/datasets/Omni-Reason/code-vision) already holds their predictions for all 303 inputs.
 
@@ -48,10 +48,10 @@ Linux, an NVIDIA GPU, `git`, `curl` and [uv](https://docs.astral.sh/uv/). Every 
 ```sh
 export NAME=cotracker3
 git clone https://github.com/hokindeng/code-vision-bench && cd code-vision-bench
-export DEPLOY=$PWD/packages/agent-vision-bench/deploy
+export SPECIALISTS=$PWD/src/code_vision/specialists
 mkdir -p ../specialists && cd ../specialists
 
-python3 $DEPLOY/prepare_specialist.py fetch $NAME $NAME     # official source at the commit of the study
+python3 $SPECIALISTS/prepare_specialist.py fetch $NAME $NAME     # official source at the commit of the study
 cd $NAME
 uv venv --python 3.11 .venv && source .venv/bin/activate
 uv pip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu126
@@ -60,7 +60,7 @@ uv pip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pyt
 Now do the steps of the section: packages, then weights. Then check the files and record the environment. Run this again after any change of a package, because the adapter refuses to start in an environment it does not know.
 
 ```sh
-python $DEPLOY/prepare_specialist.py lock $NAME .
+python $SPECIALISTS/prepare_specialist.py lock $NAME .
 ```
 
 Get an input. The archive names are in `inputs/` of the dataset, one folder per task.
@@ -69,7 +69,7 @@ Get an input. The archive names are in `inputs/` of the dataset, one folder per 
 mkdir input
 curl -fL https://huggingface.co/datasets/Omni-Reason/code-vision/resolve/v1.0/inputs/point-tracking/tapvid-judo-formal.tar | tar -x -C input
 uv run --no-project --with opencv-python-headless==4.14.0.94 --with pillow==12.3.0 \
-  python $DEPLOY/prepare_specialist.py input input
+  python $SPECIALISTS/prepare_specialist.py input input
 ```
 
 The last command writes `input/sample.json`. For counting and retrieval it also decodes `video.mp4` to the exact frames of the study and checks each one. It runs in a throwaway environment, so the recorded one stays as it is.
@@ -80,7 +80,7 @@ Run the adapter. `WEIGHTS` is the file named in the section. The output folder m
 python run_$NAME.py --sample input/sample.json --weights weights/$WEIGHTS --output output
 ```
 
-`output/prediction.json` has the [format of the task](../packages/agent-vision-bench/src/agent_video_bench/tasks.py), with arrays beside it as `.npy` files. `adapter-receipt.json` records settings, time and memory.
+`output/prediction.json` has the [format of the task](../src/code_vision/bench/tasks.py), with arrays beside it as `.npy` files. `adapter-receipt.json` records settings, time and memory.
 
 Weights on Google Drive are fetched with `gdown`. Install it outside the environment: `uv tool install gdown`.
 
@@ -253,10 +253,10 @@ export WEIGHTS=cg-detr-qvhighlights.ckpt
 
 Two adapters are here, and `fetch` copies both.
 
-| Adapter | Score in the README | What it does |
+| Adapter | mAP | What it does |
 | --- | --- | --- |
-| [`run_cg_detr.py`](../packages/agent-vision-bench/deploy/run_cg_detr.py) | 0.434, first attempt | Produced no answer for 11 of the 98 inputs |
-| [`run_cg_detr_repaired.py`](../packages/agent-vision-bench/deploy/run_cg_detr_repaired.py) | 0.495, main column | Answered all 98 |
+| [`run_cg_detr.py`](../src/code_vision/specialists/run_cg_detr.py) | 0.434, first attempt | Produced no answer for 11 of the 98 inputs |
+| [`run_cg_detr_repaired.py`](../src/code_vision/specialists/run_cg_detr_repaired.py) | 0.495, main table | Answered all 98 |
 
 The repair was made after we had seen the failures. It changes two things. If `ffmpeg` leaves out the last, incomplete two-second unit of a video, the frame nearest to its middle fills it. Intervals are cut to the length of the video, and empty ones are dropped, where the first version stopped. The model, the weights and the scores of the intervals are the same, and so are the scores on the 87 inputs that had an answer before. To use it:
 
@@ -264,4 +264,4 @@ The repair was made after we had seen the failures. It changes two things. If `f
 python run_cg_detr_repaired.py --sample input/sample.json --weights weights/$WEIGHTS --output output
 ```
 
-The scores of both are in [`results/retrieval.csv`](../results/retrieval.csv). The predictions of the repaired version are not in the dataset, and we have not run this copy again.
+The scores of both are in [`results/tables/retrieval.csv`](../results/tables/retrieval.csv). The predictions of the repaired version are not in the dataset, and we have not run this copy again.
