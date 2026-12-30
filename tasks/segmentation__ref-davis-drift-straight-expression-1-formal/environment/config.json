@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "ref-davis-drift-straight-expression-1-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-drift-straight-expression-1-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

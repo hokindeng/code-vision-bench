@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", service = "desk" }]
+
+[task]
+name = "code-vision/camera-trajectory__tum-freiburg3-large-cabinet-formal"
+description = "Give the position and direction of the camera in a TUM RGB-D video of 1,011 frames at 640x480."
+
+[metadata]
+task = "camera-trajectory"
+input_id = "tum-freiburg3-large-cabinet-formal"
+metric = "ATE_RMSE"
+source_dataset = "TUM RGB-D"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["registry.npmjs.org", "downloads.claude.ai"]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = ["desk"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120

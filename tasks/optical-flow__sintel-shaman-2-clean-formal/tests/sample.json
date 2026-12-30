@@ -1,0 +1,14 @@
+{
+ "frame_count": 50,
+ "height": 436,
+ "higher_is_better": false,
+ "input_id": "sintel-shaman-2-clean-formal",
+ "inputs": {},
+ "metric": "EPE",
+ "name": "optical-flow__sintel-shaman-2-clean-formal",
+ "online": false,
+ "task": "optical-flow",
+ "task_id": "V05",
+ "timestamps_s": null,
+ "width": 1024
+}

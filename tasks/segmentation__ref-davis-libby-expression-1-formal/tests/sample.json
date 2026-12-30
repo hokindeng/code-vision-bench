@@ -1,0 +1,16 @@
+{
+ "frame_count": 49,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-libby-expression-1-formal",
+ "inputs": {
+  "expression": "a dog running"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-libby-expression-1-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

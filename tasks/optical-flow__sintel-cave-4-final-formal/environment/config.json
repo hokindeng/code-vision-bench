@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "sintel-cave-4-final-formal",
+ "media": "frames",
+ "name": "optical-flow__sintel-cave-4-final-formal",
+ "online": false,
+ "task": "optical-flow",
+ "task_id": "V05"
+}

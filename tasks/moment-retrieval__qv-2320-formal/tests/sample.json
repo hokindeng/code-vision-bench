@@ -1,0 +1,17 @@
+{
+ "frame_count": 4496,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-2320-formal",
+ "inputs": {
+  "duration_s": 150,
+  "query": "Two girls travelling in a shuttle to reach a airport"
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-2320-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tasks are those of v1.0
+        run: |
+          git fetch --quiet --depth 1 origin tag v1.0
+          git diff --exit-code --stat v1.0 HEAD -- tasks configs registry.json
+      - uses: astral-sh/setup-uv@v7
+      - name: The script starts
+        run: uv run bench.py --help

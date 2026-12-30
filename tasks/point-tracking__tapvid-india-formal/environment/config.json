@@ -1,0 +1,10 @@
+{
+ "frames": 81,
+ "frames_exact": true,
+ "input_id": "tapvid-india-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-india-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

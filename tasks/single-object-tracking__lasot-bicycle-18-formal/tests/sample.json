@@ -1,0 +1,21 @@
+{
+ "frame_count": 1355,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-bicycle-18-formal",
+ "inputs": {
+  "initial_box": [
+   911.0,
+   386.0,
+   205.0,
+   197.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-bicycle-18-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

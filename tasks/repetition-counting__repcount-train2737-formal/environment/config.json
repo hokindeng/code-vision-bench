@@ -1,0 +1,10 @@
+{
+ "frames": 300,
+ "frames_exact": true,
+ "input_id": "repcount-train2737-formal",
+ "media": "video",
+ "name": "repetition-counting__repcount-train2737-formal",
+ "online": false,
+ "task": "repetition-counting",
+ "task_id": "V08"
+}

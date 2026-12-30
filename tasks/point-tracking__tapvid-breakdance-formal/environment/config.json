@@ -1,0 +1,10 @@
+{
+ "frames": 84,
+ "frames_exact": true,
+ "input_id": "tapvid-breakdance-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-breakdance-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

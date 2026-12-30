@@ -1,0 +1,10 @@
+{
+ "frames": 1500,
+ "frames_exact": true,
+ "input_id": "lasot-crocodile-14-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-crocodile-14-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

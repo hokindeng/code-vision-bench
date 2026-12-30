@@ -1,0 +1,48 @@
+{
+ "frame_count": 90,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "tapvid-goat-formal",
+ "inputs": {
+  "queries": [
+   {
+    "frame": 0,
+    "id": "point-000000",
+    "x": 440.0559480190277,
+    "y": 164.6715259552002
+   },
+   {
+    "frame": 0,
+    "id": "point-000001",
+    "x": 466.35409581661224,
+    "y": 146.27737998962402
+   },
+   {
+    "frame": 0,
+    "id": "point-000002",
+    "x": 511.93757236003876,
+    "y": 130.51095485687256
+   },
+   {
+    "frame": 0,
+    "id": "point-000003",
+    "x": 392.71924126148224,
+    "y": 188.32117080688477
+   },
+   {
+    "frame": 0,
+    "id": "point-000004",
+    "x": 497.911883354187,
+    "y": 202.3357629776001
+   }
+  ],
+  "query_mode": "first"
+ },
+ "metric": "AJ",
+ "name": "point-tracking__tapvid-goat-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04",
+ "timestamps_s": null,
+ "width": 854
+}

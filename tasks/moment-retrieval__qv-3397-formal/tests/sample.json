@@ -1,0 +1,17 @@
+{
+ "frame_count": 4309,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-3397-formal",
+ "inputs": {
+  "duration_s": 144,
+  "query": "Some amazing scenes from Ireland"
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-3397-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

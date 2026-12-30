@@ -1,0 +1,16 @@
+{
+ "frame_count": 90,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-dance-twirl-expression-0-formal",
+ "inputs": {
+  "expression": "a girl with blonde hair dressed in blue"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-dance-twirl-expression-0-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

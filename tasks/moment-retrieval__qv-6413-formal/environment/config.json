@@ -1,0 +1,10 @@
+{
+ "frames": 3600,
+ "frames_exact": true,
+ "input_id": "qv-6413-formal",
+ "media": "video",
+ "name": "moment-retrieval__qv-6413-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09"
+}

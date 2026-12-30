@@ -1,0 +1,16 @@
+{
+ "frame_count": 80,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-paragliding-launch-expression-6-formal",
+ "inputs": {
+  "expression": "a man with the paraglider"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-paragliding-launch-expression-6-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

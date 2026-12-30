@@ -1,0 +1,17 @@
+{
+ "frame_count": 3750,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-8156-formal",
+ "inputs": {
+  "duration_s": 150,
+  "query": "Woman photographs and pets her dog."
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-8156-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

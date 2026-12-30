@@ -1,0 +1,10 @@
+{
+ "frames": 302,
+ "frames_exact": true,
+ "input_id": "dancetrack0026-formal",
+ "media": "frames",
+ "name": "multi-object-tracking__dancetrack0026-formal",
+ "online": true,
+ "task": "multi-object-tracking",
+ "task_id": "V03"
+}

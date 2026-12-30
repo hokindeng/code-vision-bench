@@ -1,0 +1,10 @@
+{
+ "frames": 1020,
+ "frames_exact": true,
+ "input_id": "lasot-coin-3-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-coin-3-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

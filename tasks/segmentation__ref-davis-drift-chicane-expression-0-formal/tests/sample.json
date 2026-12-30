@@ -1,0 +1,16 @@
+{
+ "frame_count": 52,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-drift-chicane-expression-0-formal",
+ "inputs": {
+  "expression": "a red and white car"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-drift-chicane-expression-0-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}

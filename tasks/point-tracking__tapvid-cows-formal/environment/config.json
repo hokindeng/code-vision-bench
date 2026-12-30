@@ -1,0 +1,10 @@
+{
+ "frames": 104,
+ "frames_exact": true,
+ "input_id": "tapvid-cows-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-cows-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

@@ -1,0 +1,10 @@
+{
+ "frames": 469,
+ "frames_exact": true,
+ "input_id": "bonn-balloon2-formal",
+ "media": "frames",
+ "name": "depth__bonn-balloon2-formal",
+ "online": false,
+ "task": "depth",
+ "task_id": "V06"
+}

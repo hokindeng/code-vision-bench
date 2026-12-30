@@ -1,0 +1,10 @@
+{
+ "frames": 40,
+ "frames_exact": true,
+ "input_id": "tapvid-motocross-jump-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-motocross-jump-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

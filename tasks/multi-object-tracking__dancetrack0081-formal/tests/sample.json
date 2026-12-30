@@ -1,0 +1,14 @@
+{
+ "frame_count": 984,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "dancetrack0081-formal",
+ "inputs": {},
+ "metric": "HOTA",
+ "name": "multi-object-tracking__dancetrack0081-formal",
+ "online": true,
+ "task": "multi-object-tracking",
+ "task_id": "V03",
+ "timestamps_s": null,
+ "width": 1280
+}

@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", service = "desk" }]
+
+[task]
+name = "code-vision/optical-flow__sintel-market-5-final-formal"
+description = "Give the motion of every pixel between neighbouring frames in a Sintel video of 50 frames at 1024x436."
+
+[metadata]
+task = "optical-flow"
+input_id = "sintel-market-5-final-formal"
+metric = "EPE"
+source_dataset = "Sintel"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["registry.npmjs.org", "downloads.claude.ai"]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = ["desk"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120

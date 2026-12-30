@@ -1,0 +1,17 @@
+{
+ "frame_count": 4350,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-1440-formal",
+ "inputs": {
+  "duration_s": 150,
+  "query": "Teen girl in sweatshirt looks sits in front of her laptop looking stressed."
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-1440-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

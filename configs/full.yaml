@@ -1,0 +1,22 @@
+# Written by adapter/generate.py. Do not edit.
+# All inputs of the paper.
+n_concurrent_trials: 2
+datasets:
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: segmentation
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: single-object-tracking
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: multi-object-tracking
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: point-tracking
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: optical-flow
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: depth
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: camera-trajectory
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: repetition-counting
+  - repo: hokindeng/code-vision-bench@v1.0
+    name: moment-retrieval

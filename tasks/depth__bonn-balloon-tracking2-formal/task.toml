@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", service = "desk" }]
+
+[task]
+name = "code-vision/depth__bonn-balloon-tracking2-formal"
+description = "Give the distance to the camera in metres for every pixel in a Bonn video of 451 frames at 640x480."
+
+[metadata]
+task = "depth"
+input_id = "bonn-balloon-tracking2-formal"
+metric = "AbsRel"
+source_dataset = "Bonn"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["registry.npmjs.org", "downloads.claude.ai"]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = ["desk"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120

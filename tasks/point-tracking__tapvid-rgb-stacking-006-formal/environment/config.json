@@ -1,0 +1,10 @@
+{
+ "frames": 250,
+ "frames_exact": true,
+ "input_id": "tapvid-rgb-stacking-006-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-rgb-stacking-006-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

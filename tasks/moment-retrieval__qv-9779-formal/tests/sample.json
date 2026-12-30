@@ -1,0 +1,17 @@
+{
+ "frame_count": 3257,
+ "height": 300,
+ "higher_is_better": true,
+ "input_id": "qv-9779-formal",
+ "inputs": {
+  "duration_s": 130.28,
+  "query": "People are injured in the back of trucks."
+ },
+ "metric": "moment_mAP",
+ "name": "moment-retrieval__qv-9779-formal",
+ "online": false,
+ "task": "moment-retrieval",
+ "task_id": "V09",
+ "timestamps_s": null,
+ "width": 534
+}

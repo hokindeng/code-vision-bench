@@ -1,0 +1,21 @@
+{
+ "frame_count": 1621,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-book-10-formal",
+ "inputs": {
+  "initial_box": [
+   648.0,
+   28.0,
+   548.0,
+   667.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-book-10-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

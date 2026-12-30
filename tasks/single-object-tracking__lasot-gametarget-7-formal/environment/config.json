@@ -1,0 +1,10 @@
+{
+ "frames": 1616,
+ "frames_exact": true,
+ "input_id": "lasot-gametarget-7-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-gametarget-7-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

@@ -1,0 +1,10 @@
+{
+ "frames": 47,
+ "frames_exact": true,
+ "input_id": "ref-davis-lab-coat-expression-8-formal",
+ "media": "frames",
+ "name": "segmentation__ref-davis-lab-coat-expression-8-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01"
+}

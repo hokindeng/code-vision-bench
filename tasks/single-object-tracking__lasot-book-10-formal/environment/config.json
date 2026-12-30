@@ -1,0 +1,10 @@
+{
+ "frames": 1621,
+ "frames_exact": true,
+ "input_id": "lasot-book-10-formal",
+ "media": "frames",
+ "name": "single-object-tracking__lasot-book-10-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02"
+}

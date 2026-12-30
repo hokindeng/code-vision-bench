@@ -1,0 +1,10 @@
+{
+ "frames": 52,
+ "frames_exact": true,
+ "input_id": "tapvid-drift-chicane-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-drift-chicane-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

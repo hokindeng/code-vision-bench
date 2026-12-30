@@ -1,0 +1,10 @@
+{
+ "frames": 50,
+ "frames_exact": true,
+ "input_id": "sintel-bandage-2-final-formal",
+ "media": "frames",
+ "name": "optical-flow__sintel-bandage-2-final-formal",
+ "online": false,
+ "task": "optical-flow",
+ "task_id": "V05"
+}

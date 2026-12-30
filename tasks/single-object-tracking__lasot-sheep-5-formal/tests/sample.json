@@ -1,0 +1,21 @@
+{
+ "frame_count": 1000,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-sheep-5-formal",
+ "inputs": {
+  "initial_box": [
+   508.0,
+   295.0,
+   81.0,
+   67.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-sheep-5-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

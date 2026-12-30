@@ -1,0 +1,10 @@
+{
+ "frames": 66,
+ "frames_exact": true,
+ "input_id": "tapvid-dogs-jump-formal",
+ "media": "frames",
+ "name": "point-tracking__tapvid-dogs-jump-formal",
+ "online": false,
+ "task": "point-tracking",
+ "task_id": "V04"
+}

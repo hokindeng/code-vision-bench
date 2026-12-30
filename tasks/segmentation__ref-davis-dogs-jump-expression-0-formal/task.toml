@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = [{ source = "/submission", service = "desk" }]
+
+[task]
+name = "code-vision/segmentation__ref-davis-dogs-jump-expression-0-formal"
+description = "Mask the object that a sentence describes in a Ref-DAVIS17 video of 66 frames at 854x480."
+
+[metadata]
+task = "segmentation"
+input_id = "ref-davis-dogs-jump-expression-0-formal"
+metric = "J&F"
+source_dataset = "Ref-DAVIS17"
+
+[environment]
+network_mode = "allowlist"
+allowed_hosts = ["registry.npmjs.org", "downloads.claude.ai"]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = ["desk"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 5120

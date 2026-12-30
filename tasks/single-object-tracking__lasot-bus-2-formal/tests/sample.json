@@ -1,0 +1,21 @@
+{
+ "frame_count": 1100,
+ "height": 720,
+ "higher_is_better": true,
+ "input_id": "lasot-bus-2-formal",
+ "inputs": {
+  "initial_box": [
+   262.0,
+   156.0,
+   272.0,
+   340.0
+  ]
+ },
+ "metric": "success_AUC",
+ "name": "single-object-tracking__lasot-bus-2-formal",
+ "online": true,
+ "task": "single-object-tracking",
+ "task_id": "V02",
+ "timestamps_s": null,
+ "width": 1280
+}

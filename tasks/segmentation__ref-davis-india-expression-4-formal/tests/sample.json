@@ -1,0 +1,16 @@
+{
+ "frame_count": 81,
+ "height": 480,
+ "higher_is_better": true,
+ "input_id": "ref-davis-india-expression-4-formal",
+ "inputs": {
+  "expression": "a woman in a red sari in the middle"
+ },
+ "metric": "J&F",
+ "name": "segmentation__ref-davis-india-expression-4-formal",
+ "online": false,
+ "task": "segmentation",
+ "task_id": "V01",
+ "timestamps_s": null,
+ "width": 854
+}
