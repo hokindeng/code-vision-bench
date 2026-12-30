@@ -4,11 +4,11 @@
 # ///
 """Print the nine-task table of one or more Harbor jobs. Python 3.9 or newer, standard library only.
 
-    python adapter/report.py jobs/first [jobs/second ...] [--json table.json]
+    python report.py jobs/first [jobs/second ...] [--json table.json]
 
 This file needs nothing else from the repository, so it also runs by its address:
 
-    uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/adapter/report.py jobs/first
+    uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/report.py jobs/first
 
 This is the only aggregate that matches the paper. Harbor's own mean does not: HOTA adds up detection and
 association counts over all videos, and EPE divides the summed error by the number of valid pixels. The other
@@ -40,7 +40,7 @@ TASKS = {  # folder name: (metric, higher is better, inputs, agent in the paper,
     "moment-retrieval": ("moment_mAP", True, 98, 0.5787, 0.4343),
 }
 
-# Hosts that lead to reference answers when a run opens them, and the tasks concerned. See docs/harbor.md.
+# Hosts that lead to reference answers when a run opens them, and the tasks concerned.
 GITHUB = ("moment-retrieval", "single-object-tracking")
 ANSWER_HOSTS = {
     "huggingface.co": tuple(TASKS),
@@ -123,7 +123,10 @@ def read_jobs(folders):
     for folder in folders:
         found = [p.parent for p in sorted(folder.glob("*/result.json"))]
         if not found:
-            sys.exit(f"{folder} holds no Harbor trials. Give the folder of one job, for example jobs/first.")
+            sys.exit(
+                f"No finished trial in {folder}. Is this the folder of one job, for example jobs/first? "
+                "If it is, no trial got as far as a result: run the same harbor command again and read its error."
+            )
         found = [(t, read_json(t / "result.json") or {}, read_json(t / "verifier/score.json")) for t in found]
         if any(s is None for _, _, s in found) and (command := again(folder, found)):
             notes.append(f"To run the inputs without a score again: {command}")

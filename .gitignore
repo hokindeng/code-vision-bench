@@ -1,8 +1,3 @@
 __pycache__/
-*.egg-info/
 .venv/
-build/
-dist/
 jobs/
-runs/
-uv.lock
