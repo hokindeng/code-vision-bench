@@ -18,8 +18,6 @@ jobs:
         run: |
           git fetch --quiet --depth 1 origin tag v1.0
           git diff --exit-code --stat v1.0 HEAD -- tasks configs registry.json
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.9'
-      - name: The report starts on Python 3.9
-        run: python report.py --help
+      - uses: astral-sh/setup-uv@v7
+      - name: The script starts
+        run: uv run bench.py --help
