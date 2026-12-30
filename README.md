@@ -49,6 +49,19 @@ uv run bench.py codex --sample
 uv run bench.py codex --all
 ```
 
+**Your own agent** is a file with one function:
+
+```python
+def agent(instruction, shell):
+    # shell("ls /task") runs a command where the video is and returns its output
+    # shell.read("/input/initial-00.png") returns the bytes of a picture
+    ...  # give the instruction to your agent
+```
+
+If it needs a package: `uv run --with PACKAGE bench.py my_agent.py`.
+
+**Your own server**, such as vLLM: set `OPENAI_BASE_URL=http://localhost:8000/v1` and `OPENAI_API_KEY`, then run `openai/YOUR-MODEL`.
+
 The answers are public, so give your agent no web access and no trained vision models. This version has not been run with a real model yet, so scores may differ from the paper. The results and code of the paper are in [v1.0](https://github.com/hokindeng/code-vision-bench/tree/v1.0).
 
 [License](LICENSES.md)
