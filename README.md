@@ -11,36 +11,26 @@ Test your coding agent on computer vision. It gets the frames of a video and a q
   <img src="https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/assets/nine-tasks.jpg" width="960" alt="One sample for each of nine tasks, with the prediction and score of the agent and of the specialist. The agent scores better on the samples shown for segmentation, point tracking, depth, camera trajectory, moment retrieval and repetition counting. The specialist scores better on the samples shown for single-object tracking, multi-object tracking and optical flow.">
 </p>
 
-## Test your model
+## Quick start
 
 You need Linux, Docker with buildx, and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/bench.py
 
-export OPENAI_API_KEY=...
-export OPENAI_BASE_URL=http://localhost:8000/v1    # only for your own server, such as vLLM
-uv run bench.py openai/YOUR-MODEL
+uv run bench.py codex                # Codex, with your login or OPENAI_API_KEY
+uv run bench.py claude-code          # Claude Code, with CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY
+uv run bench.py openai/YOUR-MODEL    # any model
+uv run bench.py my_agent.py          # your own agent
 ```
 
-This runs two short samples and prints a table of scores. A simple agent is included: it runs the commands of your model and shows it the pictures it asks for. Other providers work with the names and keys of [LiteLLM](https://docs.litellm.ai/docs/providers).
-
-| Add | To run |
-| --- | --- |
-| `--sample` | One sample of each task |
-| `--all` | All 303. This downloads 18.8 GB. In the paper it took 52.7 hours of sessions and 153.8 million input tokens |
+Each runs two short samples and prints a table of scores. Add `--sample` for one sample of each task, or `--all` for all 303. The full set downloads 18.8 GB and took 52.7 hours of sessions and 153.8 million input tokens in the paper.
 
 `uv run bench.py check` tests your machine with known answers, without a model.
 
-## Test an agent
+**Any model.** A simple agent is included. Set the key of the provider, as in [LiteLLM](https://docs.litellm.ai/docs/providers). For your own server, such as vLLM, also set `OPENAI_BASE_URL=http://localhost:8000/v1`.
 
-```sh
-uv run bench.py codex openai/YOUR-MODEL
-uv run bench.py claude-code anthropic/YOUR-MODEL
-uv run bench.py my_agent.py
-```
-
-The last one is your own. Write a file with one function:
+**Your own agent.** Write a file with one function:
 
 ```python
 def agent(instruction, shell):
