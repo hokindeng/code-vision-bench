@@ -43,4 +43,4 @@ If it needs packages: `uv run --with PACKAGE bench.py my_agent.py`.
 
 The answers are public, so give your agent no web access and no trained vision models. This version has not been run with a real model yet, so scores may differ from the paper. Its results and code are in [v1.0](https://github.com/hokindeng/code-vision-bench/tree/v1.0).
 
-[License](LICENSE.md)
+[License](LICENSES.md)
