@@ -1,9 +1,8 @@
-<h1 align="center">Code Vision Bench</h1>
+<h1 align="center"><b><i>Code Vision Bench</i></b></h1>
 <p align="center">
   <strong>Coding Agents Are State-of-the-Art Computer Vision Models</strong><br>
   <a href="https://code-vision-model.com/">Website</a> ·
-  <a href="https://huggingface.co/datasets/Omni-Reason/code-vision">Dataset</a> ·
-  <a href="#citation">Citation</a>
+  <a href="https://huggingface.co/datasets/Omni-Reason/code-vision">Dataset</a>
 </p>
 
 Test your coding agent on computer vision. It gets the frames of a video and a question, writes programs, and hands in an answer. There are 303 visual samples in nine tasks, each scored with the metric of its field and compared with a specialist model.
@@ -111,14 +110,3 @@ The code and analysis of the paper are in [v1.0](https://github.com/hokindeng/co
 Our own files are under the [Apache License 2.0](LICENSE), copyright 2026 Hokin Deng. This also applies to our own files in v1.0 and all earlier commits, which still carry the previous license text.
 
 The videos, the questions and annotations taken from the nine source datasets (also those copied into `tasks/`), and the specialist models belong to their authors and keep their own terms. Some allow non-commercial use only. See [SOURCES.md](https://huggingface.co/datasets/Omni-Reason/code-vision/blob/main/SOURCES.md). The frames in the picture come from Ref-DAVIS17, TAP-Vid (RGB-Stacking), Bonn RGB-D Dynamic, TUM RGB-D, QVHighlights, RepCount-A, LaSOT, DanceTrack and MPI Sintel (© Blender Foundation, [durian.blender.org](https://durian.blender.org/)).
-
-## Citation
-
-```bibtex
-@misc{codevision2026,
-  title  = {Coding Agents Are State-of-the-Art Computer Vision Models},
-  author = {Luo, Zixuan and Luo, Dezhi and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Zee, Desmond and Tong, Jingqi and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and An, Xiang and Yang, Mengyue and Huang, Ziqi and Liu, Ziwei and Yang, Lei and Cai, Zhongang and Wang, Maijunxian and Ji, Ran and Deng, Hokin},
-  year   = {2026},
-  url    = {https://code-vision-model.com/}
-}
-```
