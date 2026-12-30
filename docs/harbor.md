@@ -1,8 +1,8 @@
 # The benchmark on Harbor
 
-[Overview](../README.md) · [Test your own agent](custom-agents.md) · [Send us a result](../CONTRIBUTING.md)
+[Overview](../README.md) · [Test your own agent](custom-agents.md) · [Submit a result](../CONTRIBUTING.md#submit-a-result)
 
-Every input of the paper is one [Harbor](https://docs.harborframework.com) task, 303 in all. The folder `tasks/` is generated from [one manifest](../adapter/README.md). The scorer is the one of the paper.
+Every visual sample of the paper is one [Harbor](https://docs.harborframework.com) task, 303 in all. These pages and the tools call a sample an *input*. The folder `tasks/` is generated from [one manifest](../adapter/README.md). The scorer is the one of the paper.
 
 ## What you need
 
@@ -17,7 +17,7 @@ Every input of the paper is one [Harbor](https://docs.harborframework.com) task,
 - After that, each of the nine sample inputs took 1 to 3 minutes in all with an agent that needs only seconds. So this is the time to add to your agent's own.
 - A counting or retrieval video is decoded before the hour starts. One of the longest took 113 seconds.
 - The sample downloads 0.8 GB. The full set downloads 16.6 GB of inputs and 2.2 GB of reference answers.
-- In the paper, the median session took between 2 minutes (counting) and 21 minutes (depth).
+- In the paper, the median session took between 2 minutes (counting) and 21 minutes (depth). All 303 first attempts together took 52.7 hours of session time, 153.8 million input tokens and 4.6 million output tokens.
 
 macOS, ARM and cloud sandboxes are not tested. Every task needs a sandbox that supports Docker Compose, because a small helper container takes the answers.
 
@@ -39,10 +39,27 @@ macOS, ARM and cloud sandboxes are not tested. Every task needs a sandbox that s
 
 The nine names for `-d` are `segmentation`, `single-object-tracking`, `multi-object-tracking`, `point-tracking`, `optical-flow`, `depth`, `camera-trajectory`, `repetition-counting` and `moment-retrieval`.
 
+## Check the setup
+
+Run `oracle.yaml` first. It hands in known answers for nine inputs, one of each task, and needs no model and no key. It downloads 1 GB.
+
+```sh
+harbor run -c https://github.com/hokindeng/code-vision-bench/blob/v1.0/configs/oracle.yaml --job-name check
+uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/adapter/report.py jobs/check
+```
+
+The setup is fine if the job ends without errors and the report shows one delivered answer for each task, with these scores:
+
+| Tasks | Expected score |
+| --- | ---: |
+| Segmentation, point tracking, multi-object tracking, moment retrieval | 1 |
+| Depth, camera trajectory, repetition counting, optical flow | 0 |
+| Single-object tracking, [where 1 cannot be reached](#read-the-score) | 0.95 |
+
 ## Read the score
 
 ```sh
-uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/report.py jobs/<job>
+uv run https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/adapter/report.py jobs/<job>
 ```
 
 **Only this table can be compared with the paper, and only in rows where all inputs were scored.** It shows the first attempts of the paper beside your scores, because one run of your agent is a first attempt too. The main table of the paper has later answers in place of 21 that were missing. HOTA and EPE are pooled over the inputs of a task, so Harbor's own average gives other numbers for them. There is no overall score, because the nine metrics have different units.
@@ -97,7 +114,7 @@ We attacked this with scripted agents in Harbor 0.31.0, one offline and one onli
 Use [`gemini_relay.py`](../examples/gemini_relay.py) instead. It runs on your computer and passes on calls to a model, nothing else. The container then reaches only the relay:
 
 ```sh
-curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/v1.0/examples/gemini_relay.py
+curl -LO https://raw.githubusercontent.com/hokindeng/code-vision-bench/main/examples/gemini_relay.py
 python3 gemini_relay.py &
 export GEMINI_API_KEY=... GOOGLE_GEMINI_BASE_URL=http://172.17.0.1:8790
 harbor run -c <config> -a gemini-cli -m gemini/YOUR-MODEL \

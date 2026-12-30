@@ -1,51 +1,56 @@
 # Results and analysis
 
-Can a coding agent write a vision algorithm for the video in front of it? We let the agent inspect frames, write and run programs, and submit the same kinds of predictions as nine task specialists. It can use conventional vision algorithms and its own visual capabilities. Task training and additional learned predictors are excluded.
+The tables behind the numbers of the study, and the scripts that recompute them. The [main page](../README.md) says what the numbers mean.
 
-[Nine programs](FIELDNOTES.md) · [Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Data dictionary](SOURCES.md) · [Cite](../CITATION.cff)
+[Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Nine programs](FIELDNOTES.md) · [Data dictionary](DATA.md) · [Tutorial](../docs/tutorial.md)
 
-![Paired scores and exact outcome counts with first-attempt gaps on the same 303 inputs](comparison.svg)
+| Path | Contents |
+| --- | --- |
+| [RESULTS.md](RESULTS.md) | The reported numbers in one page, written by `analysis/reproduce.py` |
+| [PROTOCOL.md](PROTOCOL.md) | What each system saw, limits, metrics, substitutes for failures, tests |
+| [FIELDNOTES.md](FIELDNOTES.md) | One agent program for each task, step by step |
+| [DATA.md](DATA.md) | What each table and column means, and which script draws each figure |
+| [tables/](tables), [figures/](figures) | The data (CSV, JSON) and the charts (SVG) |
+| [analysis/](analysis) | The scripts. They use the standard library only |
+| [SHA256SUMS](SHA256SUMS) | Checksums of the tables, and of the figures that no script draws |
 
-The agent scores higher on five of nine tasks in both comparisons. In counting, it wins more videos but has a higher mean error. The counting example in the [field notes](FIELDNOTES.md) shows one way the agent measures a repetition. The program finds five peaks and prints zero. At the next request, it changes one threshold. The count becomes five. A motorcycle tracker faces a different constraint. By the time it checks its file, all 1,660 boxes are fixed. [Follow these two decisions and seven others](FIELDNOTES.md), or [explore the aggregate results online](https://code-vision-model.com/).
+## Recompute the numbers
 
-## Start here
-
-Python 3.10 or later is sufficient. All analysis runs offline using the standard library.
+Run these from the repository root with Python 3.10 or later. They need no packages and no network.
 
 ```sh
-python3 -B comparison.py
-python3 -B comparison.py --programs
-python3 -B reproduce.py
-python3 -B profiles.py
-python3 -B profiles.py --bounds
-python3 -B -m unittest -v test_analysis
-python3 -B reproduce.py --mix 0.5
+python3 -B results/analysis compare        # both comparisons, task by task
+python3 -B results/analysis check          # checksums, report, figures and tests
+python3 -B results/analysis --mix 0.5      # equal weight for the two point-tracking sources
+python3 -B results/analysis profiles       # how often each system leads
 ```
 
-Start with the two comparisons on the same 303 inputs. Add `--csv`, `--json` or `--svg` to export the paired results. The programs view checks the traces of nine examples and the validation counts for all first attempts. Run `reproduce.py` for the full report and checksum checks. The profiles commands show the first-attempt counts and bounds on the overlap of faster and more accurate responses.
+The [tutorial](../docs/tutorial.md) explains these and the other commands. Three scripts can also be called directly, for the full report and for other output formats:
 
-![Nine tasks compared on the same inputs, with exact counts and tie-adjusted shares](radar.svg)
+```sh
+python3 -B results/analysis/reproduce.py                # print RESULTS.md, add --mix 0.5 to reweight the sources
+python3 -B results/analysis/comparison.py --json        # completed scores, also --csv and --svg
+python3 -B results/analysis/comparison.py --programs    # checks in the nine examples and in all first attempts
+python3 -B results/analysis/profiles.py --bounds        # overlap of faster and more accurate answers, also --svg
+```
 
-**Try counting.** The agent predicts more accurately than the specialist on 14 inputs, ties on five and trails on five. Its share is (14 + 2.5) / 24 = 68.75%. A single zero reference accounts for 94.6% of its normalized error and reverses the comparison of means. See the signed quartiles in [profiles.csv](profiles.csv).
+## Three charts
 
-**Try changing the source mix.** The last command gives the two point-tracking sources equal weight. The mean gap drops from +4.25 to +2.81 AJ points. Use any weight from 0 to 1 for RGB-Stacking.
+![Paired scores and exact outcome counts with first-attempt gaps on the same 303 inputs](figures/comparison.svg)
 
-![Jaccard gaps by spatial tolerance and video source](tracking.svg)
+![Nine tasks compared on the same inputs, with exact counts and tie-adjusted shares](figures/radar.svg)
 
-## How to read the results
+![Jaccard gaps by spatial tolerance and video source](figures/tracking.svg)
 
-- **Two comparisons share the same inputs.** The 303 scored pairs include 282 with both outputs valid, 10 with only the specialist valid, and 11 with only the agent valid. No full task satisfies all four prespecified conditions for agent superiority.
-- **The source matters.** Within 47 project-held-out RGB-Stacking inputs the agent leads on 42 and gains 8.50 AJ points. Within 28 public DAVIS comparisons it trails by 2.89. The first-attempt gap differs by 11.40 points across sources, with an exploratory bootstrap interval of 3.30 to 19.19. The source and split coincide.
-- **The strictest spatial tolerance carries the largest gain.** On RGB-Stacking the gap falls from 14.84 Jaccard points at one pixel to 4.01 at sixteen pixels on the evaluation grid. Each threshold reuses the same predictions.
-- **Scoring and delivery interact.** After a post hoc specialist adapter repair on 98 retrieval inputs, the lead falls from 14.44 to 8.33 mAP points. The adjusted p-value for this isolated revision is 0.2808.
-- **Completing missing files changes the question.** A mixed-budget follow-up yields 301 pairs of valid submissions. Two more multi-object files can be reconstructed from immutable frame records. The exploratory comparison keeps these separate from native submissions.
+In point tracking, the source matters. The first-attempt gap differs by 11.40 points between RGB-Stacking and DAVIS, with an exploratory bootstrap interval of 3.30 to 19.19. The source and split coincide. The strictest spatial tolerance carries the largest gain: on RGB-Stacking the gap falls from 14.84 Jaccard points at one pixel to 4.01 at sixteen pixels on the evaluation grid. Each threshold reuses the same predictions.
 
 ## What can be reproduced?
 
-This package reproduces the reported comparisons from aggregate statistics. It includes metric definitions, a reference implementation of point-track scoring, matched request-budget controls, nine submission examples and a comparison of delivery and prediction errors. It contains no video frames, labels or model weights. The package supplies the bootstrap intervals and randomization p-values. It checks the arithmetic of the exact tracking swaps and recomputes the nine-task corrections from the reported counts and p-values. Repeating the original paired resampling requires the source-group records. Rerunning the agent requires the model service, authorized benchmark access and the evaluation environment.
-
-The [public traces](https://huggingface.co/datasets/Omni-Reason/code-vision) hold every request and response of the 388 sessions, and per-input scores for both systems.
+- **From this folder.** The reported comparisons, from aggregate statistics. The scripts check the arithmetic of the exact tracking swaps and recompute the nine-task corrections from the reported counts and p-values. [metrics.py](analysis/metrics.py) defines the metrics and has a reference implementation of point-track scoring.
+- **Taken as given.** The bootstrap intervals and randomization p-values. Repeating the original paired resampling requires the source-group records.
+- **From the dataset.** The [public traces](https://huggingface.co/datasets/Omni-Reason/code-vision) hold every request and response of the 388 sessions, and per-input scores for both systems.
+- **Not from here.** Rerunning the agent requires the model service, authorized benchmark access and the evaluation environment.
 
 ## Citation and use
 
-Use the metadata in [CITATION.cff](../CITATION.cff) to cite the study. The paper lists all original benchmarks and methods. Refer to their providers for data access and terms. This package conveys no rights to third-party media, labels or model weights.
+Cite the study with [CITATION.cff](../CITATION.cff). The code, tables, figures and text here are under the [Apache License 2.0](../LICENSE). They contain no video frames, labels or model weights, and the license conveys no rights to third-party media, labels or model weights. Refer to the providers of the original benchmarks and methods for access and terms.

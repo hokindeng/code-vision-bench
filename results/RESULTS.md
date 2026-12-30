@@ -4,7 +4,7 @@
 
 ## Paired predictions on all 303 inputs
 
-![Completed scores and first-attempt gaps](comparison.svg)
+![Completed scores and first-attempt gaps](figures/comparison.svg)
 
 The two comparisons score the same 303 inputs. The completed set contains 301 submitted pairs and two reconstructions from frame records. The first-attempt column includes delivery failures. Each row uses its own metric. A positive gap favors the agent.
 
@@ -20,7 +20,7 @@ The two comparisons score the same 303 inputs. The completed set contains 301 su
 | Repetition count | 24 | normalized_MAE ↓ | 2.6425 | 0.8262 | -1.8163 | -1.8163 | 14 / 5 / 5 |
 | Moment retrieval | 98 | moment_mAP ↑ | 0.5787 | 0.4954 | +0.0833 | +0.1444 | 55 / 16 / 27 |
 
-Of the 21 pairs with a changed score, 12 change which system leads or whether the scores tie. The 282 pairs with two valid first submissions keep their scores. [Transition counts](transitions.csv) · [All groups, intervals and tests](completed.csv)
+Of the 21 pairs with a changed score, 12 change which system leads or whether the scores tie. The 282 pairs with two valid first submissions keep their scores. [Transition counts](tables/transitions.csv) · [All groups, intervals and tests](tables/completed.csv)
 
 ## First attempts
 
@@ -43,7 +43,7 @@ No full task clears the prespecified criterion. The only supported subgroup is p
 
 ## How often does each side lead?
 
-![Task profiles with exact outcome counts](radar.svg)
+![Task profiles with exact outcome counts](figures/radar.svg)
 
 These counts use first attempts. A tie earns half credit. The shares retain frequency and discard the size of each gap.
 
@@ -127,4 +127,4 @@ The first column counts sessions with a validation statement. The next counts se
 Among 284 positive first checks, 255 sessions later returned an image. In 205 the image preceded another positive check. No later return was linked in the 28 online sessions with positive first checks. [Read the nine cases](FIELDNOTES.md).
 
 
-See [paired distributions](profiles.csv) for all 59 comparisons, [nine examples](examples.csv) for the shape of one submission per task and [the protocol](PROTOCOL.md) for inclusion and weighting.
+See [paired distributions](tables/profiles.csv) for all 59 comparisons, [nine examples](tables/examples.csv) for the shape of one submission per task and [the protocol](PROTOCOL.md) for inclusion and weighting.

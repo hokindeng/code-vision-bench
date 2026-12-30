@@ -14,6 +14,7 @@ and is equal.
 
 Needs the packages of templates/verifier/Dockerfile, CPU torch for depth, and zstandard.
 """
+
 import argparse
 import collections
 import concurrent.futures
@@ -31,7 +32,6 @@ import threading
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "templates/solution"))
-sys.path.insert(0, str(HERE.parent))
 import generate  # noqa: E402
 import report  # noqa: E402
 from build_manifest import SOURCE, convert, read_input_json  # noqa: E402
@@ -73,13 +73,25 @@ class Replay:
         self.lock = threading.Lock()
         self.tests = self.work / "tests"
         generate.Builder(self.work, generate.BASE_URL).verifier(self.tests)
-        self.verifier = hashlib.sha256(b"".join(
-            p.relative_to(self.tests).as_posix().encode() + p.read_bytes()
-            for p in sorted(self.tests.rglob("*.py")))).hexdigest()
+        self.verifier = hashlib.sha256(
+            b"".join(
+                p.relative_to(self.tests).as_posix().encode() + p.read_bytes() for p in sorted(self.tests.rglob("*.py"))
+            )
+        ).hexdigest()
         self.references = self.work / "references"
-        subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, sys.argv[1]); "
-                        "from agent_video_bench.references import fetch_references as f; f(sys.argv[2], sys.argv[3].split(','))",
-                        str(self.tests / "lib"), str(self.references), ",".join(TASK_IDS_WITH_REFERENCES)], check=True)
+        subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-c",
+                "import sys; sys.path.insert(0, sys.argv[1]); "
+                f"from {generate.TASK_PACKAGE}.references import fetch_references as f; f(sys.argv[2], sys.argv[3].split(','))",
+                str(self.tests / "lib"),
+                str(self.references),
+                ",".join(TASK_IDS_WITH_REFERENCES),
+            ],
+            check=True,
+        )
 
     def open(self, input_id, folder):
         """Labels unpacked, sample.json written. Returns (row of the manifest, input.json)."""
@@ -96,22 +108,44 @@ class Replay:
         out = pathlib.Path(tempfile.mkdtemp(dir=folder))
         submission = answer or out
         if row["online"]:
-            log = commit_log(json.loads((answer / "prediction.json").read_text(encoding="utf-8")), row) if answer else ""
+            log = (
+                commit_log(json.loads((answer / "prediction.json").read_text(encoding="utf-8")), row) if answer else ""
+            )
             (out / "commits.jsonl").write_text(log, encoding="utf-8")
         elif answer is not None:
             (answer / "SUBMITTED").touch()
-        run = subprocess.run([sys.executable, "-B", str(self.tests / "score.py"), "--sample", str(folder / "sample.json"),
-                              "--labels", str(folder / "labels"), "--references", str(self.references), "--submission", str(submission),
-                              "--commits", str(out / "commits.jsonl"), "--out", str(out)], capture_output=True, text=True)
+        run = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(self.tests / "score.py"),
+                "--sample",
+                str(folder / "sample.json"),
+                "--labels",
+                str(folder / "labels"),
+                "--references",
+                str(self.references),
+                "--submission",
+                str(submission),
+                "--commits",
+                str(out / "commits.jsonl"),
+                "--out",
+                str(out),
+            ],
+            capture_output=True,
+            text=True,
+        )
         if run.returncode:
             raise RuntimeError(f"score.py failed on {row['name']}:\n{run.stderr[-2000:]}")
         return json.loads((out / "score.json").read_text(encoding="utf-8"))
 
     def each(self, input_ids, one):
         """Call one(input_id, folder) for every input, each in its own temporary folder."""
+
         def run(input_id):
             with tempfile.TemporaryDirectory(dir=self.work, prefix="input-") as folder:
                 return one(input_id, pathlib.Path(folder))
+
         with concurrent.futures.ThreadPoolExecutor(self.args.jobs) as pool:
             waiting = [pool.submit(run, i) for i in input_ids]
             try:
@@ -138,8 +172,6 @@ class Replay:
             f.write(json.dumps({**row, "verifier": self.verifier}) + "\n")
 
 
-
-
 def commit_log(prediction, row):
     """The log the frame server would have written for this answer."""
     if row["task_id"] == "V02":
@@ -153,8 +185,13 @@ def commit_log(prediction, row):
 
 def unpack_prediction(archive, folder):
     import zstandard
+
     folder.mkdir()
-    with open(archive, "rb") as f, zstandard.ZstdDecompressor().stream_reader(f) as stream, tarfile.open(fileobj=stream, mode="r|") as tar:
+    with (
+        open(archive, "rb") as f,
+        zstandard.ZstdDecompressor().stream_reader(f) as stream,
+        tarfile.open(fileobj=stream, mode="r|") as tar,
+    ):
         tar.extractall(folder, filter="data")
     return folder
 
@@ -174,14 +211,22 @@ def compare(published, score):
     """What differs from the published row, as text."""
     out = []
     if score["valid"] == published["fallback"]:
-        out.append(f"valid is {score['valid']} ({score['reason']}), but the published score has fallback {published['fallback']}")
+        out.append(
+            f"valid is {score['valid']} ({score['reason']}), but the published score has fallback {published['fallback']}"
+        )
     if not close(score["value"], published["value"]):
         out.append(f"{published['metric']} {score['value']!r}, published {published['value']!r}")
     for part in ("auxiliary", "statistics"):
         ours, theirs = leaves(score[part]), leaves(json.loads(published[part]))
-        wrong = [k for k in sorted(ours.keys() | theirs.keys()) if k not in ours or k not in theirs or not close(ours[k], theirs[k])]
+        wrong = [
+            k
+            for k in sorted(ours.keys() | theirs.keys())
+            if k not in ours or k not in theirs or not close(ours[k], theirs[k])
+        ]
         if wrong:
-            out.append(f"{len(wrong)} numbers in {part} differ, first {wrong[0]}: {ours.get(wrong[0])!r}, published {theirs.get(wrong[0])!r}")
+            out.append(
+                f"{len(wrong)} numbers in {part} differ, first {wrong[0]}: {ours.get(wrong[0])!r}, published {theirs.get(wrong[0])!r}"
+            )
     return "; ".join(out)
 
 
@@ -194,7 +239,11 @@ def predictions(replay):
     done, groups, missing, results = replay.finished("predictions.jsonl"), collections.defaultdict(list), [], []
     for r in rows:
         key = f"{r['input_id']}/{r['system']}/{r['run']}"
-        archive = None if r["fallback"] else replay.data / "predictions" / r["system"] / r["task"] / f"{r['input_id']}__{r['run']}.tar.zst"
+        archive = (
+            None
+            if r["fallback"]
+            else replay.data / "predictions" / r["system"] / r["task"] / f"{r['input_id']}__{r['run']}.tar.zst"
+        )
         if archive and not archive.is_file():
             missing.append(archive.relative_to(replay.data).as_posix())
             continue
@@ -203,19 +252,27 @@ def predictions(replay):
             results.append((r, key, done[key, files]))
         else:
             groups[r["input_id"]].append((r, key, archive, files))
-    print(f"{len(rows)} published scores: {len(results)} checked before, {sum(map(len, groups.values()))} to do, {len(missing)} without a file", flush=True)
+    print(
+        f"{len(rows)} published scores: {len(results)} checked before, {sum(map(len, groups.values()))} to do, {len(missing)} without a file",
+        flush=True,
+    )
 
     def one(input_id, folder):
         row, _ = replay.open(input_id, folder)
         for n, (r, key, archive, files) in enumerate(groups[input_id]):
             answer = archive and unpack_prediction(archive, folder / f"answer-{n}")
             score = replay.score(folder, row, answer)
-            result = {"key": key, "files": files, **{k: score[k] for k in ("value", "valid", "reason", "auxiliary", "statistics")}}
+            result = {
+                "key": key,
+                "files": files,
+                **{k: score[k] for k in ("value", "valid", "reason", "auxiliary", "statistics")},
+            }
             replay.keep("predictions.jsonl", result)
             results.append((r, key, result))
             print(f"{len(results)}/{len(rows)} {key}: {score['value']:.6f} {compare(r, score) or 'equal'}", flush=True)
             if answer:
                 shutil.rmtree(answer)
+
     replay.each(list(groups), one)
 
     different = [(key, text) for r, key, result in results if (text := compare(r, result))]
@@ -227,21 +284,33 @@ def predictions(replay):
         print(f"MISSING {name}")
     for system, column in (("agent", 3), ("specialist", 4)):
         for task, constants in report.TASKS.items():
-            group = [result for r, _, result in results if (r["task"], r["system"], r["run"]) == (task, system, "primary")]
+            group = [
+                result for r, _, result in results if (r["task"], r["system"], r["run"]) == (task, system, "primary")
+            ]
             if len(group) == constants[2]:
                 value = report.aggregate(task, group)
                 same = round(value, 4) == constants[column]
-                different += [] if same else [(f"{task}, {system}", f"all inputs together {value!r}, paper {constants[column]}")]
-                print(f"{task}, {system}, first attempts: {value:.4f}, paper {constants[column]:.4f}{'' if same else ' DIFFERENT'}")
-    print(f"{len(rows)} published scores: {len(results) - wrong} equal, {wrong} different, {len(missing)} missing. "
-          f"Largest difference {largest:.3g}")
+                different += (
+                    [] if same else [(f"{task}, {system}", f"all inputs together {value!r}, paper {constants[column]}")]
+                )
+                print(
+                    f"{task}, {system}, first attempts: {value:.4f}, paper {constants[column]:.4f}{'' if same else ' DIFFERENT'}"
+                )
+    print(
+        f"{len(rows)} published scores: {len(results) - wrong} equal, {wrong} different, {len(missing)} missing. "
+        f"Largest difference {largest:.3g}"
+    )
     return not different and not missing and len(results) == len(rows)
 
 
 def oracle(replay):
     need(replay.args.out, "--out is needed")
-    need(replay.args.task is None or not replay.args.out.exists(), "--task would replace a complete file; choose another --out")
+    need(
+        replay.args.task is None or not replay.args.out.exists(),
+        "--task would replace a complete file; choose another --out",
+    )
     from perfect import perfect
+
     done, results = replay.finished("oracle.jsonl"), {}
     waiting = [i for i, r in replay.rows.items() if (i, r["label_sha256"]) not in done]
     results.update({i: done[i, r["label_sha256"]] for i, r in replay.rows.items() if i not in set(waiting)})
@@ -253,10 +322,16 @@ def oracle(replay):
         perfect(public, folder / "labels", answer)
         score = replay.score(folder, row, answer)
         need(score["valid"], f"{row['name']}: the reference answer was refused: {score['reason']}")
-        result = {"key": input_id, "files": row["label_sha256"], **{k: row[k] for k in ("name", "metric")}, "value": score["value"]}
+        result = {
+            "key": input_id,
+            "files": row["label_sha256"],
+            **{k: row[k] for k in ("name", "metric")},
+            "value": score["value"],
+        }
         replay.keep("oracle.jsonl", result)
         results[input_id] = result
         print(f"{len(results)}/{len(replay.rows)} {row['name']}: {score['value']!r}", flush=True)
+
     replay.each(waiting, one)
     with open(replay.args.out, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")

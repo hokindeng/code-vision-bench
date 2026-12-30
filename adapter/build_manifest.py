@@ -6,6 +6,7 @@
 DATASET holds bench-manifest.jsonl, inputs/ and labels/. Every archive is checked against its size and
 sha256. Nothing is written if one is missing or different. No label is opened.
 """
+
 import argparse
 import hashlib
 import json
@@ -14,14 +15,19 @@ import sys
 import tarfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "packages/agent-vision-bench/src"))
-from agent_video_bench.tasks import TASKS  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
+from code_vision.bench.tasks import TASKS  # noqa: E402
 
 SOURCE = {  # task folder: (task id, dataset)
-    "segmentation": ("V01", "Ref-DAVIS17"), "single-object-tracking": ("V02", "LaSOT"),
-    "multi-object-tracking": ("V03", "DanceTrack"), "point-tracking": ("V04", "TAP-Vid"),
-    "optical-flow": ("V05", "Sintel"), "depth": ("V06", "Bonn"), "camera-trajectory": ("V07", "TUM RGB-D"),
-    "repetition-counting": ("V08", "RepCount-A"), "moment-retrieval": ("V09", "QVHighlights"),
+    "segmentation": ("V01", "Ref-DAVIS17"),
+    "single-object-tracking": ("V02", "LaSOT"),
+    "multi-object-tracking": ("V03", "DanceTrack"),
+    "point-tracking": ("V04", "TAP-Vid"),
+    "optical-flow": ("V05", "Sintel"),
+    "depth": ("V06", "Bonn"),
+    "camera-trajectory": ("V07", "TUM RGB-D"),
+    "repetition-counting": ("V08", "RepCount-A"),
+    "moment-retrieval": ("V09", "QVHighlights"),
 }
 CARD_KEYS = {"id", "task_id", "benchmark", "inputs", "frame_count", "temporal_access", "output_contract", "coordinates"}
 
@@ -37,7 +43,9 @@ def card(public):
     out["input_manifest"] = {
         "path": "/task/input.json",
         "frames": "Complete permitted frame records with index, path, sha256, timestamp_s, width, height; paths are relative to /task.",
-        "available_frame_count": len(shown), "first_frame": shown[0], "last_frame": shown[-1],
+        "available_frame_count": len(shown),
+        "first_frame": shown[0],
+        "last_frame": shown[-1],
         "all_protocol_frames_available_to_code": not online,
     }
     return out
@@ -71,17 +79,39 @@ def convert(row, public):
         raise ValueError("wrong online or media value")
     if public["output_contract"] != contract.output_help:
         raise ValueError("the output format is not the one in tasks.py")
-    if not len(frames) == public["frame_count"] == row["frames"] or [f["index"] for f in frames] != list(range(len(frames))):
+    if not len(frames) == public["frame_count"] == row["frames"] or [f["index"] for f in frames] != list(
+        range(len(frames))
+    ):
         raise ValueError("wrong number or order of frames")
     if {(f["width"], f["height"]) for f in frames} != {(row["width"], row["height"])}:
         raise ValueError("frames of more than one size")
     return {
-        "name": f"{task}__{input_id}", "task": task, "task_id": task_id, "input_id": input_id,
-        "split": row["split"], "source_dataset": dataset, "online": row["online"], "media": row["media"],
-        "frames": row["frames"], "width": row["width"], "height": row["height"],
-        "metric": contract.metric, "higher_is_better": contract.higher_is_better,
-        **{k: row[k] for k in ("input_file", "input_bytes", "input_sha256", "input_json_sha256", "frames_exact",
-                               "label_file", "label_bytes", "label_sha256")},
+        "name": f"{task}__{input_id}",
+        "task": task,
+        "task_id": task_id,
+        "input_id": input_id,
+        "split": row["split"],
+        "source_dataset": dataset,
+        "online": row["online"],
+        "media": row["media"],
+        "frames": row["frames"],
+        "width": row["width"],
+        "height": row["height"],
+        "metric": contract.metric,
+        "higher_is_better": contract.higher_is_better,
+        **{
+            k: row[k]
+            for k in (
+                "input_file",
+                "input_bytes",
+                "input_sha256",
+                "input_json_sha256",
+                "frames_exact",
+                "label_file",
+                "label_bytes",
+                "label_sha256",
+            )
+        },
         "inputs": public["inputs"],
         "timestamps_s": [f["timestamp_s"] for f in frames] if task_id == "V07" else None,
         "card": card(public),
@@ -125,8 +155,10 @@ def main():
     args = parser.parse_args()
     rows = build(args.data_dir)
     args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
-    print(f"{len(rows)} inputs in {args.out}. Inputs {sum(r['input_bytes'] for r in rows) / 1e9:.1f} GB, "
-          f"labels {sum(r['label_bytes'] for r in rows) / 1e9:.1f} GB")
+    print(
+        f"{len(rows)} inputs in {args.out}. Inputs {sum(r['input_bytes'] for r in rows) / 1e9:.1f} GB, "
+        f"labels {sum(r['label_bytes'] for r in rows) / 1e9:.1f} GB"
+    )
 
 
 if __name__ == "__main__":

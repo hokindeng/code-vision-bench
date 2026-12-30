@@ -1,11 +1,13 @@
 # Contributing
 
-## Send us a result
+You can submit a result, report a problem or change the code.
+
+## Submit a result
 
 There is no leaderboard yet. The first complete result from outside starts one.
 
 1. Run your agent once on all 303 inputs with `configs/full.yaml`, following the [rules for a valid result](docs/harbor.md#rules-for-a-valid-result). A single task is welcome too, if all of its inputs were run.
-2. Write the table: `python report.py jobs/<job> --json <system>.json`.
+2. Write the table: `python adapter/report.py jobs/<job> --json <system>.json`.
 3. Open a pull request that adds the file as `leaderboard/<date>_<system>.json`, and answer these questions in it.
 
 ```text
@@ -34,13 +36,18 @@ Open an issue with the command, the version of Harbor, and `trial.log` of one tr
 ## Change the code
 
 - Edit `adapter/templates/`, never `tasks/`, `registry.json` or `configs/`. [The adapter](adapter/README.md) writes these.
-- The scorer lives in `packages/agent-vision-bench` and is copied into every task. A change that moves a published number needs a new version of the benchmark.
-- Tests that need no Docker, no GPU and no model:
+- The scorer lives in `src/code_vision/bench/` and is copied into every task. A change that moves a published number needs a new version of the benchmark.
+- Run the tests that need no Docker, no GPU and no model:
 
 ```sh
-python3 -B study check
+python3 -B results/analysis check
 python3 adapter/generate.py --check
-python3 -m unittest discover -s adapter/tests
+python3 -m unittest discover -s tests/adapter
+python3 -m unittest discover -s tests/bench
 ```
 
-By sending a change you agree that it is published under the [license](LICENSE) of this repository.
+The last two need packages: see [the adapter](adapter/README.md#change-something) and [the runner](docs/runner.md#install-and-test).
+
+## License of contributions
+
+Contributions are published under the [Apache License 2.0](LICENSE), like the rest of our own files. By sending one you confirm that you have the right to do so.

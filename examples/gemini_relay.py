@@ -9,6 +9,7 @@ answers of TAP-Vid are in that storage. A container that may talk to the model h
 the relay it cannot talk to Google at all: it reaches only this program, which passes on calls to a model and refuses
 everything else. The key stays in the request, and nothing is stored or printed except the path and the status.
 """
+
 import argparse
 import http.client
 import re
@@ -16,7 +17,10 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 GOOGLE = "generativelanguage.googleapis.com"
-MODEL_CALL = re.compile(r"/v1(?:alpha|beta)?/models(?:/[\w.-]+(?::(?:generateContent|streamGenerateContent|countTokens))?)?(?:\?[\w.=&%-]*)?", re.A)
+MODEL_CALL = re.compile(
+    r"/v1(?:alpha|beta)?/models(?:/[\w.-]+(?::(?:generateContent|streamGenerateContent|countTokens))?)?(?:\?[\w.=&%-]*)?",
+    re.A,
+)
 PASSED_ON = ("content-type", "x-goog-api-key", "x-goog-api-client", "user-agent")
 LARGEST_BODY = 100_000_000
 
@@ -50,7 +54,9 @@ class Relay(BaseHTTPRequestHandler):
     do_GET = do_POST = relay
 
     def log_request(self, code="-", size="-"):
-        print(self.command, self.path.split("?")[0], int(code), file=sys.stderr, flush=True)  # the query may hold the key
+        print(
+            self.command, self.path.split("?")[0], int(code), file=sys.stderr, flush=True
+        )  # the query may hold the key
 
     def log_message(self, *args):
         pass
