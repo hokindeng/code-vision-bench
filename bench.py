@@ -19,6 +19,16 @@
 
 Other options go to `harbor run`, for example `-n 4` for four samples at a time.
 
+YOUR OWN AGENT is a file with one function. Give the instruction to your agent, and let it use the shell:
+
+    def agent(instruction, shell):
+        shell("ls /task")                        runs a command where the video is, returns its exit code and output
+        shell.read("/input/initial-00.png")      returns the bytes of a file, for example a picture
+
+    uv run --with PACKAGE bench.py my_agent.py   if your agent needs a package
+
+YOUR OWN SERVER, such as vLLM: set OPENAI_BASE_URL=http://localhost:8000/v1 and OPENAI_API_KEY, then openai/YOUR-MODEL.
+
 HOW SCORES ARE COMBINED. The table is the only aggregate that matches the paper. Harbor's own mean does not: HOTA
 adds up detection and association counts over all videos, and EPE divides the summed error by the number of valid
 pixels. The other seven metrics are plain means over the samples of a task. A sample without a valid answer counts with
