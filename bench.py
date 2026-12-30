@@ -6,8 +6,9 @@
 """Test a coding agent on Code Vision Bench. You need Linux, Docker and uv.
 
     uv run bench.py check                        nine known answers, no model: is this machine ready?
-    uv run bench.py openai/YOUR-MODEL            a model, in a simple agent that is in this file
-    uv run bench.py codex openai/YOUR-MODEL      an agent that Harbor has
+    uv run bench.py codex [MODEL]                Codex, with your login or OPENAI_API_KEY
+    uv run bench.py claude-code [MODEL]          Claude Code, with CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY
+    uv run bench.py openai/YOUR-MODEL            any model, in a simple agent that is in this file
     uv run bench.py my_agent.py                  your own agent: a file with a function agent(instruction, shell)
 
     --sample                                     nine samples, one of each task, in place of two short ones
@@ -387,6 +388,32 @@ def answers(model):
         sys.exit(f"The model {model} does not answer. {type(error).__name__}: {' '.join(str(error).split())[:500]}")
 
 
+def sign_in(agent, model):
+    """The options for Codex and Claude Code, so that the name of the agent is enough."""
+    options = []
+    if agent == "codex":
+        login = pathlib.Path(os.environ.get("CODEX_HOME") or pathlib.Path.home() / ".codex") / "auth.json"
+        if os.environ.get("OPENAI_API_KEY"):
+            print("Codex uses OPENAI_API_KEY.")
+        elif login.is_file():
+            print("Codex uses your login.")
+            os.environ["CODEX_AUTH_JSON_PATH"] = str(login)
+            if (read_json(login) or {}).get("tokens"):  # a subscription, which has its own hosts
+                options = ["--allow-agent-host", "chatgpt.com", "--allow-agent-host", "auth.openai.com"]
+        else:
+            sys.exit("Codex has no login. Run `codex login`, or set OPENAI_API_KEY.")
+        model = model or "gpt-6.3-astra"  # as in the paper
+    elif agent == "claude-code":
+        if not any(map(os.environ.get, ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"))):
+            sys.exit(
+                "Claude Code has no login. Run `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN to what it prints, "
+                "or set ANTHROPIC_API_KEY."
+            )
+    if model and "/" not in model:
+        model = {"codex": "openai/", "claude-code": "anthropic/"}.get(agent, "") + model
+    return [*(["-m", model] if model else []), *options]
+
+
 def finished(job):
     """Folders of the samples that are done. Stopped ones are not: Harbor runs them again on resume."""
     trials = {p.parent: read_json(p) or {} for p in job.glob("*/result.json")}
@@ -491,8 +518,8 @@ def main():
         answers(args.what)
         arguments += ["-a", "code_vision_bench:FileAgent", "-m", args.what]
     elif size != "oracle":
-        arguments += ["-a", args.what]
-    if args.rest:
+        arguments += ["-a", args.what, *sign_in(args.what, *(args.rest or [None]))]
+    if own and args.rest:
         arguments += ["-m", args.rest[0]]
     label = re.sub(r"\W+", "-", pathlib.Path(args.what).stem if own else args.what)
     job = pathlib.Path("jobs", f"{label}-{size}-{time.strftime('%m%d-%H%M%S')}")
