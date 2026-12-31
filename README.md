@@ -1,6 +1,7 @@
 <h1 align="center"><b><i>Code Vision Bench</i></b></h1>
 <p align="center">
   <strong>Coding Agents Are State-of-the-Art Computer Vision Models</strong><br>
+  <a href="https://hokindeng.com/code-vision.pdf">Paper</a> ·
   <a href="https://code-vision-model.com/">Website</a> ·
   <a href="https://huggingface.co/datasets/Omni-Reason/code-vision">Dataset</a>
 </p>
