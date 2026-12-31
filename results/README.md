@@ -2,7 +2,7 @@
 
 Can a coding agent write a vision algorithm for the video in front of it? We let the agent inspect frames, write and run programs, and submit the same kinds of predictions as nine task specialists. It can use conventional vision algorithms and its own visual capabilities. Task training and additional learned predictors are excluded.
 
-[Nine programs](FIELDNOTES.md) · [Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Data dictionary](SOURCES.md) · [Cite](../CITATION.cff)
+[Nine programs](FIELDNOTES.md) · [Results](RESULTS.md) · [Protocol](PROTOCOL.md) · [Data dictionary](SOURCES.md) · [Paper](https://hokindeng.com/code-vision.pdf)
 
 ![Paired scores and exact outcome counts with first-attempt gaps on the same 303 inputs](comparison.svg)
 
@@ -46,6 +46,6 @@ This package reproduces the reported comparisons from aggregate statistics. It i
 
 The [public traces](https://huggingface.co/datasets/Omni-Reason/code-vision) hold every request and response of the 388 sessions, and per-input scores for both systems.
 
-## Citation and use
+## Use
 
-Use the metadata in [CITATION.cff](../CITATION.cff) to cite the study. The paper lists all original benchmarks and methods. Refer to their providers for data access and terms. This package conveys no rights to third-party media, labels or model weights.
+The paper lists all original benchmarks and methods. Refer to their providers for data access and terms. This package conveys no rights to third-party media, labels or model weights.

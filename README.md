@@ -5,7 +5,7 @@
   <a href="https://huggingface.co/datasets/Omni-Reason/code-vision"><b>Data and agent traces</b></a> ·
   <a href="#test-your-own-agent"><b>Test your own agent</b></a> ·
   <a href="study/README.md"><b>Tutorial</b></a> ·
-  <a href="#citation"><b>Cite</b></a>
+  <a href="https://hokindeng.com/code-vision.pdf"><b>Paper</b></a>
 </p>
 
 **One coding agent, nine vision tasks.** For each video it looks at some frames, writes its own program and hands in the result. It gets no training for the task and no other vision model. On average it beats the specialist model built for the task in **five of nine tasks**. This repository has the 303 inputs as [Harbor](https://docs.harborframework.com) tasks, so you can test your own agent on them.
@@ -165,14 +165,3 @@ Sources: Ref-DAVIS17, TAP-Vid (RGB-Stacking), Bonn RGB-D Dynamic, TUM RGB-D, QVH
 ## License
 
 CC BY-NC 4.0 for our own files, see [LICENSE](LICENSE). The videos, reference answers and specialist models belong to their authors and keep their own terms.
-
-## Citation
-
-```bibtex
-@misc{codevision2026,
-  title  = {Coding Agents Are State-of-the-Art Computer Vision Models},
-  author = {Luo, Zixuan and Luo, Dezhi and Zhao, Zehong and Gao, Qingying and Wu, Yuhan and Zhang, Yilan and Huang, Junruo and Zee, Desmond and Tong, Jingqi and Juefei-Xu, Felix and Zhang, Renrui and Guo, Ziyu and An, Xiang and Yang, Mengyue and Huang, Ziqi and Liu, Ziwei and Yang, Lei and Cai, Zhongang and Wang, Maijunxian and Ji, Ran and Deng, Hokin},
-  year   = {2026},
-  url    = {https://code-vision-model.com/}
-}
-```

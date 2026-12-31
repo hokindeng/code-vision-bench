@@ -60,12 +60,6 @@ class Pages(unittest.TestCase):
                     self.assertEqual((inputs, arrow), (row["n"], "↑" if up else "↓"))
                     self.assertEqual((agent, specialist), (f"**{a:.3f}**", f"{s:.3f}") if (a > s) == up else (f"{a:.3f}", f"**{s:.3f}**"))
 
-    def test_authors_have_one_order(self):
-        cited = re.search(r"author = \{(.+)\}", (ROOT / "README.md").read_text(encoding="utf-8"))[1].split(" and ")
-        file = re.findall(r'given-names: "(.+)"\n    family-names: "(.+)"', (ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-        self.assertEqual(cited, [f"{family}, {given}" for given, family in file])
-        self.assertEqual(len(cited), 21)
-
     def test_commands_name_existing_files(self):
         for page in PAGES:
             text = page.read_text(encoding="utf-8")
